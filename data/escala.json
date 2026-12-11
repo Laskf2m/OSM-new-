@@ -1,0 +1,5 @@
+{
+  "_ajuda": "Curva aplicada a ATA, DEF e MÉD da planilha ao criar um jogo novo. Cada par é [valor na planilha, valor no jogo]; entre os pontos a conversão é linear. Com esta curva: 97 vira 92 (Mbappé, Haaland), 96 vira 92 (Yamal), 95 vira 91, 94 vira 90, 90 vira 87, 85 vira 82, 80 vira 78, 70 vira 69. Para usar os números da planilha sem mudança, troque por [[0,0],[99,99]].",
+  "pontos": [[0, 0], [50, 50], [70, 69], [80, 78], [89, 86], [96, 92], [99, 92]],
+  "potencialMaximo": 94
+}

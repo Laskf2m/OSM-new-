@@ -11,7 +11,8 @@
     "typecheck": "tsc -b",
     "data:check": "tsx scripts/check-data.ts",
     "calibrate:matches": "tsx scripts/calibrate-matches.ts",
-    "calibrate:world": "tsx scripts/simulate-seasons.ts"
+    "calibrate:world": "tsx scripts/simulate-seasons.ts",
+    "sim:season": "tsx scripts/season-demo.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

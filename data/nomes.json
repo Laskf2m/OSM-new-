@@ -1,0 +1,75 @@
+{
+  "_ajuda": "Nomes usados para gerar jogadores e managers fictícios, por grupo (ver paises.json). Pode acrescentar nomes à vontade.",
+  "br": {
+    "nomes": ["Gabriel", "Lucas", "Matheus", "Pedro", "Rafael", "Bruno", "Felipe", "Gustavo", "Thiago", "Vinícius", "João", "Caio", "Igor", "Diego", "Rodrigo", "Leonardo", "Eduardo", "Henrique", "Murilo", "Kauã", "Arthur", "Davi", "Enzo", "Wesley", "Marcos", "Renan", "Alisson", "Everton", "Luan", "Juninho", "Patrick", "Ryan", "Breno", "Yuri", "Danilo", "Douglas"],
+    "sobrenomes": ["Silva", "Santos", "Oliveira", "Souza", "Rodrigues", "Ferreira", "Alves", "Pereira", "Lima", "Gomes", "Costa", "Ribeiro", "Martins", "Carvalho", "Almeida", "Lopes", "Soares", "Fernandes", "Vieira", "Barbosa", "Rocha", "Dias", "Nascimento", "Andrade", "Moreira", "Nunes", "Marques", "Machado", "Mendes", "Freitas", "Cardoso", "Ramos", "Teixeira", "Araújo", "Pinto", "Moura", "Cavalcanti", "Batista"]
+  },
+  "pt": {
+    "nomes": ["João", "Tiago", "Diogo", "Rúben", "Gonçalo", "Rafael", "Francisco", "Bernardo", "Duarte", "Rodrigo", "Miguel", "André", "Nuno", "Ricardo", "Tomás", "Afonso", "Martim", "Pedro", "Hugo", "Vasco", "Fábio", "Sérgio", "Rui", "Luís"],
+    "sobrenomes": ["Silva", "Santos", "Ferreira", "Pereira", "Oliveira", "Costa", "Rodrigues", "Martins", "Sousa", "Fernandes", "Gonçalves", "Gomes", "Lopes", "Marques", "Almeida", "Ribeiro", "Pinto", "Carvalho", "Teixeira", "Moreira", "Correia", "Mendes", "Nunes", "Soares", "Vieira", "Monteiro", "Cardoso", "Rocha", "Neves", "Coelho", "Cruz", "Cunha", "Pires", "Ramos", "Reis", "Simões", "Antunes", "Matos", "Fonseca", "Tavares"]
+  },
+  "es": {
+    "nomes": ["Pablo", "Álvaro", "Hugo", "Adrián", "Sergio", "Javier", "Diego", "Marcos", "Iker", "Mario", "Daniel", "Carlos", "Raúl", "Rubén", "Alejandro", "Jorge", "Iván", "Víctor", "Unai", "Aitor", "Óscar", "Fran", "Nico", "Gonzalo", "Alberto", "Miguel", "Asier", "Jon", "Íñigo", "Borja"],
+    "sobrenomes": ["García", "Fernández", "González", "Rodríguez", "López", "Martínez", "Sánchez", "Pérez", "Gómez", "Martín", "Jiménez", "Ruiz", "Hernández", "Díaz", "Moreno", "Muñoz", "Álvarez", "Romero", "Alonso", "Gutiérrez", "Navarro", "Torres", "Domínguez", "Vázquez", "Ramos", "Gil", "Ramírez", "Serrano", "Blanco", "Molina", "Morales", "Ortega", "Delgado", "Castro", "Ortiz", "Rubio", "Marín", "Sanz", "Iglesias", "Medina"]
+  },
+  "hisp": {
+    "nomes": ["Juan", "Santiago", "Matías", "Nicolás", "Facundo", "Agustín", "Joaquín", "Franco", "Lautaro", "Tomás", "Valentín", "Gonzalo", "Ezequiel", "Maximiliano", "Federico", "Lucas", "Brian", "Kevin", "Jhon", "Andrés", "Cristian", "Luis", "José", "Carlos", "Miguel", "Sebastián", "Rodrigo", "Emiliano", "Thiago", "Bruno", "Diego", "Jefferson", "Yeferson", "Washington"],
+    "sobrenomes": ["González", "Rodríguez", "Gómez", "Fernández", "López", "Díaz", "Martínez", "Pérez", "Romero", "Sosa", "Álvarez", "Torres", "Ruiz", "Ramírez", "Flores", "Acosta", "Benítez", "Medina", "Herrera", "Suárez", "Aguirre", "Giménez", "Gutiérrez", "Pereyra", "Rojas", "Molina", "Castro", "Ortiz", "Silva", "Núñez", "Cabrera", "Vargas", "Mendoza", "Quintero", "Cuesta", "Arango", "Valencia", "Caicedo", "Estupiñán", "Villalba"]
+  },
+  "en": {
+    "nomes": ["Jack", "Harry", "Oliver", "Charlie", "George", "James", "Thomas", "Alfie", "Joe", "Ben", "Sam", "Josh", "Callum", "Lewis", "Ryan", "Jordan", "Kyle", "Luke", "Mason", "Tyler", "Reece", "Jamie", "Connor", "Ethan", "Max", "Archie", "Freddie", "Liam", "Aaron", "Danny"],
+    "sobrenomes": ["Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Johnson", "Davies", "Robinson", "Wright", "Thompson", "Evans", "Walker", "White", "Roberts", "Green", "Hall", "Wood", "Jackson", "Clarke", "Hughes", "Edwards", "Turner", "Hill", "Cooper", "Ward", "Morris", "Moore", "King", "Harris", "Lee", "Baker", "Carter", "Phillips", "Mitchell", "Barnes", "Kelly", "Bennett", "Murray", "Campbell"]
+  },
+  "it": {
+    "nomes": ["Lorenzo", "Alessandro", "Francesco", "Matteo", "Andrea", "Davide", "Federico", "Gabriele", "Riccardo", "Tommaso", "Marco", "Luca", "Simone", "Nicolò", "Giacomo", "Pietro", "Filippo", "Emanuele", "Daniele", "Michele", "Stefano", "Giorgio", "Samuele", "Christian", "Manuel", "Mattia"],
+    "sobrenomes": ["Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco", "Bruno", "Gallo", "Conti", "De Luca", "Mancini", "Costa", "Giordano", "Rizzo", "Lombardi", "Moretti", "Barbieri", "Fontana", "Santoro", "Mariani", "Rinaldi", "Caruso", "Ferrara", "Galli", "Martini", "Leone", "Longo", "Gentile", "Martinelli", "Vitale", "Serra", "Coppola", "De Santis", "Fabbri", "Bellini", "Pellegrini"]
+  },
+  "de": {
+    "nomes": ["Lukas", "Leon", "Finn", "Jonas", "Felix", "Maximilian", "Paul", "Niklas", "Tim", "Jan", "Julian", "Moritz", "Florian", "Tobias", "Kevin", "Marco", "David", "Fabian", "Philipp", "Luca", "Noah", "Elias", "Ben", "Yannick", "Jannik", "Robin", "Malte", "Kai"],
+    "sobrenomes": ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer", "Wagner", "Becker", "Schulz", "Hoffmann", "Schäfer", "Koch", "Bauer", "Richter", "Klein", "Wolf", "Schröder", "Neumann", "Schwarz", "Zimmermann", "Braun", "Krüger", "Hofmann", "Hartmann", "Lange", "Schmitt", "Werner", "Krause", "Meier", "Lehmann", "Huber", "Kaiser", "Fuchs", "Vogel", "Keller", "Frank", "Berger", "Winkler", "Roth", "Beck"]
+  },
+  "fr": {
+    "nomes": ["Lucas", "Hugo", "Théo", "Nathan", "Enzo", "Louis", "Mathis", "Tom", "Maxime", "Antoine", "Clément", "Alexandre", "Romain", "Kylian", "Rayan", "Yanis", "Bastien", "Quentin", "Julien", "Adrien", "Mamadou", "Moussa", "Ibrahima", "Ousmane", "Wesley", "Malo", "Warren", "Jérémy"],
+    "sobrenomes": ["Martin", "Bernard", "Dubois", "Thomas", "Robert", "Richard", "Petit", "Durand", "Leroy", "Moreau", "Simon", "Laurent", "Lefebvre", "Michel", "Garcia", "David", "Bertrand", "Roux", "Vincent", "Fournier", "Morel", "Girard", "André", "Mercier", "Dupont", "Lambert", "Bonnet", "François", "Fontaine", "Rousseau", "Diallo", "Traoré", "Camara", "Koné", "Cissé", "Diakité", "Sissoko", "Mendy", "Gomis", "Kanté"]
+  },
+  "nl": {
+    "nomes": ["Daan", "Sem", "Lucas", "Milan", "Levi", "Thijs", "Jesse", "Bram", "Luuk", "Ruben", "Stijn", "Jens", "Tim", "Joey", "Kees", "Wout", "Arne", "Jelle", "Senne", "Lars", "Mats", "Noa", "Xavi", "Quinten"],
+    "sobrenomes": ["de Jong", "Jansen", "de Vries", "van den Berg", "van Dijk", "Bakker", "Janssen", "Visser", "Smit", "Meijer", "de Boer", "Mulder", "de Groot", "Bos", "Vos", "Peters", "Hendriks", "van Leeuwen", "Dekker", "Brouwer", "de Wit", "Dijkstra", "Smits", "Peeters", "Maes", "Claes", "Wouters", "Willems", "Goossens", "Mertens"]
+  },
+  "nord": {
+    "nomes": ["Mikkel", "Rasmus", "Magnus", "Oscar", "Emil", "William", "Viktor", "Jonas", "Andreas", "Kristian", "Sander", "Erik", "Henrik", "Anders", "Mathias", "Isak", "Elias", "Albert", "Gustav", "Sindre", "Aron", "Leo", "Tobias", "Johan"],
+    "sobrenomes": ["Nielsen", "Jensen", "Hansen", "Pedersen", "Andersen", "Larsen", "Christensen", "Johansson", "Karlsson", "Nilsson", "Eriksson", "Larsson", "Olsen", "Berg", "Haugen", "Lund", "Dahl", "Holm", "Lindqvist", "Sorensen", "Bakke", "Strand", "Gudmundsson", "Jonsson", "Virtanen", "Korhonen", "Svensson", "Mortensen", "Kristiansen", "Lindberg"]
+  },
+  "afr": {
+    "nomes": ["Moussa", "Ibrahim", "Mamadou", "Abdou", "Cheikh", "Ismaila", "Samuel", "Emmanuel", "Victor", "Joseph", "Kelechi", "Wilfried", "Yves", "Seko", "Amadou", "Kofi", "Kwame", "Ademola", "Chidi", "Boubacar", "Lamine", "Pape", "Sadio", "Edmond", "Arnaud", "Christian", "Bertrand", "Daniel"],
+    "sobrenomes": ["Diop", "Ndiaye", "Sarr", "Fall", "Diallo", "Traoré", "Koné", "Touré", "Coulibaly", "Camara", "Keita", "Sow", "Ba", "Cissé", "Mensah", "Boateng", "Asamoah", "Owusu", "Okafor", "Eze", "Adeyemi", "Okonkwo", "Nwosu", "Mbeumo", "Aboubakar", "Ekambi", "Bakayoko", "Zaha", "Gueye", "Sangaré", "Doumbia", "Fofana", "Kouassi", "Bamba", "Yao"]
+  },
+  "balc": {
+    "nomes": ["Luka", "Marko", "Ivan", "Nikola", "Stefan", "Filip", "Mateo", "Josip", "Dušan", "Aleksandar", "Milan", "Petar", "Ante", "Edin", "Armin", "Andrej", "Nemanja", "Lazar", "Dimitris", "Giorgos", "Kostas", "Arber", "Granit", "Ermal"],
+    "sobrenomes": ["Jovanović", "Petrović", "Nikolić", "Marković", "Đorđević", "Stojanović", "Ilić", "Pavlović", "Kovačević", "Horvat", "Babić", "Marić", "Jurić", "Knežević", "Perić", "Hadžić", "Begović", "Delić", "Papadopoulos", "Georgiou", "Nikolaou", "Krasniqi", "Berisha", "Hoxha", "Gashi", "Vlahović", "Milinković", "Radonjić", "Lukić", "Tadić"]
+  },
+  "leste": {
+    "nomes": ["Jakub", "Kacper", "Mateusz", "Bartosz", "Piotr", "Tomáš", "Ondřej", "Adam", "Patrik", "Andriy", "Oleksandr", "Mykola", "Dominik", "Marek", "Dávid", "Bence", "Rareș", "Andrei", "Giorgi", "Levan", "Artem", "Dmitri", "Viktor", "Martin"],
+    "sobrenomes": ["Nowak", "Kowalski", "Wiśniewski", "Lewandowski", "Zieliński", "Szymański", "Woźniak", "Kamiński", "Novák", "Svoboda", "Dvořák", "Černý", "Procházka", "Kovalenko", "Shevchenko", "Bondarenko", "Tkachenko", "Horváth", "Nagy", "Szabó", "Popescu", "Ionescu", "Stan", "Beridze", "Kapanadze", "Ivanov", "Smirnov", "Petrov", "Kuznetsov", "Hamšík"]
+  },
+  "arab": {
+    "nomes": ["Achraf", "Youssef", "Hakim", "Sofiane", "Riyad", "Ismaël", "Bilal", "Amine", "Mohamed", "Ahmed", "Omar", "Karim", "Nabil", "Rami", "Ayoub", "Zakaria", "Hamza", "Ilias", "Yassine", "Mehdi", "Adam", "Anas"],
+    "sobrenomes": ["Benali", "El Amrani", "Bennani", "Ziyech", "Mahrez", "Bensebaini", "Belkacem", "Haddad", "Mansour", "Saleh", "Hassan", "Ibrahim", "Khalil", "Nasser", "El Khannouss", "Amrabat", "Aguerd", "Saïss", "Boufal", "Feghouli", "Slimani", "Msakni", "Jaziri", "Trezeguet", "Elneny", "Hamdi", "Ait-Nouri", "Chaïbi", "Ounahi", "Ezzalzouli"]
+  },
+  "tr": {
+    "nomes": ["Arda", "Kerem", "Emre", "Burak", "Yusuf", "Mert", "Cengiz", "Hakan", "Ozan", "Kaan", "Barış", "Okay", "Ferdi", "Abdülkerim", "Semih", "Enes", "Can", "Oğuz", "Kenan", "Zeki"],
+    "sobrenomes": ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Yıldırım", "Öztürk", "Aydın", "Özdemir", "Arslan", "Doğan", "Kılıç", "Aslan", "Çetin", "Kara", "Koç", "Kurt", "Özkan", "Şimşek", "Akgün", "Ünder", "Kökçü", "Söyüncü", "Ayhan"]
+  },
+  "jp": {
+    "nomes": ["Takumi", "Kaoru", "Daichi", "Wataru", "Ritsu", "Takefusa", "Junya", "Ko", "Ayase", "Hiroki", "Yuto", "Shogo", "Kaishu", "Sota", "Haruto", "Ren", "Yuki", "Kento", "Daizen", "Keito"],
+    "sobrenomes": ["Sato", "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto", "Nakamura", "Kobayashi", "Kato", "Yoshida", "Yamada", "Sasaki", "Yamaguchi", "Matsumoto", "Inoue", "Kimura", "Hayashi", "Shimizu", "Mori", "Endo", "Kubo", "Mitoma", "Doan", "Ueda"]
+  },
+  "kr": {
+    "nomes": ["Min-jae", "Heung-min", "Kang-in", "Hee-chan", "Jae-sung", "Seung-ho", "Gue-sung", "Hyun-woo", "Ji-sung", "Woo-yeong", "Jun-ho", "Tae-hwan", "Dong-gyeong", "Sang-ho"],
+    "sobrenomes": ["Kim", "Lee", "Park", "Choi", "Jung", "Kang", "Cho", "Yoon", "Jang", "Lim", "Han", "Oh", "Seo", "Shin", "Hwang", "Son", "Hong"]
+  },
+  "asia": {
+    "nomes": ["Rizky", "Egy", "Witan", "Marselino", "Asnawi", "Pratama", "Bagas", "Arhan", "Ivar", "Rafael", "Justin", "Jay"],
+    "sobrenomes": ["Pratama", "Saputra", "Hidayat", "Nugroho", "Wijaya", "Santoso", "Kurniawan", "Setiawan", "Maulana", "Hubner", "Idzes", "Struick"]
+  }
+}

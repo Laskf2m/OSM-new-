@@ -15,9 +15,10 @@
 | 5 | Mercado › Olheiro | 6 filtros (posição, posição específica, qualidade, idade, nacionalidade, liga) + "Começar". |
 | 7 | Mercado › Vender | 4 slots "Espaço vazio" + "Selecionar". |
 
-**Dedução importante dos prints:** `MÉD = (ATA + DEF) / 2` (Minteh 82/24 → 53; Upamecano 19/88 → 53).
-O "overall" exibido na carta depende da posição: atacantes → ATA, defensores/goleiros → DEF, meias → MÉD
-(meias têm ATA e DEF próximos). Adoto o mesmo modelo de atributos.
+**Modelo de atributos (corrigido com a planilha do usuário):** cada jogador tem três atributos independentes,
+**ATA, DEF e MÉD** (MÉD = meio-campo). O overall da carta é o atributo da posição: PD/PE/AT → ATA;
+GL/ZC/ZD/ZE → DEF; VOL/MC/MEI → MÉD. (Nos prints, para atacantes e zagueiros, MÉD parece a média de ATA e DEF,
+mas isso é coincidência dos valores secundários; nos meias a MÉD é a nota principal, ex.: Rice 51/84/92.)
 
 **Identidade própria:** sem nome, logo, mascote, personagens ou arte do OSM. Mantenho a organização de telas
 típica do gênero e uma paleta parecida (azul-marinho, dourado, ciano, botões verdes), mas com layout, avatares
@@ -27,7 +28,7 @@ típica do gênero e uma paleta parecida (azul-marinho, dourado, ciano, botões 
 
 ## 1. Stack (decidido)
 
-- **Vite + React 18 + TypeScript** (strict). Estado da UI com **Zustand** (leve, funciona fora do React).
+- **Vite + React 19 + TypeScript** (strict). Estado da UI com **Zustand** (leve, funciona fora do React).
 - **Vitest** para testes; **tsx** para rodar scripts de calibração em Node.
 - **IndexedDB** via `idb` (saves); `localStorage` só para configurações.
 - **PWA** via `vite-plugin-pwa` (Workbox, precache de tudo → offline total).
@@ -67,12 +68,12 @@ típica do gênero e uma paleta parecida (azul-marinho, dourado, ciano, botões 
 ## 3. Modelos de dados (resumo)
 
 ```ts
-type Pos = 'GL'|'ZE'|'ZC'|'ZD'|'LE'|'LD'|'VOL'|'MC'|'MEI'|'PE'|'PD'|'AT';
+type Pos = 'GL'|'ZC'|'ZD'|'ZE'|'VOL'|'MC'|'MEI'|'PD'|'PE'|'AT';   // ZD/ZE = laterais
 type Sector = 'GOL'|'DEF'|'MEI'|'ATA';
 
 Player {
   id, name, shortName, age, birthDay, nationality, positions: Pos[],   // 1ª = principal
-  ata, def,                 // 1..99 ; med = (ata+def)/2 derivado
+  ata, def, med,            // 1..99, independentes; overall = atributo da posição
   potential,                // teto oculto; a UI mostra estimativa (★) com incerteza
   fitness, morale,          // CF e MOR 0..100
   form: number[],           // últimas 5 notas
@@ -155,17 +156,16 @@ passa para o Worker por `postMessage`. Estimativa: ~5–7 mil jogadores, save de
 ## 6. Mundo e dados
 
 **Ligas jogáveis (completas)**: Brasileirão (20), Premier League (20), La Liga (20), Liga Portugal (18),
-Ligue 1 (18), Serie A (20), Bundesliga (18). ≈ 134 clubes.
+Ligue 1 (18), Serie A (20), Bundesliga (18) = 134 clubes, com os elencos da planilha enviada pelo usuário
+(`data/fonte/elencos.csv`, 2.580 jogadores), completados até 24+ por clube com jogadores gerados (≈ 4.200 no total).
 
 **2ª divisões "leves"**: cada país tem uma 2ª divisão com elencos gerados, cujos jogos usam um modelo rápido
 de placar (sem eventos). Permite acesso/descenso (3 sobem/3 descem; 2 em ligas de 18). Toggle para desligar.
 
-**Clubes de apoio (sem liga simulada)**: Europa (Ajax, PSV, Feyenoord, Celtic, Rangers, Galatasaray,
-Fenerbahçe, Club Brugge, Salzburg, Shakhtar…), América do Sul (Boca, River, Racing, Peñarol, Nacional,
-Atlético Nacional, Colo-Colo, Olimpia, LDU, Independiente del Valle…), outros continentes para o Mundial
-(Al Hilal, Al Ahly, Monterrey, América, Seattle, Urawa, Auckland…). Têm elenco, treinam e negociam como os
-demais; vagas continentais deles são sorteadas por reputação. Liga Argentina completa e Eredivisie/MLS/Saudi
-são "extras se der".
+**Clubes de apoio (sem liga simulada)**: os 26 clubes sul-americanos não brasileiros da Libertadores 2026
+(planilha). Com os 6 brasileiros mais bem colocados formam os 32 da fase de grupos. A Champions usa só clubes das
+6 ligas europeias do jogo (são 94, sobra para 36). Para Sul-Americana e Mundial (clubes de outros continentes)
+entram clubes extras com elenco gerado (marco 6). Têm elenco, treinam e negociam como os demais.
 
 **Competições**: Champions (fase de liga suíça 36 → playoffs 9º–24º → oitavas…final; alternativa grupos+mata-mata
 em config), Europa League (extra), Libertadores (8 grupos de 4 → mata-mata ida/volta, final única),
@@ -175,15 +175,18 @@ Vagas continentais por posição na liga e campeões de copa, recalculadas a cad
 
 **Arquivos em `/data`** (validados por `npm run data:check`):
 ```
-data/leagues.json            ligas, nº de times, vagas continentais, premiação, TV
-data/competitions.json       formatos das copas/continentais
-data/clubs/<pais>.json       clubes: nome, cores, CrestSpec, reputação, estádio, manager fictício,
-                             e jogadores reais conhecidos (nome, idade, nac, posições, ata, def, potencial)
-data/names/<nacionalidade>.json   pools de nomes/sobrenomes para geração procedural
+data/fonte/elencos.csv       ELENCOS (planilha do usuário): Liga, Time, Confianca, Jogador, Idade, Nacionalidade,
+                             Posicao, ATA, DEF, MED. Editável no Excel/Google Planilhas (salvar como CSV).
+data/fonte/elencos-original.xlsx   a planilha original, para referência
+data/escala.json             curva aplicada a ATA/DEF/MÉD da planilha (97→92, 90→87, 80→78, 70→69)
+data/ligas.json              ligas, critérios de desempate, TV, nível
+data/clubes.json             por clube: sigla, cores, padrão do escudo, reputação, estádio, capacidade
+data/paises.json             nacionalidade → código da bandeira e grupo de nomes
+data/nomes.json              nomes e sobrenomes por grupo, para jogadores e managers gerados
 ```
-Jogadores reais com overalls plausíveis (craques 85–95, titulares 75–85, reservas 60–72) até onde vai meu
-conhecimento (elencos aprox. 2025/26 — **não serão exatos**); o gerador completa cada clube até 22–26
-jogadores com posições equilibradas e qualidade coerente com a reputação do clube.
+A planilha é lida direto ao criar um jogo novo (não há etapa de conversão): editar a planilha e iniciar uma
+nova carreira já usa os dados novos. O gerador completa cada clube até 24+ jogadores (mínimo por posição:
+3 GL, 4 ZC, 2 ZD, 2 ZE, 2 VOL, 3 MC, 2 MEI, 2 PD, 2 PE, 3 AT) com qualidade próxima à do elenco.
 
 **Escudos**: `CrestSpec {shape, pattern (listras verticais, faixas, metade, faixa diagonal, cruz, liso),
 colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSON para trocar por imagem própria.
@@ -194,7 +197,7 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 - **Valor** = f(overall, idade, potencial, posição, liga) — fórmula fechada, não depende de "mercado", portanto
   **sem inflação**. Escala parecida com os prints: overall 80 (24 anos) ≈ 10M; 90 ≈ 45M; 70 ≈ 2M; 60 ≈ 0,5M
   (`10M · e^(0,15·(ovr−80))` × fatores de idade/potencial). Salário anual ≈ 8–12% do valor.
-- **Treino**: cada professor (Ata, Mei, Zag, Gol; Laterais desbloqueia no nível 5; Universal com 25 créditos)
+- **Treino**: cada professor (Ata, Mei, Zag, Gol, como no print; Universal com 25 créditos)
   treina 1 jogador por ciclo. Ao fim do ciclo, sorteio com chance
   `p = base(idade) × gap(potencial − atual) × moral × centroDeTreino × (1 − penalidade de overall alto)`;
   sucesso = +1 no atributo do setor (meias alternam ATA/DEF). Jovens com potencial alto ≈ 80–95%; 30+ caem
@@ -209,8 +212,7 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
   estádio/CT. Caixa negativo bloqueia compras; CPU endividada vende.
 - **Créditos de treino** (substituem a moeda premium): +1 por vitória, + por objetivo/título/nível, bônus
   diário grátis. Usos: treino instantâneo, destravar Universal, acelerar olheiro. Nada é comprado com dinheiro real.
-- **Nível do manager**: XP por vitórias, objetivos e títulos. Desbloqueios: slots de venda (2→4→6), professor
-  de laterais, desconto de infraestrutura.
+- **Nível do manager**: XP por vitórias, objetivos e títulos. Desbloqueios: slots de venda (2→4→6), slot extra no olheiro, desconto de infraestrutura.
 - **Preparação da partida** (Péssimo → Excelente): sobe ao definir tática para o jogo, ver o relatório do
   Analista sobre o adversário, completar treinos no dia, escalar time descansado. Efeito −2%..+3%.
 
@@ -265,8 +267,8 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 
 ## 11. Marcos (ordem do pedido) e o que entrego em cada um
 
-1. **Este documento** + repositório inicial. ← *estamos aqui*
-2. Núcleo: modelos, dados JSON + gerador, motor de partida, calendário, ligas; testes; `calibrate:matches`.
+1. **Este documento** + repositório inicial. ✅
+2. Núcleo: modelos, dados + gerador, motor de partida, calendário, ligas; testes; `calibrate:matches`. ✅
 3. IA da CPU + economia; `calibrate:world` (20 temporadas) estável.
 4. UI base: home, elenco, escalação/táticas, tabelas, partida ao vivo, avançar dia.
 5. Treino e Mercado completos.
@@ -284,11 +286,13 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D2 | `World` é JSON puro, mutado in-place pela simulação | desempenho; UI re-renderiza por contador de versão |
 | D3 | Dia único na thread principal; lotes no Worker | simples e rápido; evita duplicar estado o tempo todo |
 | D4 | Resultado de partida determinístico por fixture | ao vivo = instantâneo, e reprodutível em testes |
-| D5 | Atributos ATA/DEF, MÉD = média, overall por posição | igual à lógica observada nos prints |
+| D5 | Atributos ATA/DEF/MÉD independentes, overall = atributo da posição | igual à planilha e aos prints |
 | D6 | Valor por fórmula fechada | economia sem inflação em 20+ temporadas |
 | D7 | Calendário único ago–mai (inclui Brasil) | um só gerador de calendário e janelas |
 | D8 | 2ª divisões leves com modelo rápido de placar | acesso/descenso sem dobrar o custo de simulação |
-| D9 | Clubes de apoio sem liga para continentais/Mundial | Champions/Libertadores/Mundial completos sem 10 ligas extras |
+| D9 | Clubes de apoio sem liga (os 26 da Libertadores) + extras gerados no marco 6 | continentais completos sem ligas extras |
 | D10 | Champions no formato atual (suíço) com alternativa em config | pedido; fallback se o sorteio der problema |
 | D11 | Sem marca/arte/personagens do jogo original; avatares e escudos SVG próprios | identidade própria, sem material protegido |
-| D12 | Elencos reais aproximados (conhecimento até 2025/26) + preenchimento procedural | não há fonte offline exata; JSON editável corrige |
+| D12 | Elencos da planilha do usuário (CSV) + preenchimento procedural | fonte editável no Excel |
+| D13 | Curva de escala em `data/escala.json` (topo 92: Mbappé, Haaland, Yamal) | pedido do usuário; reversível |
+| D14 | Variação de "dia" por time (±4%) e estado do jogo (quem vence recua) no motor | zebras e viradas realistas |

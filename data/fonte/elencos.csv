@@ -1,0 +1,2581 @@
+﻿Liga,Time,Confianca,Jogador,Idade,Nacionalidade,Posicao,ATA,DEF,MED
+Premier League,Arsenal,alta,Raya,31,Espanha,GL,11,87,27
+Premier League,Arsenal,alta,Kepa,32,Espanha,GL,8,74,21
+Premier League,Arsenal,alta,Saliba,25,França,ZC,15,91,57
+Premier League,Arsenal,alta,Gabriel,28,Brasil,ZC,14,90,51
+Premier League,Arsenal,alta,Mosquera,22,Espanha,ZC,19,79,47
+Premier League,Arsenal,alta,Timber,25,Holanda,ZD,29,86,57
+Premier League,Arsenal,alta,White,29,Inglaterra,ZD,40,85,57
+Premier League,Arsenal,alta,Calafiori,24,Itália,ZE,45,86,61
+Premier League,Arsenal,alta,Hincapié,24,Equador,ZE,25,83,58
+Premier League,Arsenal,alta,Lewis-Skelly,20,Inglaterra,ZE,41,78,53
+Premier League,Arsenal,alta,Rice,27,Inglaterra,VOL,51,84,92
+Premier League,Arsenal,alta,Zubimendi,27,Espanha,VOL,39,79,87
+Premier League,Arsenal,alta,Merino,30,Espanha,MC,65,57,83
+Premier League,Arsenal,alta,Ødegaard,28,Noruega,MEI,74,44,90
+Premier League,Arsenal,alta,Eze,28,Inglaterra,MEI,69,51,85
+Premier League,Arsenal,alta,Nørgaard,32,Dinamarca,MC,60,52,77
+Premier League,Arsenal,alta,Nwaneri,19,Inglaterra,MEI,68,41,75
+Premier League,Arsenal,alta,Saka,25,Inglaterra,PD,93,20,66
+Premier League,Arsenal,alta,Madueke,24,Inglaterra,PD,83,24,59
+Premier League,Arsenal,alta,Martinelli,25,Brasil,PE,85,24,51
+Premier League,Arsenal,alta,Trossard,32,Bélgica,PE,83,33,59
+Premier League,Arsenal,alta,Gyökeres,28,Suécia,AT,89,12,47
+Premier League,Arsenal,alta,Havertz,27,Alemanha,AT,85,10,52
+Premier League,Arsenal,alta,Jesus,29,Brasil,AT,80,15,47
+Premier League,Aston Villa,alta,Martínez,34,Argentina,GL,11,87,27
+Premier League,Aston Villa,alta,Bizot,35,Holanda,GL,9,72,18
+Premier League,Aston Villa,alta,Konsa,29,Inglaterra,ZC,18,83,48
+Premier League,Aston Villa,alta,Torres,29,Espanha,ZC,14,81,50
+Premier League,Aston Villa,alta,Mings,33,Inglaterra,ZC,18,78,44
+Premier League,Aston Villa,alta,Cash,29,Polônia,ZD,39,83,58
+Premier League,Aston Villa,alta,Maatsen,24,Holanda,ZE,25,79,54
+Premier League,Aston Villa,alta,Digne,33,França,ZE,37,77,52
+Premier League,Aston Villa,alta,Tielemans,29,Bélgica,MC,64,67,84
+Premier League,Aston Villa,alta,McGinn,32,Escócia,MC,58,64,82
+Premier League,Aston Villa,alta,Kamara,27,França,VOL,44,71,83
+Premier League,Aston Villa,alta,Onana,25,Bélgica,VOL,45,76,82
+Premier League,Aston Villa,alta,Bogarde,22,Holanda,VOL,40,63,73
+Premier League,Aston Villa,alta,Rogers,24,Inglaterra,MEI,79,39,85
+Premier League,Aston Villa,alta,Buendía,30,Argentina,PD,77,19,48
+Premier League,Aston Villa,alta,Sancho,26,Inglaterra,PE,80,24,51
+Premier League,Aston Villa,alta,Watkins,30,Inglaterra,AT,86,18,45
+Premier League,Aston Villa,alta,Guessand,25,Costa do Marfim,AT,78,9,44
+Premier League,Bournemouth,media,Petrović,26,Sérvia,GL,10,78,21
+Premier League,Bournemouth,media,Travers,27,Irlanda,GL,7,66,18
+Premier League,Bournemouth,media,Senesi,29,Argentina,ZC,16,81,46
+Premier League,Bournemouth,media,Diakité,26,França,ZC,14,78,45
+Premier League,Bournemouth,media,Smith,35,Inglaterra,ZD,32,76,57
+Premier League,Bournemouth,media,Hill,23,Inglaterra,ZD,27,74,53
+Premier League,Bournemouth,media,Truffert,25,França,ZE,40,77,58
+Premier League,Bournemouth,media,Adams,27,Estados Unidos,VOL,38,65,81
+Premier League,Bournemouth,media,Scott,23,Inglaterra,MC,63,64,79
+Premier League,Bournemouth,media,Christie,31,Inglaterra,MC,50,61,78
+Premier League,Bournemouth,media,Brooks,25,País de Gales,MEI,69,43,73
+Premier League,Bournemouth,media,Kluivert,27,Holanda,MEI,69,43,81
+Premier League,Bournemouth,media,Tavernier,27,Inglaterra,PD,80,17,57
+Premier League,Bournemouth,media,Rayan,20,Brasil,PE,81,22,48
+Premier League,Bournemouth,media,Sinisterra,27,Colômbia,PE,73,25,45
+Premier League,Bournemouth,media,Evanilson,27,Brasil,AT,81,15,42
+Premier League,Bournemouth,media,Kroupi,20,França,AT,79,13,41
+Premier League,Bournemouth,media,Araujo,24,Brasil,ZD,38,74,55
+Premier League,Brentford,media,Kelleher,28,Irlanda,GL,10,81,24
+Premier League,Brentford,media,Valdimarsson,25,Islândia,GL,7,68,17
+Premier League,Brentford,media,Collins,26,Irlanda,ZC,16,78,49
+Premier League,Brentford,media,Van den Berg,24,Holanda,ZC,10,78,46
+Premier League,Brentford,media,Ajer,28,Noruega,ZC,15,78,43
+Premier League,Brentford,media,Pinnock,32,Inglaterra,ZC,18,76,46
+Premier League,Brentford,media,Kayode,22,Itália,ZD,37,77,56
+Premier League,Brentford,media,Hickey,24,Escócia,ZE,28,77,56
+Premier League,Brentford,media,Henry,29,Inglaterra,ZE,38,76,53
+Premier League,Brentford,media,Janelt,28,Alemanha,VOL,43,68,78
+Premier League,Brentford,media,Yarmolyuk,22,Ucrânia,MC,58,54,78
+Premier League,Brentford,media,Jensen,30,Dinamarca,MC,52,65,78
+Premier League,Brentford,media,Henderson,36,Inglaterra,MC,55,52,75
+Premier League,Brentford,media,Damsgaard,26,Dinamarca,MEI,72,37,80
+Premier League,Brentford,media,Schade,25,Alemanha,PE,81,17,55
+Premier League,Brentford,media,Carvalho,24,Portugal,PD,77,27,47
+Premier League,Brentford,media,Lewis-Potter,25,Inglaterra,PE,77,26,45
+Premier League,Brentford,media,Thiago,25,Brasil,AT,81,14,49
+Premier League,Brentford,media,Ouattara,24,Burkina Faso,AT,77,10,41
+Premier League,Brighton,alta,Verbruggen,24,Holanda,GL,9,83,26
+Premier League,Brighton,alta,Steele,34,Inglaterra,GL,9,70,19
+Premier League,Brighton,alta,Dunk,35,Inglaterra,ZC,14,80,49
+Premier League,Brighton,alta,Van Hecke,26,Holanda,ZC,17,82,46
+Premier League,Brighton,alta,Webster,32,Inglaterra,ZC,14,78,47
+Premier League,Brighton,alta,Igor,29,Brasil,ZC,10,78,46
+Premier League,Brighton,alta,Veltman,35,Holanda,ZD,31,77,51
+Premier League,Brighton,alta,De Cuyper,25,Bélgica,ZD,35,78,59
+Premier League,Brighton,alta,Kadıoğlu,27,Turquia,ZE,42,83,53
+Premier League,Brighton,alta,Baleba,22,Camarões,VOL,47,67,81
+Premier League,Brighton,alta,Wieffer,26,Holanda,VOL,40,72,78
+Premier League,Brighton,alta,Ayari,23,Suécia,MC,64,57,81
+Premier League,Brighton,alta,Gómez,23,Paraguai,MC,52,65,77
+Premier League,Brighton,alta,O'Riley,25,Dinamarca,MC,53,64,80
+Premier League,Brighton,alta,Mitoma,29,Japão,PE,80,21,56
+Premier League,Brighton,alta,Minteh,22,Gâmbia,PD,82,21,54
+Premier League,Brighton,alta,Hinshelwood,21,Inglaterra,PD,77,21,48
+Premier League,Brighton,alta,Gruda,22,Alemanha,PE,77,17,50
+Premier League,Brighton,alta,Rutter,24,França,AT,80,19,46
+Premier League,Brighton,alta,Welbeck,36,Inglaterra,AT,77,9,44
+Premier League,Brighton,alta,Kostoulas,19,Grécia,AT,78,13,43
+Premier League,Chelsea,alta,Sánchez,29,Espanha,GL,8,80,21
+Premier League,Chelsea,alta,Jørgensen,24,Dinamarca,GL,9,77,22
+Premier League,Chelsea,alta,Colwill,23,Inglaterra,ZC,15,82,46
+Premier League,Chelsea,alta,Fofana,26,França,ZC,14,81,50
+Premier League,Chelsea,alta,Chalobah,27,Inglaterra,ZC,20,81,51
+Premier League,Chelsea,alta,Badiashile,25,França,ZC,19,79,47
+Premier League,Chelsea,alta,Tosin,28,Nigéria,ZC,15,78,43
+Premier League,Chelsea,alta,Gusto,23,França,ZD,32,82,58
+Premier League,Chelsea,alta,James,27,Inglaterra,ZD,42,84,57
+Premier League,Chelsea,alta,Cucurella,28,Espanha,ZE,24,84,61
+Premier League,Chelsea,alta,Hato,20,Holanda,ZE,28,79,59
+Premier League,Chelsea,alta,Caicedo,25,Equador,VOL,44,70,87
+Premier League,Chelsea,alta,Lavia,22,Bélgica,VOL,48,73,80
+Premier League,Chelsea,alta,Fernández,25,Argentina,MC,54,65,86
+Premier League,Chelsea,alta,Andrey Santos,22,Brasil,MC,60,60,81
+Premier League,Chelsea,alta,Palmer,24,Inglaterra,MEI,79,53,92
+Premier League,Chelsea,alta,Estêvão,19,Brasil,PD,85,22,58
+Premier League,Chelsea,alta,Neto,26,Portugal,PD,84,23,53
+Premier League,Chelsea,alta,Gittens,22,Inglaterra,PE,82,26,57
+Premier League,Chelsea,alta,Garnacho,22,Argentina,PE,83,31,55
+Premier League,Chelsea,alta,João Pedro,25,Brasil,AT,86,11,48
+Premier League,Chelsea,alta,Delap,23,Inglaterra,AT,81,18,46
+Premier League,Chelsea,alta,Guiu,20,Espanha,AT,77,18,45
+Premier League,Chelsea,alta,George,20,Inglaterra,PD,79,19,47
+Premier League,Coventry City,baixa,Binks,24,Inglaterra,ZC,13,70,43
+Premier League,Coventry City,baixa,Thomas,27,Inglaterra,ZC,9,69,39
+Premier League,Coventry City,baixa,Bassette,27,Inglaterra,ZC,9,68,39
+Premier League,Coventry City,baixa,Mason-Clark,27,Inglaterra,PD,68,22,41
+Premier League,Coventry City,baixa,Wright,28,Inglaterra,ZD,23,69,52
+Premier League,Coventry City,baixa,Dasilva,27,Inglaterra,ZE,34,68,43
+Premier League,Coventry City,baixa,Kitching,30,Inglaterra,ZE,31,67,51
+Premier League,Coventry City,baixa,Eccles,27,Inglaterra,MC,53,60,71
+Premier League,Coventry City,baixa,Sheaf,26,Inglaterra,MC,56,58,71
+Premier League,Coventry City,baixa,Grimes,31,Inglaterra,MC,51,52,70
+Premier League,Coventry City,baixa,Rudoni,24,Inglaterra,MEI,63,36,72
+Premier League,Coventry City,baixa,Torp,27,Dinamarca,AT,73,12,45
+Premier League,Coventry City,baixa,Sakamoto,26,Japão,PE,69,25,47
+Premier League,Coventry City,baixa,Simms,25,Inglaterra,AT,72,11,40
+Premier League,Crystal Palace,alta,Henderson,29,Inglaterra,GL,10,81,26
+Premier League,Crystal Palace,alta,Benítez,33,Argentina,GL,7,70,18
+Premier League,Crystal Palace,alta,Lacroix,26,França,ZC,15,82,51
+Premier League,Crystal Palace,alta,Richards,26,Inglaterra,ZC,15,79,45
+Premier League,Crystal Palace,alta,Canvot,20,França,ZC,13,74,42
+Premier League,Crystal Palace,alta,Muñoz,30,Colômbia,ZD,36,82,58
+Premier League,Crystal Palace,alta,Mitchell,25,Inglaterra,ZE,41,81,52
+Premier League,Crystal Palace,alta,Clyne,35,Inglaterra,ZD,22,70,46
+Premier League,Crystal Palace,alta,Lerma,32,Colômbia,VOL,46,68,81
+Premier League,Crystal Palace,alta,Hughes,31,Inglaterra,VOL,42,73,80
+Premier League,Crystal Palace,alta,Wharton,22,Inglaterra,MC,50,67,82
+Premier League,Crystal Palace,alta,Kamada,30,Japão,MC,58,59,79
+Premier League,Crystal Palace,alta,Sosa,28,Croácia,ZE,37,76,55
+Premier League,Crystal Palace,alta,Johnson,25,País de Gales,PD,78,30,51
+Premier League,Crystal Palace,alta,Sarr,28,Senegal,PE,82,28,54
+Premier League,Crystal Palace,alta,Mateta,29,França,AT,83,17,49
+Premier League,Crystal Palace,alta,Pino,23,Espanha,PD,79,24,54
+Premier League,Crystal Palace,alta,Nketiah,27,Inglaterra,AT,78,17,48
+Premier League,Crystal Palace,alta,Strand Larsen,26,Noruega,AT,80,19,46
+Premier League,Crystal Palace,alta,Devenny,21,Irlanda do Norte,MC,43,54,70
+Premier League,Everton,media,Pickford,32,Inglaterra,GL,8,84,27
+Premier League,Everton,media,Tarkowski,34,Inglaterra,ZC,15,82,46
+Premier League,Everton,media,Keane,33,Inglaterra,ZC,20,79,47
+Premier League,Everton,media,Branthwaite,24,Inglaterra,ZC,19,82,47
+Premier League,Everton,media,O'Brien,33,Irlanda,ZC,19,77,45
+Premier League,Everton,media,Mykolenko,27,Ucrânia,ZE,37,78,53
+Premier League,Everton,media,Patterson,25,Inglaterra,ZD,29,77,49
+Premier League,Everton,media,Coleman,38,Irlanda,ZD,29,72,45
+Premier League,Everton,media,Garner,25,Inglaterra,VOL,40,68,80
+Premier League,Everton,media,Gueye,37,Senegal,VOL,47,72,80
+Premier League,Everton,media,Iroegbunam,23,Inglaterra,VOL,36,67,77
+Premier League,Everton,media,Dibling,21,Inglaterra,MEI,64,33,72
+Premier League,Everton,media,Alcaraz,24,Argentina,MC,50,61,76
+Premier League,Everton,media,Ndiaye,26,Senegal,PE,81,22,54
+Premier League,Everton,media,Grealish,31,Inglaterra,MEI,66,40,82
+Premier League,Everton,media,Dewsbury-Hall,27,Inglaterra,MC,62,59,79
+Premier League,Everton,media,McNeil,26,Inglaterra,PD,78,23,47
+Premier League,Everton,media,Barry,24,França,AT,76,17,41
+Premier League,Everton,media,Beto,28,Guiné-Bissau,AT,79,15,45
+Premier League,Everton,media,Armstrong,21,Inglaterra,MC,50,59,71
+Premier League,Fulham,media,Leno,35,Alemanha,GL,10,81,26
+Premier League,Fulham,media,Benda,28,Alemanha,GL,7,66,18
+Premier League,Fulham,media,Bassey,26,Nigéria,ZC,18,79,44
+Premier League,Fulham,media,Diop,25,França,ZC,12,78,45
+Premier League,Fulham,media,Andersen,30,Dinamarca,ZC,16,81,46
+Premier League,Fulham,media,Cuenca,25,Espanha,ZC,14,73,43
+Premier League,Fulham,media,Tete,30,Holanda,ZD,28,76,57
+Premier League,Fulham,media,Robinson,29,Estados Unidos,ZE,41,79,54
+Premier League,Fulham,media,Castagne,30,Bélgica,ZD,24,76,53
+Premier League,Fulham,media,Reed,31,Inglaterra,VOL,41,71,76
+Premier League,Fulham,media,Berge,28,Noruega,VOL,42,75,80
+Premier League,Fulham,media,Lukić,30,Sérvia,MC,49,63,77
+Premier League,Fulham,media,Cairney,35,Escócia,MC,48,57,74
+Premier League,Fulham,media,Pereira,30,Brasil,MEI,71,40,80
+Premier League,Fulham,media,Smith Rowe,26,Inglaterra,MEI,70,43,79
+Premier League,Fulham,media,Wilson,29,País de Gales,PD,79,19,49
+Premier League,Fulham,media,Iwobi,30,Nigéria,MEI,73,41,80
+Premier League,Fulham,media,Traoré,30,Espanha,PD,78,20,54
+Premier League,Fulham,media,Jiménez,35,México,AT,79,16,48
+Premier League,Fulham,media,Muniz,25,Brasil,AT,77,10,43
+Premier League,Fulham,media,King,24,Inglaterra,AT,74,16,45
+Premier League,Fulham,media,Sessegnon,26,Inglaterra,PE,74,16,46
+Premier League,Hull City,baixa,Ingram,33,Inglaterra,GL,7,64,18
+Premier League,Hull City,baixa,Pandur,26,Croácia,GL,8,66,20
+Premier League,Hull City,baixa,Hughes,30,Inglaterra,ZC,13,67,39
+Premier League,Hull City,baixa,Slater,22,Inglaterra,ZD,29,68,48
+Premier League,Hull City,baixa,Giles,21,Inglaterra,ZE,29,67,45
+Premier League,Hull City,baixa,Longman,25,Inglaterra,AT,72,17,41
+Premier League,Hull City,baixa,Millar,28,Escócia,MC,42,46,70
+Premier League,Hull City,baixa,Docherty,28,Inglaterra,MC,53,58,71
+Premier League,Hull City,baixa,Kesler-Hayden,22,Inglaterra,PD,70,25,41
+Premier League,Hull City,baixa,Pitman,29,Inglaterra,MEI,64,37,70
+Premier League,Hull City,baixa,Belloumi,26,Argélia,MEI,64,32,72
+Premier League,Hull City,baixa,Joseph,24,Inglaterra,AT,68,16,37
+Premier League,Hull City,baixa,Hudlin,25,Inglaterra,PE,68,19,40
+Premier League,Ipswich Town,baixa,Walton,31,Inglaterra,GL,7,66,20
+Premier League,Ipswich Town,baixa,Greaves,25,Inglaterra,ZC,13,75,42
+Premier League,Ipswich Town,baixa,Burgess,31,Austrália,ZC,13,73,41
+Premier League,Ipswich Town,baixa,Tuanzebe,29,Inglaterra,ZC,12,70,43
+Premier League,Ipswich Town,baixa,Johnson,26,Inglaterra,ZD,26,74,51
+Premier League,Ipswich Town,baixa,Clarke,25,Inglaterra,ZC,16,70,39
+Premier League,Ipswich Town,baixa,Morsy,35,Egito,VOL,33,67,72
+Premier League,Ipswich Town,baixa,Hutchinson,22,Inglaterra,MC,47,60,73
+Premier League,Ipswich Town,baixa,Philogene,24,Inglaterra,MEI,72,37,76
+Premier League,Ipswich Town,baixa,Chaplin,29,Inglaterra,PD,74,29,44
+Premier League,Ipswich Town,baixa,Szmodics,31,Irlanda,AT,76,14,40
+Premier League,Ipswich Town,baixa,Hirst,30,Escócia,AT,73,17,41
+Premier League,Ipswich Town,baixa,Al-Hamadi,24,Iraque,AT,72,15,44
+Premier League,Ipswich Town,baixa,Broadhead,28,País de Gales,MEI,61,36,73
+Premier League,Ipswich Town,baixa,Enciso,22,Paraguai,PE,74,23,46
+Premier League,Leeds United,media,Darlow,36,Inglaterra,GL,8,77,22
+Premier League,Leeds United,media,Struijk,27,Holanda,ZC,14,77,48
+Premier League,Leeds United,media,Rodon,28,País de Gales,ZC,12,78,45
+Premier League,Leeds United,media,Bijol,27,Eslovênia,ZC,13,79,48
+Premier League,Leeds United,media,Okafor,26,Suíça,ZC,12,76,46
+Premier League,Leeds United,media,Bogle,25,Inglaterra,ZD,35,76,57
+Premier League,Leeds United,media,Justin,27,Inglaterra,ZD,23,77,53
+Premier League,Leeds United,media,Gudmundsson,27,Islândia,ZE,38,76,51
+Premier League,Leeds United,media,Ampadu,26,País de Gales,VOL,44,66,79
+Premier League,Leeds United,media,Tanaka,28,Japão,VOL,44,73,78
+Premier League,Leeds United,media,Stach,28,Alemanha,MC,58,64,77
+Premier League,Leeds United,media,Gruev,26,Bulgária,MC,60,55,76
+Premier League,Leeds United,media,Longstaff,26,Inglaterra,MC,56,52,75
+Premier League,Leeds United,media,Aaronson,25,Estados Unidos,MEI,67,41,78
+Premier League,Leeds United,media,Gnonto,23,Itália,PE,77,27,50
+Premier League,Leeds United,media,James,28,País de Gales,PD,77,22,49
+Premier League,Leeds United,media,Piroe,27,Holanda,AT,76,10,44
+Premier League,Leeds United,media,Calvert-Lewin,29,Inglaterra,AT,79,12,47
+Premier League,Leeds United,media,Bamford,33,Inglaterra,AT,74,18,41
+Premier League,Leeds United,media,Nmecha,25,Alemanha,MC,54,56,79
+Premier League,Leeds United,media,Harrison,30,Inglaterra,PE,77,21,47
+Premier League,Liverpool,alta,Alisson,34,Brasil,GL,11,89,27
+Premier League,Liverpool,alta,Mamardashvili,26,Geórgia,GL,10,82,22
+Premier League,Liverpool,alta,Van Dijk,35,Holanda,ZC,19,89,56
+Premier League,Liverpool,alta,Konaté,27,França,ZC,18,86,49
+Premier League,Liverpool,alta,Gomez,29,Inglaterra,ZC,11,80,49
+Premier League,Liverpool,alta,Ekitiké,24,França,AT,86,19,49
+Premier League,Liverpool,alta,Frimpong,25,Holanda,ZD,29,84,53
+Premier League,Liverpool,alta,Bradley,23,Irlanda do Norte,ZD,39,81,58
+Premier League,Liverpool,alta,Robertson,32,Escócia,ZE,25,83,53
+Premier League,Liverpool,alta,Kerkez,23,Hungria,ZE,42,81,56
+Premier League,Liverpool,alta,Mac Allister,27,Argentina,MC,60,64,88
+Premier League,Liverpool,alta,Szoboszlai,26,Hungria,MC,63,70,88
+Premier League,Liverpool,alta,Gravenberch,24,Holanda,MC,65,68,87
+Premier League,Liverpool,alta,Jones,25,Inglaterra,MC,49,53,80
+Premier League,Liverpool,alta,Endo,33,Japão,VOL,38,69,78
+Premier League,Liverpool,alta,Wirtz,23,Alemanha,MEI,75,40,89
+Premier League,Liverpool,alta,Salah,34,Egito,PD,94,34,56
+Premier League,Liverpool,alta,Gakpo,27,Holanda,PE,86,25,57
+Premier League,Liverpool,alta,Isak,27,Suécia,AT,90,17,53
+Premier League,Liverpool,alta,Chiesa,29,Itália,PD,80,28,50
+Premier League,Liverpool,alta,Ngumoha,18,Inglaterra,PE,72,15,48
+Premier League,Liverpool,alta,Elliott,23,Inglaterra,MEI,72,38,80
+Premier League,Manchester City,alta,Donnarumma,27,Itália,GL,11,88,28
+Premier League,Manchester City,alta,Trafford,24,Inglaterra,GL,9,78,24
+Premier League,Manchester City,alta,Dias,29,Portugal,ZC,20,88,54
+Premier League,Manchester City,alta,Gvardiol,25,Croácia,ZC,13,88,53
+Premier League,Manchester City,alta,Aké,31,Holanda,ZC,16,83,49
+Premier League,Manchester City,alta,Khusanov,22,Uzbequistão,ZC,20,81,50
+Premier League,Manchester City,alta,Guéhi,26,Inglaterra,ZC,19,85,51
+Premier League,Manchester City,alta,Nunes,24,Portugal,ZE,33,84,53
+Premier League,Manchester City,alta,O'Reilly,20,Inglaterra,ZE,36,82,56
+Premier League,Manchester City,alta,Stones,32,Inglaterra,ZC,16,84,48
+Premier League,Manchester City,alta,Rodri,30,Espanha,VOL,48,83,95
+Premier League,Manchester City,alta,Bernardo Silva,32,Portugal,MEI,82,46,90
+Premier League,Manchester City,alta,Kovačić,32,Croácia,MC,57,61,82
+Premier League,Manchester City,alta,Reijnders,28,Holanda,MC,52,72,86
+Premier League,Manchester City,alta,Nico González,24,Espanha,VOL,40,70,83
+Premier League,Manchester City,alta,Foden,26,Inglaterra,MEI,82,42,89
+Premier League,Manchester City,alta,Cherki,23,França,MEI,73,39,86
+Premier League,Manchester City,alta,Doku,24,Bélgica,PE,86,34,51
+Premier League,Manchester City,alta,Savinho,22,Brasil,PD,84,26,60
+Premier League,Manchester City,alta,Semenyo,26,Gana,PD,87,30,60
+Premier League,Manchester City,alta,Marmoush,27,Egito,PE,85,33,56
+Premier League,Manchester City,alta,Haaland,26,Noruega,AT,97,22,52
+Premier League,Manchester City,alta,Gündoğan,36,Alemanha,MC,60,61,80
+Premier League,Manchester United,alta,Onana,30,Camarões,GL,9,79,20
+Premier League,Manchester United,alta,Bayındır,28,Turquia,GL,10,77,22
+Premier League,Manchester United,alta,Lammens,24,Bélgica,GL,9,78,21
+Premier League,Manchester United,alta,De Ligt,27,Holanda,ZC,11,82,48
+Premier League,Manchester United,alta,Maguire,33,Inglaterra,ZC,11,80,46
+Premier League,Manchester United,alta,Martínez,28,Argentina,ZC,20,83,51
+Premier League,Manchester United,alta,Yoro,21,França,ZC,19,80,45
+Premier League,Manchester United,alta,Heaven,20,Inglaterra,ZC,13,76,47
+Premier League,Manchester United,alta,Dalot,27,Portugal,ZD,25,82,53
+Premier League,Manchester United,alta,Mazraoui,29,Marrocos,ZD,34,81,59
+Premier League,Manchester United,alta,Shaw,31,Inglaterra,ZE,29,81,56
+Premier League,Manchester United,alta,Malacia,27,Holanda,ZE,39,75,57
+Premier League,Manchester United,alta,Casemiro,34,Brasil,VOL,42,69,82
+Premier League,Manchester United,alta,Ugarte,25,Uruguai,VOL,47,73,82
+Premier League,Manchester United,alta,Mainoo,21,Inglaterra,MC,51,57,81
+Premier League,Manchester United,alta,Fernandes,32,Portugal,MEI,73,52,90
+Premier League,Manchester United,alta,Mount,27,Inglaterra,MEI,71,37,78
+Premier League,Manchester United,alta,Mbeumo,27,Camarões,PD,86,24,54
+Premier League,Manchester United,alta,Cunha,27,Brasil,AT,86,17,46
+Premier League,Manchester United,alta,Zirkzee,25,Holanda,AT,79,19,45
+Premier League,Manchester United,alta,Šeško,23,Eslovênia,AT,83,12,46
+Premier League,Manchester United,alta,Diallo,24,Costa do Marfim,PD,80,21,51
+Premier League,Manchester United,alta,Dorgu,22,Dinamarca,ZE,27,78,53
+Premier League,Newcastle United,alta,Pope,34,Inglaterra,GL,9,83,21
+Premier League,Newcastle United,alta,Dúbravka,37,Eslováquia,GL,9,76,21
+Premier League,Newcastle United,alta,Botman,26,Holanda,ZC,19,85,49
+Premier League,Newcastle United,alta,Schär,35,Suíça,ZC,20,80,45
+Premier League,Newcastle United,alta,Burn,34,Inglaterra,ZC,19,82,46
+Premier League,Newcastle United,alta,Thiaw,25,Alemanha,ZC,12,80,45
+Premier League,Newcastle United,alta,Trippier,36,Inglaterra,ZD,26,80,52
+Premier League,Newcastle United,alta,Livramento,24,Inglaterra,ZD,33,81,55
+Premier League,Newcastle United,alta,Hall,22,Inglaterra,ZE,27,81,52
+Premier League,Newcastle United,alta,Tonali,26,Itália,MC,65,63,86
+Premier League,Newcastle United,alta,Guimarães,29,Brasil,MC,62,70,88
+Premier League,Newcastle United,alta,Joelinton,30,Brasil,MC,51,57,84
+Premier League,Newcastle United,alta,Willock,27,Inglaterra,MC,53,66,79
+Premier League,Newcastle United,alta,Miley,20,Inglaterra,MC,53,64,76
+Premier League,Newcastle United,alta,Ramsey,25,Inglaterra,MC,46,52,75
+Premier League,Newcastle United,alta,Barnes,29,Inglaterra,PE,84,21,57
+Premier League,Newcastle United,alta,Gordon,25,Inglaterra,PE,85,32,59
+Premier League,Newcastle United,alta,Murphy,31,Inglaterra,PD,79,24,48
+Premier League,Newcastle United,alta,Wissa,29,RD Congo,AT,81,18,42
+Premier League,Newcastle United,alta,Elanga,24,Suécia,PD,81,24,50
+Premier League,Newcastle United,alta,Osula,22,Inglaterra,AT,76,15,43
+Premier League,Newcastle United,alta,Woltemade,24,Alemanha,AT,84,18,45
+Premier League,Newcastle United,alta,Neave,22,Inglaterra,GL,8,70,19
+Premier League,Nottingham Forest,media,Sels,34,Bélgica,GL,10,80,25
+Premier League,Nottingham Forest,media,Vicário,30,Itália,GL,8,79,23
+Premier League,Nottingham Forest,media,Murillo,24,Brasil,ZC,16,84,50
+Premier League,Nottingham Forest,media,Milenković,29,Sérvia,ZC,13,81,46
+Premier League,Nottingham Forest,media,Morato,25,Brasil,ZC,11,79,49
+Premier League,Nottingham Forest,media,Williams,24,País de Gales,ZE,29,78,52
+Premier League,Nottingham Forest,media,Aina,30,Nigéria,ZD,27,81,57
+Premier League,Nottingham Forest,media,Sosa,28,Croácia,ZE,37,77,55
+Premier League,Nottingham Forest,media,Savona,32,Itália,ZD,34,76,57
+Premier League,Nottingham Forest,media,Yates,29,Inglaterra,VOL,44,72,78
+Premier League,Nottingham Forest,media,Anderson,24,Inglaterra,MC,62,66,83
+Premier League,Nottingham Forest,media,Gibbs-White,27,Inglaterra,MEI,77,50,85
+Premier League,Nottingham Forest,media,Sangaré,29,Costa do Marfim,VOL,38,72,79
+Premier League,Nottingham Forest,media,Dominguez,25,Argentina,MC,49,66,78
+Premier League,Nottingham Forest,media,Hudson-Odoi,26,Inglaterra,PE,80,32,55
+Premier League,Nottingham Forest,media,Ndoye,26,Suíça,PD,80,20,57
+Premier League,Nottingham Forest,media,Wood,28,Nova Zelândia,AT,82,14,50
+Premier League,Nottingham Forest,media,Jesus,25,Brasil,AT,79,15,47
+Premier League,Nottingham Forest,media,Zinchenko,30,Ucrânia,ZE,23,79,55
+Premier League,Nottingham Forest,media,Gibbs,20,Inglaterra,MC,45,51,70
+Premier League,Sunderland,media,Roefs,23,Holanda,GL,10,77,20
+Premier League,Sunderland,media,Patterson,26,Inglaterra,GL,7,66,17
+Premier League,Sunderland,media,Ballard,27,Inglaterra,ZC,17,76,44
+Premier League,Sunderland,media,Mukiele,29,França,ZC,13,77,44
+Premier League,Sunderland,media,Alderete,29,Paraguai,ZC,19,76,47
+Premier League,Sunderland,media,Hume,23,Inglaterra,ZE,28,75,53
+Premier League,Sunderland,media,Reinildo,32,Moçambique,ZE,24,78,56
+Premier League,Sunderland,media,Cirkin,25,Inglaterra,ZE,36,74,46
+Premier League,Sunderland,media,Sadiki,26,RD Congo,VOL,40,63,78
+Premier League,Sunderland,media,Xhaka,34,Suíça,MC,52,70,83
+Premier League,Sunderland,media,Neil,34,Inglaterra,MC,57,52,75
+Premier League,Sunderland,media,Le Fée,26,França,MEI,73,39,79
+Premier League,Sunderland,media,Rigg,19,Inglaterra,MEI,69,37,76
+Premier League,Sunderland,media,Aleksic,22,Sérvia,MC,46,58,70
+Premier League,Sunderland,media,Ba,22,França,MC,52,57,76
+Premier League,Sunderland,media,Adingra,24,Costa do Marfim,PE,79,21,56
+Premier League,Sunderland,media,Mayenda,20,França,AT,76,10,40
+Premier League,Sunderland,media,Brobbey,24,Holanda,AT,80,16,45
+Premier League,Sunderland,media,Isidor,25,França,AT,75,13,42
+Premier League,Sunderland,media,Traoré,31,Burkina Faso,PD,76,20,52
+Premier League,Sunderland,media,Angulo,22,Brasil,PE,73,22,47
+Premier League,Sunderland,media,Talbi,25,Marrocos,PE,74,26,47
+Premier League,Sunderland,media,Diarra,22,Senegal,PD,75,20,44
+Premier League,Tottenham Hotspur,alta,Vicario,30,Itália,GL,9,83,23
+Premier League,Tottenham Hotspur,alta,Kinsky,23,Rep. Tcheca,GL,8,74,22
+Premier League,Tottenham Hotspur,alta,Van de Ven,25,Holanda,ZC,17,85,50
+Premier League,Tottenham Hotspur,alta,Romero,28,Argentina,ZC,18,87,54
+Premier League,Tottenham Hotspur,alta,Dragusin,25,Romênia,ZC,14,79,45
+Premier League,Tottenham Hotspur,alta,Danso,28,Áustria,ZC,16,82,51
+Premier League,Tottenham Hotspur,alta,Porro,27,Espanha,ZD,36,82,52
+Premier League,Tottenham Hotspur,alta,Spence,26,Inglaterra,ZE,25,79,50
+Premier League,Tottenham Hotspur,alta,Udogie,23,Itália,ZE,32,80,50
+Premier League,Tottenham Hotspur,alta,Palhinha,31,Portugal,VOL,48,78,83
+Premier League,Tottenham Hotspur,alta,Bentancur,29,Uruguai,VOL,45,75,82
+Premier League,Tottenham Hotspur,alta,Sarr,24,Senegal,MC,62,64,81
+Premier League,Tottenham Hotspur,alta,Bissouma,30,Mali,VOL,44,64,79
+Premier League,Tottenham Hotspur,alta,Maddison,30,Inglaterra,MEI,69,46,83
+Premier League,Tottenham Hotspur,alta,Simons,23,Holanda,MEI,70,49,85
+Premier League,Tottenham Hotspur,alta,Kudus,26,Gana,PE,83,29,54
+Premier League,Tottenham Hotspur,alta,Tel,21,França,AT,79,16,42
+Premier League,Tottenham Hotspur,alta,Odobert,22,França,PE,77,21,49
+Premier League,Tottenham Hotspur,alta,Richarlison,29,Brasil,AT,80,16,48
+Premier League,Tottenham Hotspur,alta,Solanke,29,Inglaterra,AT,81,10,49
+Premier League,Tottenham Hotspur,alta,Kulusevski,26,Suécia,MEI,67,41,83
+Premier League,Tottenham Hotspur,alta,Gray,20,Inglaterra,PE,76,22,46
+La Liga,Real Madrid,alta,Courtois,34,Bélgica,GL,11,90,29
+La Liga,Real Madrid,alta,Lunin,27,Ucrânia,GL,9,80,21
+La Liga,Real Madrid,alta,Carvajal,34,Espanha,ZD,28,86,64
+La Liga,Real Madrid,alta,Alexander-Arnold,28,Inglaterra,ZD,45,86,58
+La Liga,Real Madrid,alta,Mendy,31,França,ZE,39,82,51
+La Liga,Real Madrid,alta,Carreras,23,Espanha,ZE,36,84,59
+La Liga,Real Madrid,alta,Fran García,27,Espanha,ZE,26,80,54
+La Liga,Real Madrid,alta,Militão,28,Brasil,ZC,14,86,50
+La Liga,Real Madrid,alta,Rüdiger,33,Alemanha,ZC,12,87,49
+La Liga,Real Madrid,alta,Huijsen,21,Espanha,ZC,12,85,53
+La Liga,Real Madrid,alta,Asencio,23,Espanha,ZC,16,80,45
+La Liga,Real Madrid,alta,Alaba,34,Áustria,ZC,18,80,47
+La Liga,Real Madrid,alta,Tchouaméni,26,França,VOL,45,71,88
+La Liga,Real Madrid,alta,Camavinga,24,França,VOL,45,72,85
+La Liga,Real Madrid,alta,Valverde,28,Uruguai,MC,67,71,91
+La Liga,Real Madrid,alta,Bellingham,23,Inglaterra,MEI,85,53,93
+La Liga,Real Madrid,alta,Güler,21,Turquia,MEI,79,52,86
+La Liga,Real Madrid,alta,Ceballos,30,Espanha,MC,54,60,79
+La Liga,Real Madrid,alta,Mastantuono,19,Argentina,PD,82,32,50
+La Liga,Real Madrid,alta,Vinícius Jr,26,Brasil,PE,94,30,67
+La Liga,Real Madrid,alta,Rodrygo,25,Brasil,PD,87,27,51
+La Liga,Real Madrid,alta,Mbappé,28,França,AT,97,18,51
+La Liga,Real Madrid,alta,Brahim,27,Marrocos,MEI,73,43,83
+La Liga,Real Madrid,alta,Endrick,20,Brasil,AT,80,20,42
+La Liga,Real Madrid,alta,Gonzalo,22,Espanha,AT,76,14,45
+La Liga,Barcelona,alta,Szczęsny,36,Polônia,GL,9,81,24
+La Liga,Barcelona,alta,Joan García,25,Espanha,GL,9,84,24
+La Liga,Barcelona,alta,Cubarsí,19,Espanha,ZC,18,87,51
+La Liga,Barcelona,alta,Araujo,27,Uruguai,ZC,20,86,53
+La Liga,Barcelona,alta,Koundé,28,França,ZD,36,87,56
+La Liga,Barcelona,alta,Martín,22,Espanha,ZC,16,81,49
+La Liga,Barcelona,alta,Eric García,25,Espanha,ZC,16,80,47
+La Liga,Barcelona,alta,Balde,23,Espanha,ZE,38,85,63
+La Liga,Barcelona,alta,Cancelo,32,Portugal,ZD,35,80,50
+La Liga,Barcelona,alta,Gerard Martín,24,Espanha,ZE,34,79,57
+La Liga,Barcelona,alta,Christensen,30,Dinamarca,ZC,14,80,46
+La Liga,Barcelona,alta,De Jong,29,Holanda,MC,60,70,88
+La Liga,Barcelona,alta,Pedri,24,Espanha,MC,56,61,91
+La Liga,Barcelona,alta,Casadó,23,Espanha,VOL,42,75,80
+La Liga,Barcelona,alta,Gavi,22,Espanha,MC,61,63,83
+La Liga,Barcelona,alta,Olmo,28,Espanha,MEI,77,48,85
+La Liga,Barcelona,alta,Fermín,23,Espanha,MEI,72,38,83
+La Liga,Barcelona,alta,Bernal,19,Espanha,MC,51,61,77
+La Liga,Barcelona,alta,Yamal,19,Espanha,PD,96,25,63
+La Liga,Barcelona,alta,Raphinha,30,Brasil,PE,92,19,59
+La Liga,Barcelona,alta,Rashford,29,Inglaterra,PE,84,21,58
+La Liga,Barcelona,alta,Ferran Torres,26,Espanha,AT,82,10,46
+La Liga,Barcelona,alta,Lewandowski,38,Polônia,AT,88,18,52
+La Liga,Barcelona,alta,Lopez,22,Espanha,MEI,65,36,76
+La Liga,Atlético de Madrid,alta,Oblak,33,Eslovênia,GL,11,88,26
+La Liga,Atlético de Madrid,alta,Musso,32,Argentina,GL,9,77,20
+La Liga,Atlético de Madrid,alta,Giménez,31,Uruguai,ZC,13,85,50
+La Liga,Atlético de Madrid,alta,Le Normand,30,Espanha,ZC,17,84,52
+La Liga,Atlético de Madrid,alta,Hancko,29,Eslováquia,ZC,18,80,45
+La Liga,Atlético de Madrid,alta,Lenglet,31,França,ZC,12,76,46
+La Liga,Atlético de Madrid,alta,Molina,28,Argentina,ZD,45,82,62
+La Liga,Atlético de Madrid,alta,Llorente,31,Espanha,ZD,24,83,54
+La Liga,Atlético de Madrid,alta,Ruggeri,24,Itália,ZE,26,79,57
+La Liga,Atlético de Madrid,alta,Galán,31,Espanha,ZE,38,80,60
+La Liga,Atlético de Madrid,alta,Koke,34,Espanha,MC,54,67,84
+La Liga,Atlético de Madrid,alta,De Paul,32,Argentina,MC,67,71,84
+La Liga,Atlético de Madrid,alta,Barrios,23,Espanha,VOL,47,66,81
+La Liga,Atlético de Madrid,alta,Gallagher,26,Inglaterra,MC,53,53,81
+La Liga,Atlético de Madrid,alta,Simeone,23,Argentina,MC,56,58,80
+La Liga,Atlético de Madrid,alta,Álvarez,26,Argentina,AT,89,14,47
+La Liga,Atlético de Madrid,alta,Griezmann,35,França,MEI,74,49,88
+La Liga,Atlético de Madrid,alta,Lookman,29,Nigéria,PE,86,27,61
+La Liga,Atlético de Madrid,alta,Sørloth,30,Noruega,AT,82,20,45
+La Liga,Atlético de Madrid,alta,Baena,25,Espanha,PD,83,30,57
+La Liga,Atlético de Madrid,alta,Almada,25,Argentina,MEI,64,47,80
+La Liga,Atlético de Madrid,alta,Raspadori,26,Itália,AT,79,12,49
+La Liga,Atlético de Madrid,alta,Cardoso,25,Estados Unidos,VOL,41,64,78
+La Liga,Athletic Club,media,Simón,29,Espanha,GL,9,83,24
+La Liga,Athletic Club,media,Agirrezabala,25,Espanha,GL,10,76,25
+La Liga,Athletic Club,media,Vivian,27,Espanha,ZC,20,82,47
+La Liga,Athletic Club,media,Laporte,32,Espanha,ZC,18,83,46
+La Liga,Athletic Club,media,Paredes,26,Espanha,ZC,15,79,50
+La Liga,Athletic Club,media,Yeray,32,Espanha,ZC,13,80,50
+La Liga,Athletic Club,media,De Marcos,37,Espanha,ZD,28,77,48
+La Liga,Athletic Club,media,Lekue,33,Espanha,ZD,32,77,51
+La Liga,Athletic Club,media,Berchiche,36,Espanha,ZE,25,76,51
+La Liga,Athletic Club,media,Yuri,27,Espanha,ZE,24,79,50
+La Liga,Athletic Club,media,Jauregizar,23,Espanha,MC,54,65,79
+La Liga,Athletic Club,media,Ruiz de Galarreta,33,Espanha,MC,53,58,78
+La Liga,Athletic Club,media,Vesga,33,Espanha,VOL,38,66,77
+La Liga,Athletic Club,media,Sancet,26,Espanha,MEI,71,39,82
+La Liga,Athletic Club,media,Galarreta,33,Espanha,MC,61,52,77
+La Liga,Athletic Club,media,Prados,21,Espanha,MC,56,58,74
+La Liga,Athletic Club,media,N. Williams,24,Gana,PE,85,31,53
+La Liga,Athletic Club,media,I. Williams,32,Gana,PD,82,26,58
+La Liga,Athletic Club,media,Berenguer,31,Espanha,PD,79,22,52
+La Liga,Athletic Club,media,Guruzeta,29,Espanha,AT,79,15,47
+La Liga,Athletic Club,media,Djaló,26,Portugal,PE,75,29,47
+La Liga,Athletic Club,media,Unai Gómez,22,Espanha,MEI,69,43,76
+La Liga,Athletic Club,media,Navarro,26,Espanha,PE,75,22,53
+La Liga,Athletic Club,media,Boiro,25,Espanha,ZE,35,75,54
+La Liga,Osasuna,media,Herrera,28,Espanha,GL,10,78,21
+La Liga,Osasuna,media,Fernández,25,Espanha,GL,7,68,20
+La Liga,Osasuna,media,Catena,32,Espanha,ZC,11,76,47
+La Liga,Osasuna,media,Boyomo,25,Camarões,ZC,16,76,43
+La Liga,Osasuna,media,Herrando,25,Espanha,ZC,18,76,47
+La Liga,Osasuna,media,Cruz,27,Espanha,ZD,22,75,56
+La Liga,Osasuna,media,Bretones,25,Espanha,ZE,26,75,54
+La Liga,Osasuna,media,Rosier,30,França,ZD,24,74,52
+La Liga,Osasuna,media,Moncayola,27,Espanha,MC,51,61,78
+La Liga,Osasuna,media,Torró,31,Espanha,VOL,36,68,77
+La Liga,Osasuna,media,Moi Gómez,32,Espanha,MEI,64,35,77
+La Liga,Osasuna,media,Oroz,24,Espanha,MC,50,53,75
+La Liga,Osasuna,media,Muñoz,20,Espanha,PE,75,24,50
+La Liga,Osasuna,media,Aimar Oroz,25,Espanha,MEI,63,40,79
+La Liga,Osasuna,media,Budimir,34,Croácia,AT,80,20,46
+La Liga,Osasuna,media,Raúl García,40,Espanha,AT,77,11,43
+La Liga,Osasuna,media,Víctor Muñoz,22,Espanha,PE,76,16,50
+La Liga,Osasuna,media,Rubén García,33,Espanha,PD,75,30,47
+La Liga,Osasuna,media,Barja,27,Espanha,MC,53,54,72
+La Liga,Osasuna,media,Iker Muñoz,21,Espanha,MC,50,60,72
+La Liga,Espanyol,media,Dmitrović,34,Sérvia,GL,9,76,20
+La Liga,Espanyol,media,Marko Dmitrovic,34,Sérvia,GL,9,76,20
+La Liga,Espanyol,media,Cabrera,27,Espanha,ZC,12,76,44
+La Liga,Espanyol,media,El Hilali,24,Marrocos,ZD,41,75,56
+La Liga,Espanyol,media,Romero,28,Espanha,ZC,15,75,46
+La Liga,Espanyol,media,Calero,29,Espanha,ZC,16,74,41
+La Liga,Espanyol,media,Pol Lozano,27,Espanha,VOL,41,65,76
+La Liga,Espanyol,media,Expósito,29,Espanha,MC,48,59,74
+La Liga,Espanyol,media,Urko González,30,Espanha,MC,53,60,75
+La Liga,Espanyol,media,Pickel,25,Espanha,ZC,11,74,44
+La Liga,Espanyol,media,Dolan,26,Escócia,PE,74,28,44
+La Liga,Espanyol,media,Puado,28,Espanha,MEI,74,41,78
+La Liga,Espanyol,media,Roca,29,Espanha,MC,54,61,74
+La Liga,Espanyol,media,Javi Puado,28,Espanha,PD,78,17,54
+La Liga,Espanyol,media,Kike García,36,Espanha,AT,75,10,43
+La Liga,Espanyol,media,Veliz,25,Argentina,AT,74,11,39
+La Liga,Espanyol,media,Milla,30,Espanha,MC,58,54,76
+La Liga,Espanyol,media,Terrats,25,Espanha,MC,44,49,73
+La Liga,Espanyol,media,Cardona,30,Espanha,PE,75,20,54
+La Liga,Espanyol,media,Kumbulla,26,Albânia,ZC,10,73,43
+La Liga,Getafe,media,Soria,33,Espanha,GL,9,76,20
+La Liga,Getafe,media,Letáček,27,Rep. Tcheca,GL,7,70,21
+La Liga,Getafe,media,Djené,34,Togo,ZC,13,79,49
+La Liga,Getafe,media,Duarte,30,Espanha,ZC,19,77,45
+La Liga,Getafe,media,Rico,29,Espanha,ZE,30,76,57
+La Liga,Getafe,media,Iglesias,31,Espanha,ZD,39,74,51
+La Liga,Getafe,media,Nyom,38,Camarões,ZD,26,73,48
+La Liga,Getafe,media,Arambarri,30,Uruguai,MC,51,56,77
+La Liga,Getafe,media,Milla,30,Espanha,MC,58,53,75
+La Liga,Getafe,media,Mauro Arambarri,30,Uruguai,VOL,40,67,78
+La Liga,Getafe,media,Uche,33,Nigéria,MEI,68,38,76
+La Liga,Getafe,media,Mayoral,29,Espanha,AT,80,14,44
+La Liga,Getafe,media,Luis Vázquez,25,Espanha,AT,74,10,41
+La Liga,Getafe,media,Martín Satriano,25,Uruguai,AT,75,19,45
+La Liga,Getafe,media,Davinchi,27,Espanha,PE,74,18,47
+La Liga,Getafe,media,Liso,31,Espanha,PD,74,21,46
+La Liga,Getafe,media,Peter,26,Espanha,VOL,34,59,72
+La Liga,Getafe,media,Boselli,40,Uruguai,AT,73,12,41
+La Liga,Getafe,media,Coba,25,Espanha,MC,51,56,74
+La Liga,Getafe,media,Abqar,27,Marrocos,ZC,17,75,43
+La Liga,Rayo Vallecano,media,Batalla,30,Espanha,GL,8,77,23
+La Liga,Rayo Vallecano,media,Cárdenas,29,Espanha,GL,8,70,22
+La Liga,Rayo Vallecano,media,Lejeune,35,Espanha,ZC,16,77,47
+La Liga,Rayo Vallecano,media,Mumin,28,Espanha,ZC,19,77,48
+La Liga,Rayo Vallecano,media,Ciss,32,Senegal,VOL,42,62,76
+La Liga,Rayo Vallecano,media,Chavarría,28,Espanha,ZD,39,75,55
+La Liga,Rayo Vallecano,media,Espino,27,Espanha,ZE,26,74,54
+La Liga,Rayo Vallecano,media,Balliu,33,Albânia,ZD,28,74,48
+La Liga,Rayo Vallecano,media,Ratiu,28,Romênia,ZD,26,76,53
+La Liga,Rayo Vallecano,media,García,28,Espanha,VOL,45,62,76
+La Liga,Rayo Vallecano,media,Valentín,31,Espanha,MC,52,58,76
+La Liga,Rayo Vallecano,media,Unai López,30,Espanha,MC,57,53,76
+La Liga,Rayo Vallecano,media,Trejo,28,Argentina,MEI,70,42,76
+La Liga,Rayo Vallecano,media,Isi Palazón,31,Espanha,MEI,73,38,79
+La Liga,Rayo Vallecano,media,Álvaro García,33,Espanha,PE,78,31,47
+La Liga,Rayo Vallecano,media,De Frutos,29,Espanha,PD,78,23,51
+La Liga,Rayo Vallecano,media,Camello,25,Espanha,AT,78,12,46
+La Liga,Rayo Vallecano,media,Nteka,26,Espanha,AT,74,11,39
+La Liga,Rayo Vallecano,media,Alemão,26,Brasil,PE,76,27,53
+La Liga,Rayo Vallecano,media,Embarba,33,Espanha,PE,74,17,47
+La Liga,Rayo Vallecano,media,Pathé Ciss,32,Senegal,VOL,38,64,77
+La Liga,Villarreal,alta,Júnior,23,Espanha,GL,9,76,24
+La Liga,Villarreal,alta,Luiz Júnior,25,Brasil,GL,9,78,25
+La Liga,Villarreal,alta,Tenas,25,Espanha,ZC,16,76,46
+La Liga,Villarreal,alta,Rafa Marín,24,Espanha,ZC,17,78,48
+La Liga,Villarreal,alta,Veiga,25,Espanha,ZC,12,80,45
+La Liga,Villarreal,alta,Mourino,24,Espanha,ZC,10,77,44
+La Liga,Villarreal,alta,Foyth,28,Argentina,ZD,42,79,54
+La Liga,Villarreal,alta,Pedraza,25,Espanha,ZE,38,79,58
+La Liga,Villarreal,alta,Cardona,24,Espanha,ZE,36,75,57
+La Liga,Villarreal,alta,Comesaña,29,Espanha,VOL,42,67,80
+La Liga,Villarreal,alta,Parejo,37,Espanha,MC,52,56,78
+La Liga,Villarreal,alta,Gueye,28,Senegal,MC,63,64,81
+La Liga,Villarreal,alta,Moleiro,22,Espanha,MEI,66,37,81
+La Liga,Villarreal,alta,Pepe,27,Portugal,PD,78,26,56
+La Liga,Villarreal,alta,Buchanan,27,Canadá,PD,79,25,53
+La Liga,Villarreal,alta,Gerard Moreno,34,Espanha,AT,80,19,46
+La Liga,Villarreal,alta,Mikautadze,26,Geórgia,AT,82,15,43
+La Liga,Villarreal,alta,Pépé,31,Costa do Marfim,PD,78,26,49
+La Liga,Villarreal,alta,Ayoze,36,Espanha,AT,79,19,45
+La Liga,Villarreal,alta,Akhomach,22,Marrocos,PE,76,17,53
+La Liga,Villarreal,alta,Oluwaseyi,25,Canadá,AT,77,13,47
+La Liga,Villarreal,alta,Kambwala,22,França,ZC,14,75,42
+La Liga,Real Betis,alta,Valles,28,Espanha,GL,8,79,23
+La Liga,Real Betis,alta,Adrián,39,Espanha,GL,8,76,20
+La Liga,Real Betis,alta,Bartra,35,Espanha,ZC,19,80,44
+La Liga,Real Betis,alta,Natan,25,Brasil,ZC,15,80,48
+La Liga,Real Betis,alta,Llorente,32,Espanha,ZC,11,79,45
+La Liga,Real Betis,alta,Bellerín,31,Espanha,ZD,38,76,48
+La Liga,Real Betis,alta,Sabaly,33,Senegal,ZD,34,76,48
+La Liga,Real Betis,alta,Ricardo Rodríguez,34,Suíça,ZE,26,76,55
+La Liga,Real Betis,alta,Perraud,29,França,ZE,29,76,51
+La Liga,Real Betis,alta,Junior,29,Brasil,ZE,26,78,55
+La Liga,Real Betis,alta,Lo Celso,30,Argentina,MEI,69,40,83
+La Liga,Real Betis,alta,Fornals,30,Espanha,MEI,67,38,79
+La Liga,Real Betis,alta,Amrabat,30,Marrocos,VOL,44,72,81
+La Liga,Real Betis,alta,Roca,29,Espanha,VOL,43,73,79
+La Liga,Real Betis,alta,Altimira,24,Espanha,MC,57,56,76
+La Liga,Real Betis,alta,Isco,34,Espanha,MEI,74,45,83
+La Liga,Real Betis,alta,Antony,26,Brasil,PD,81,17,57
+La Liga,Real Betis,alta,Abde,25,Marrocos,PE,82,29,53
+La Liga,Real Betis,alta,Fekir,33,França,MEI,72,47,80
+La Liga,Real Betis,alta,Cucho Hernández,27,Colômbia,AT,80,12,48
+La Liga,Real Betis,alta,Bakambu,35,RD Congo,AT,77,18,45
+La Liga,Real Betis,alta,Ez Abde,25,Marrocos,PE,82,22,58
+La Liga,Real Betis,alta,Chimy Ávila,32,Argentina,AT,78,18,45
+La Liga,Real Betis,alta,Rodrigo Riquelme,26,Espanha,PE,77,22,48
+La Liga,Celta de Vigo,media,Radu,29,Romênia,GL,10,76,23
+La Liga,Celta de Vigo,media,Villar,22,Espanha,GL,7,70,23
+La Liga,Celta de Vigo,media,Starfelt,31,Suécia,ZC,17,78,48
+La Liga,Celta de Vigo,media,Marcos Alonso,35,Espanha,ZC,13,78,47
+La Liga,Celta de Vigo,media,Carlos Domínguez,25,Espanha,ZC,13,77,46
+La Liga,Celta de Vigo,media,Mingueza,27,Espanha,ZD,27,79,51
+La Liga,Celta de Vigo,media,Javi Rodríguez,24,Espanha,ZE,30,74,48
+La Liga,Celta de Vigo,media,Rueda,25,Espanha,ZE,41,75,47
+La Liga,Celta de Vigo,media,Beltrán,26,Espanha,MC,58,55,79
+La Liga,Celta de Vigo,media,Sotelo,22,Espanha,MC,50,50,77
+La Liga,Celta de Vigo,media,Moriba,23,Espanha,MC,47,66,78
+La Liga,Celta de Vigo,media,Fran Beltrán,27,Espanha,VOL,37,64,79
+La Liga,Celta de Vigo,media,Swedberg,22,Suécia,MEI,67,40,78
+La Liga,Celta de Vigo,media,Hugo Álvarez,24,Espanha,MEI,70,46,78
+La Liga,Celta de Vigo,media,Williot Swedberg,22,Suécia,PE,77,24,50
+La Liga,Celta de Vigo,media,Borja Iglesias,33,Espanha,AT,80,11,49
+La Liga,Celta de Vigo,media,Iago Aspas,39,Espanha,MEI,69,37,81
+La Liga,Celta de Vigo,media,Bryan Zaragoza,25,Espanha,PE,77,29,47
+La Liga,Celta de Vigo,media,Pablo Durán,23,Espanha,AT,76,9,46
+La Liga,Celta de Vigo,media,Ferran Jutglà,27,Espanha,AT,77,12,42
+La Liga,Celta de Vigo,media,Tapia,24,Espanha,MC,51,57,73
+La Liga,Celta de Vigo,media,Alfon,21,Espanha,PD,75,19,53
+La Liga,Elche,baixa,Dituro,33,Argentina,GL,8,73,21
+La Liga,Elche,baixa,Affengruber,26,Áustria,ZC,14,74,43
+La Liga,Elche,baixa,Bigas,32,Espanha,ZC,18,74,46
+La Liga,Elche,baixa,Bambo Diaby,29,Senegal,ZC,12,73,44
+La Liga,Elche,baixa,Léo Petrot,29,França,ZC,15,73,45
+La Liga,Elche,baixa,Mendoza,24,Espanha,MC,48,58,75
+La Liga,Elche,baixa,Aleix Febas,30,Espanha,MEI,66,43,75
+La Liga,Elche,baixa,Marc Aguado,25,Espanha,VOL,35,70,75
+La Liga,Elche,baixa,Febas,30,Espanha,MEI,70,41,76
+La Liga,Elche,baixa,Rodrigo Mendoza,24,Espanha,MC,58,52,75
+La Liga,Elche,baixa,Álvaro Rodríguez,21,Uruguai,AT,75,12,41
+La Liga,Elche,baixa,André Silva,31,Portugal,AT,77,19,45
+La Liga,Elche,baixa,Josan,36,Espanha,PD,75,18,53
+La Liga,Elche,baixa,Nico Castro,22,Espanha,MC,44,49,72
+La Liga,Elche,baixa,Fort,25,Espanha,PE,73,29,43
+La Liga,Elche,baixa,Rafa Mir,29,Espanha,AT,76,11,41
+La Liga,Elche,baixa,Pedro Bigas,32,Espanha,ZC,14,74,41
+La Liga,Elche,baixa,Gonzalo Villar,28,Espanha,MC,54,51,74
+La Liga,Alavés,media,Sivera,30,Espanha,GL,9,77,22
+La Liga,Alavés,media,Owono,25,Guiné Equatorial,GL,9,72,21
+La Liga,Alavés,media,Tenaglia,30,Argentina,ZD,39,76,49
+La Liga,Alavés,media,Parada,25,Espanha,ZC,17,75,45
+La Liga,Alavés,media,Mourad,25,Espanha,ZC,16,74,45
+La Liga,Alavés,media,Sedlar,26,Eslovênia,ZC,16,75,42
+La Liga,Alavés,media,Moussa Diarra,25,França,ZC,10,75,43
+La Liga,Alavés,media,Manu Sánchez,26,Espanha,ZE,38,74,48
+La Liga,Alavés,media,Guridi,31,Espanha,MC,51,59,76
+La Liga,Alavés,media,Blanco,25,Espanha,VOL,36,70,76
+La Liga,Alavés,media,Pablo Ibáñez,29,Espanha,VOL,42,62,76
+La Liga,Alavés,media,Jon Guridi,31,Espanha,MEI,69,41,77
+La Liga,Alavés,media,Aleñá,28,Espanha,MEI,68,35,76
+La Liga,Alavés,media,Carlos Vicente,27,Espanha,PD,78,20,50
+La Liga,Alavés,media,Boyé,25,Argentina,AT,79,20,47
+La Liga,Alavés,media,Kike García,36,Espanha,AT,75,10,43
+La Liga,Alavés,media,Toni Martínez,28,Espanha,AT,76,18,44
+La Liga,Alavés,media,Ibáñez,29,Espanha,MC,51,56,75
+La Liga,Alavés,media,Aleix Garrido,29,Espanha,MC,49,52,72
+La Liga,Alavés,media,Diabaté,25,França,AT,74,16,44
+La Liga,Levante,media,Cárdenas,29,Espanha,GL,9,73,23
+La Liga,Levante,media,Cabello,24,Espanha,ZC,17,74,45
+La Liga,Levante,media,Matturro,26,Uruguai,ZC,13,74,42
+La Liga,Levante,media,Dela,31,Espanha,ZC,18,73,42
+La Liga,Levante,media,Olasagasti,29,Espanha,MC,48,61,75
+La Liga,Levante,media,Pablo Martínez,25,Espanha,MC,57,50,76
+La Liga,Levante,media,Kervin Arriaga,28,Honduras,VOL,40,61,74
+La Liga,Levante,media,Oriol Rey,30,Espanha,VOL,33,62,73
+La Liga,Levante,media,Carlos Álvarez,24,Espanha,MEI,69,36,76
+La Liga,Levante,media,Brugué,29,Espanha,PE,77,19,46
+La Liga,Levante,media,Morales,39,Espanha,AT,78,13,48
+La Liga,Levante,media,Etta Eyong,22,Camarões,AT,77,12,44
+La Liga,Levante,media,Iván Romero,25,Espanha,AT,75,15,39
+La Liga,Levante,media,Losada,24,Espanha,PD,74,25,49
+La Liga,Levante,media,Pablo Martinez,25,Espanha,MC,57,54,75
+La Liga,Levante,media,Víctor García,27,Espanha,ZD,37,72,50
+La Liga,Levante,media,Elgezabal,30,Espanha,ZC,13,72,45
+La Liga,Valencia,alta,Dimitrievski,33,Macedônia do Norte,GL,9,79,21
+La Liga,Valencia,alta,Tárrega,24,Espanha,ZC,18,76,43
+La Liga,Valencia,alta,Cömert,26,Suíça,ZC,18,75,45
+La Liga,Valencia,alta,Gayà,31,Espanha,ZE,26,83,62
+La Liga,Valencia,alta,Correia,27,Portugal,ZD,21,74,51
+La Liga,Valencia,alta,Foulquier,33,França,ZD,32,76,48
+La Liga,Valencia,alta,Thierry,27,Portugal,MC,52,53,75
+La Liga,Valencia,alta,Guerra,23,Espanha,MC,56,54,77
+La Liga,Valencia,alta,Javi Guerra,23,Espanha,MEI,73,41,78
+La Liga,Valencia,alta,Pepelu,27,Espanha,VOL,44,62,77
+La Liga,Valencia,alta,Almeida,26,Portugal,MC,56,60,73
+La Liga,Valencia,alta,Rioja,25,Espanha,PE,77,21,46
+La Liga,Valencia,alta,Duro,27,Espanha,AT,78,12,47
+La Liga,Valencia,alta,Hugo Duro,27,Espanha,AT,79,13,42
+La Liga,Valencia,alta,Diego López,25,Espanha,PD,78,23,56
+La Liga,Valencia,alta,André Almeida,26,Portugal,MEI,62,44,75
+La Liga,Valencia,alta,Ugrinic,27,Suíça,MC,58,51,76
+La Liga,Valencia,alta,Largie Ramazani,26,Bélgica,PE,77,27,54
+La Liga,Real Sociedad,alta,Remiro,31,Espanha,GL,10,81,24
+La Liga,Real Sociedad,alta,Marrero,21,Espanha,GL,8,72,22
+La Liga,Real Sociedad,alta,Zubeldia,27,Espanha,ZC,16,79,47
+La Liga,Real Sociedad,alta,Aritz Elustondo,32,Espanha,ZC,16,77,46
+La Liga,Real Sociedad,alta,Traoré,34,Mali,ZD,31,76,55
+La Liga,Real Sociedad,alta,Aihen Muñoz,29,Espanha,ZE,25,77,56
+La Liga,Real Sociedad,alta,Sergio Gómez,25,Espanha,ZE,42,78,57
+La Liga,Real Sociedad,alta,Gorrotxategi,29,Espanha,MC,54,59,77
+La Liga,Real Sociedad,alta,Brais Méndez,29,Espanha,MEI,66,46,82
+La Liga,Real Sociedad,alta,Turrientes,23,Espanha,VOL,43,61,76
+La Liga,Real Sociedad,alta,Barrenetxea,25,Espanha,PE,79,22,46
+La Liga,Real Sociedad,alta,Oyarzabal,29,Espanha,PD,88,34,57
+La Liga,Real Sociedad,alta,Kubo,25,Japão,PD,84,26,51
+La Liga,Real Sociedad,alta,Sučić,24,Croácia,MC,61,51,76
+La Liga,Real Sociedad,alta,Sadiq,27,Nigéria,AT,77,19,43
+La Liga,Real Sociedad,alta,Oskarsson,22,Islândia,AT,79,14,48
+La Liga,Real Sociedad,alta,Becker,31,Alemanha,PE,78,25,52
+La Liga,Real Sociedad,alta,Guedes,30,Portugal,PD,78,17,46
+La Liga,Real Sociedad,alta,Zakharyan,23,Rússia,MEI,66,37,75
+La Liga,Real Sociedad,alta,Elustondo,32,Espanha,ZC,16,77,43
+La Liga,Real Sociedad,alta,Yangel Herrera,28,Venezuela,MC,49,53,77
+La Liga,Sevilla,alta,Vlachodimos,32,Grécia,GL,9,78,24
+La Liga,Sevilla,alta,Nyland,29,Noruega,GL,9,76,23
+La Liga,Sevilla,alta,Badé,26,França,ZC,14,79,47
+La Liga,Sevilla,alta,Marcao,30,Brasil,ZC,14,78,43
+La Liga,Sevilla,alta,Carmona,24,Espanha,ZD,27,76,49
+La Liga,Sevilla,alta,Salas,24,Espanha,ZC,12,75,45
+La Liga,Sevilla,alta,José Ángel Carmona,24,Espanha,ZD,37,77,57
+La Liga,Sevilla,alta,Pedrosa,28,Espanha,ZE,28,76,52
+La Liga,Sevilla,alta,Sow,29,Suíça,VOL,46,72,78
+La Liga,Sevilla,alta,Agoumé,24,França,VOL,43,62,77
+La Liga,Sevilla,alta,Gudelj,35,Sérvia,VOL,38,69,77
+La Liga,Sevilla,alta,Sánchez,26,Espanha,MC,47,51,76
+La Liga,Sevilla,alta,Vargas,27,Suíça,PE,77,19,48
+La Liga,Sevilla,alta,Juanlu,23,Espanha,ZD,32,78,49
+La Liga,Sevilla,alta,Ejuke,27,Nigéria,PE,78,23,49
+La Liga,Sevilla,alta,Lukébakio,29,Bélgica,PD,80,30,52
+La Liga,Sevilla,alta,Isaac Romero,25,Espanha,AT,77,11,44
+La Liga,Sevilla,alta,Alexis Sánchez,38,Chile,AT,77,13,43
+La Liga,Sevilla,alta,Idumbo,22,Espanha,PE,75,27,47
+La Liga,Sevilla,alta,Mendy,26,França,AT,75,14,39
+La Liga,Sevilla,alta,Peque,26,Espanha,MEI,70,39,76
+La Liga,Sevilla,alta,Akor Adams,26,Nigéria,AT,77,14,42
+La Liga,Sevilla,alta,Suso,33,Espanha,PD,77,18,52
+La Liga,Racing Santander,baixa,Íñigo,30,Espanha,GL,8,70,20
+La Liga,Racing Santander,baixa,Ezkieta,26,Espanha,GL,8,68,22
+La Liga,Racing Santander,baixa,Mantilla,24,Espanha,ZC,10,72,45
+La Liga,Racing Santander,baixa,Sangalli,28,Espanha,ZC,12,71,42
+La Liga,Racing Santander,baixa,Manu Hernando,27,Espanha,ZC,16,71,40
+La Liga,Racing Santander,baixa,Clemente,29,Espanha,ZD,21,71,46
+La Liga,Racing Santander,baixa,Dani Fernández,25,Espanha,ZE,30,70,50
+La Liga,Racing Santander,baixa,Maguette,26,Senegal,VOL,40,68,73
+La Liga,Racing Santander,baixa,Aritz,29,Espanha,MC,47,55,72
+La Liga,Racing Santander,baixa,Íñigo Vicente,29,Espanha,MEI,68,45,76
+La Liga,Racing Santander,baixa,Arana,29,Espanha,PD,74,25,52
+La Liga,Racing Santander,baixa,Mario García,28,Espanha,PD,73,29,50
+La Liga,Racing Santander,baixa,Asier Villalibre,29,Espanha,AT,75,16,44
+La Liga,Racing Santander,baixa,Andrés Martín,27,Espanha,AT,73,16,42
+La Liga,Racing Santander,baixa,Karrikaburu,24,Espanha,PD,72,17,44
+La Liga,Racing Santander,baixa,Pablo Rodríguez,26,Espanha,MC,55,50,72
+La Liga,Racing Santander,baixa,Sergio Ruiz,26,Espanha,MC,50,48,71
+La Liga,Racing Santander,baixa,Mouriño,24,Espanha,ZC,14,70,39
+La Liga,Deportivo La Coruña,baixa,Germán,31,Espanha,GL,8,70,19
+La Liga,Deportivo La Coruña,baixa,Helton Leite,38,Brasil,GL,9,70,21
+La Liga,Deportivo La Coruña,baixa,Jaime,27,Espanha,ZC,14,72,44
+La Liga,Deportivo La Coruña,baixa,Loureiro,29,Espanha,ZC,14,71,40
+La Liga,Deportivo La Coruña,baixa,Ximo Navarro,31,Espanha,ZD,31,72,50
+La Liga,Deportivo La Coruña,baixa,Quagliata,30,Argentina,ZD,27,71,48
+La Liga,Deportivo La Coruña,baixa,Mario Soriano,24,Espanha,MEI,68,37,76
+La Liga,Deportivo La Coruña,baixa,Villares,29,Espanha,MC,50,48,73
+La Liga,Deportivo La Coruña,baixa,Yeremay,23,Espanha,PE,78,18,55
+La Liga,Deportivo La Coruña,baixa,Soriano,24,Espanha,MC,53,51,76
+La Liga,Deportivo La Coruña,baixa,Mella,31,Espanha,MC,44,60,73
+La Liga,Deportivo La Coruña,baixa,Lucas Pérez,38,Espanha,AT,75,15,39
+La Liga,Deportivo La Coruña,baixa,Barbero,22,Espanha,AT,73,11,40
+La Liga,Deportivo La Coruña,baixa,Stoichkov,21,Espanha,PE,73,24,48
+La Liga,Deportivo La Coruña,baixa,Escudero,29,Espanha,ZE,37,72,45
+La Liga,Deportivo La Coruña,baixa,Diego Villares,29,Espanha,MC,54,48,74
+La Liga,Deportivo La Coruña,baixa,Alfonso Herrero,25,Espanha,AT,71,11,39
+La Liga,Deportivo La Coruña,baixa,Rubén López,25,Espanha,ZE,37,71,53
+La Liga,Málaga,baixa,Carlos López,30,Espanha,GL,8,68,22
+La Liga,Málaga,baixa,Einar Galilea,31,Espanha,ZC,10,71,42
+La Liga,Málaga,baixa,Dani Lorenzo,28,Espanha,MC,55,48,72
+La Liga,Málaga,baixa,Dani Sánchez,29,Espanha,MC,51,49,71
+La Liga,Málaga,baixa,Jozabed,33,Espanha,MEI,59,44,73
+La Liga,Málaga,baixa,Roberto,24,Espanha,PD,72,18,52
+La Liga,Málaga,baixa,Chupete,28,Espanha,AT,72,11,41
+La Liga,Málaga,baixa,Larrubia,30,Espanha,PD,72,25,49
+La Liga,Málaga,baixa,Dioni,30,Espanha,PE,74,24,49
+La Liga,Málaga,baixa,Juande,27,Espanha,ZE,28,71,52
+La Liga,Málaga,baixa,Kevin,27,Espanha,PE,70,22,49
+La Liga,Málaga,baixa,Haitam,27,Marrocos,MEI,62,39,73
+La Liga,Málaga,baixa,Joaquín Muñoz,29,Espanha,PD,72,27,51
+La Liga,Málaga,baixa,Esteban Lozano,26,Espanha,AT,73,11,41
+Serie A,Inter,alta,Sommer,37,Suíça,GL,11,84,27
+Serie A,Inter,alta,Martínez,28,Espanha,GL,10,76,24
+Serie A,Inter,alta,Acerbi,38,Itália,ZC,15,80,49
+Serie A,Inter,alta,De Vrij,34,Holanda,ZC,18,81,47
+Serie A,Inter,alta,Bastoni,27,Itália,ZC,21,89,53
+Serie A,Inter,alta,Akanji,31,Suíça,ZC,17,85,53
+Serie A,Inter,alta,Bisseck,25,Alemanha,ZC,17,81,49
+Serie A,Inter,alta,Darmian,37,Itália,ZD,39,80,52
+Serie A,Inter,alta,Dumfries,30,Holanda,ZD,34,84,55
+Serie A,Inter,alta,Dimarco,29,Itália,ZE,28,86,56
+Serie A,Inter,alta,Barella,29,Itália,MC,62,63,88
+Serie A,Inter,alta,Çalhanoğlu,32,Turquia,MC,70,65,88
+Serie A,Inter,alta,Mkhitaryan,37,Armênia,MC,64,60,82
+Serie A,Inter,alta,Zielinski,32,Polônia,MC,63,54,82
+Serie A,Inter,alta,Frattesi,27,Itália,MC,57,54,81
+Serie A,Inter,alta,Sučić,23,Croácia,MC,62,52,77
+Serie A,Inter,alta,Thuram,29,França,AT,87,21,51
+Serie A,Inter,alta,Lautaro Martínez,29,Argentina,AT,92,12,54
+Serie A,Inter,alta,Esposito,20,Itália,AT,78,19,45
+Serie A,Inter,alta,Luis Henrique,25,Brasil,PD,80,25,49
+Serie A,Inter,alta,Diouf,23,França,PE,76,21,48
+Serie A,Milan,alta,Maignan,31,França,GL,11,88,24
+Serie A,Milan,alta,Terracciano,36,Itália,GL,9,72,18
+Serie A,Milan,alta,Gabbia,27,Itália,ZC,13,81,46
+Serie A,Milan,alta,Tomori,28,Inglaterra,ZC,12,82,49
+Serie A,Milan,alta,Pavlović,25,Sérvia,ZC,20,81,46
+Serie A,Milan,alta,De Winter,24,Bélgica,ZC,12,76,42
+Serie A,Milan,alta,Estupiñán,28,Equador,ZE,25,80,55
+Serie A,Milan,alta,Bartesaghi,20,Itália,ZE,21,74,47
+Serie A,Milan,alta,Saelemaekers,27,Bélgica,ZD,30,78,59
+Serie A,Milan,alta,Modrić,41,Croácia,MC,53,58,84
+Serie A,Milan,alta,Rabiot,31,França,MC,53,60,86
+Serie A,Milan,alta,Fofana,25,França,VOL,40,72,78
+Serie A,Milan,alta,Ricci,25,Itália,VOL,45,64,78
+Serie A,Milan,alta,Jashari,24,Suíça,MC,51,58,77
+Serie A,Milan,alta,Loftus-Cheek,30,Inglaterra,MC,49,61,79
+Serie A,Milan,alta,Musah,23,Estados Unidos,MC,60,64,78
+Serie A,Milan,alta,Pulisic,28,Estados Unidos,PD,85,19,58
+Serie A,Milan,alta,Leão,27,Portugal,PE,87,27,58
+Serie A,Milan,alta,Nkunku,29,França,AT,82,16,50
+Serie A,Milan,alta,Gimenez,25,México,AT,80,18,43
+Serie A,Milan,alta,Füllkrug,33,Alemanha,AT,78,12,46
+Serie A,Milan,alta,Ricardo Sottil,27,Chile,PD,74,19,53
+Serie A,Juventus,alta,Di Gregorio,26,Itália,GL,10,82,22
+Serie A,Juventus,alta,Perin,34,Itália,GL,10,76,22
+Serie A,Juventus,alta,Bremer,29,Brasil,ZC,19,86,50
+Serie A,Juventus,alta,Kelly,28,Inglaterra,ZC,16,79,50
+Serie A,Juventus,alta,Gatti,27,Itália,ZC,13,80,48
+Serie A,Juventus,alta,Kalulu,26,França,ZC,17,79,50
+Serie A,Juventus,alta,Cambiaso,26,Itália,ZD,40,84,53
+Serie A,Juventus,alta,Cabal,25,Colômbia,ZE,39,79,52
+Serie A,Juventus,alta,Kostić,33,Sérvia,ZE,29,78,55
+Serie A,Juventus,alta,Locatelli,28,Itália,VOL,38,69,83
+Serie A,Juventus,alta,Thuram,25,França,VOL,46,78,83
+Serie A,Juventus,alta,Koopmeiners,28,Holanda,MC,51,63,84
+Serie A,Juventus,alta,McKennie,27,Estados Unidos,MC,50,64,80
+Serie A,Juventus,alta,Conceição,23,Portugal,PD,81,29,49
+Serie A,Juventus,alta,Yıldız,21,Turquia,PE,87,34,62
+Serie A,Juventus,alta,Openda,26,Bélgica,AT,80,10,49
+Serie A,Juventus,alta,David,26,Canadá,AT,84,17,49
+Serie A,Juventus,alta,Vlahović,26,Sérvia,AT,83,18,45
+Serie A,Juventus,alta,Zhegrova,27,Kosovo,PD,82,17,58
+Serie A,Juventus,alta,Gonzalez,28,Argentina,PE,78,25,55
+Serie A,Juventus,alta,Adzic,20,Montenegro,MEI,70,37,74
+Serie A,Juventus,alta,Holm,26,Suécia,ZD,32,77,49
+Serie A,Napoli,alta,Meret,29,Itália,GL,10,80,25
+Serie A,Napoli,alta,Milinković-Savić,29,Sérvia,GL,9,79,20
+Serie A,Napoli,alta,Di Lorenzo,33,Itália,ZD,43,82,51
+Serie A,Napoli,alta,Beukema,28,Holanda,ZC,11,81,45
+Serie A,Napoli,alta,Buongiorno,27,Itália,ZC,16,83,49
+Serie A,Napoli,alta,Rrahmani,32,Kosovo,ZC,17,82,47
+Serie A,Napoli,alta,Juan Jesus,35,Brasil,ZC,17,76,42
+Serie A,Napoli,alta,Olivera,29,Uruguai,ZE,38,78,51
+Serie A,Napoli,alta,Spinazzola,33,Itália,ZE,31,80,59
+Serie A,Napoli,alta,Gutierrez,25,Espanha,ZE,25,76,50
+Serie A,Napoli,alta,Lobotka,32,Eslováquia,VOL,41,80,85
+Serie A,Napoli,alta,Anguissa,30,Camarões,MC,60,62,83
+Serie A,Napoli,alta,McTominay,30,Escócia,MC,59,56,86
+Serie A,Napoli,alta,De Bruyne,35,Bélgica,MEI,80,42,87
+Serie A,Napoli,alta,Elmas,27,Macedônia do Norte,MEI,73,40,80
+Serie A,Napoli,alta,Gilmour,25,Escócia,MC,59,62,78
+Serie A,Napoli,alta,Lang,27,Holanda,PE,81,19,58
+Serie A,Napoli,alta,Neres,29,Brasil,PD,82,20,59
+Serie A,Napoli,alta,Politano,33,Itália,PD,79,24,56
+Serie A,Napoli,alta,Højlund,23,Dinamarca,AT,82,14,43
+Serie A,Napoli,alta,Lukaku,33,Bélgica,AT,83,12,51
+Serie A,Napoli,alta,Vergara,23,Itália,MC,46,49,75
+Serie A,Napoli,alta,Mazzocchi,28,Itália,ZD,25,75,53
+Serie A,Roma,alta,Svilar,27,Sérvia,GL,10,85,24
+Serie A,Roma,alta,Ryan,34,Austrália,GL,8,70,22
+Serie A,Roma,alta,Mancini,30,Itália,ZC,16,82,51
+Serie A,Roma,alta,Ndicka,27,Costa do Marfim,ZC,15,83,46
+Serie A,Roma,alta,Hermoso,31,Espanha,ZC,14,80,48
+Serie A,Roma,alta,Ziolkowski,21,Polônia,ZC,16,75,45
+Serie A,Roma,alta,Celik,29,Turquia,ZD,41,78,59
+Serie A,Roma,alta,Rensch,23,Holanda,ZD,22,75,55
+Serie A,Roma,alta,Wesley,23,Brasil,ZD,33,79,58
+Serie A,Roma,alta,Angeliño,29,Espanha,ZE,22,78,55
+Serie A,Roma,alta,Koné,25,França,MC,50,66,82
+Serie A,Roma,alta,Cristante,31,Itália,VOL,42,67,80
+Serie A,Roma,alta,Pisilli,20,Itália,MC,55,61,75
+Serie A,Roma,alta,Pellegrini,30,Itália,MEI,66,38,82
+Serie A,Roma,alta,Dybala,33,Argentina,MEI,69,43,86
+Serie A,Roma,alta,Soulé,23,Argentina,PD,83,26,55
+Serie A,Roma,alta,El Shaarawy,34,Itália,PE,76,19,54
+Serie A,Roma,alta,Dovbyk,29,Ucrânia,AT,79,12,43
+Serie A,Roma,alta,Ferguson,22,Irlanda,AT,79,12,44
+Serie A,Roma,alta,Malen,27,Holanda,AT,80,17,46
+Serie A,Roma,alta,Bailey,29,Jamaica,PD,77,21,52
+Serie A,Roma,alta,Zaragoza,25,Espanha,PE,76,24,47
+Serie A,Atalanta,alta,Carnesecchi,26,Itália,GL,10,84,24
+Serie A,Atalanta,alta,Djimsiti,33,Albânia,ZC,11,80,50
+Serie A,Atalanta,alta,Hien,27,Suécia,ZC,20,82,51
+Serie A,Atalanta,alta,Kolašinac,33,Bósnia,ZC,15,78,49
+Serie A,Atalanta,alta,Scalvini,22,Itália,ZC,19,81,49
+Serie A,Atalanta,alta,Kossounou,25,Costa do Marfim,ZC,19,79,47
+Serie A,Atalanta,alta,Zappacosta,34,Itália,ZD,28,77,54
+Serie A,Atalanta,alta,Bellanova,26,Itália,ZD,43,79,57
+Serie A,Atalanta,alta,De Roon,35,Holanda,VOL,45,71,80
+Serie A,Atalanta,alta,Éderson,27,Brasil,MC,66,66,84
+Serie A,Atalanta,alta,Pasalic,31,Croácia,MC,57,54,79
+Serie A,Atalanta,alta,Zalewski,24,Polônia,MC,48,59,76
+Serie A,Atalanta,alta,De Ketelaere,25,Bélgica,MEI,71,40,83
+Serie A,Atalanta,alta,Samardžić,24,Sérvia,MEI,74,38,80
+Serie A,Atalanta,alta,Krstović,26,Montenegro,AT,78,16,44
+Serie A,Atalanta,alta,Scamacca,27,Itália,AT,82,14,44
+Serie A,Atalanta,alta,Sulemana,24,Gana,MC,48,64,76
+Serie A,Atalanta,alta,Maldini,24,Itália,AT,77,17,43
+Serie A,Lazio,media,Provedel,32,Itália,GL,10,81,25
+Serie A,Lazio,media,Mandas,25,Grécia,GL,9,73,23
+Serie A,Lazio,media,Gila,25,Espanha,ZC,16,80,48
+Serie A,Lazio,media,Romagnoli,31,Itália,ZC,19,80,49
+Serie A,Lazio,media,Provstgaard,22,Dinamarca,ZC,10,76,46
+Serie A,Lazio,media,Gigot,32,França,ZC,10,77,48
+Serie A,Lazio,media,Marusic,33,Montenegro,ZD,32,76,56
+Serie A,Lazio,media,Lazzari,33,Itália,ZD,30,76,55
+Serie A,Lazio,media,Tavares,26,Portugal,ZE,22,78,59
+Serie A,Lazio,media,Nuno Tavares,26,Portugal,ZE,32,78,52
+Serie A,Lazio,media,Guendouzi,27,França,MC,65,70,83
+Serie A,Lazio,media,Rovella,24,Itália,VOL,38,67,79
+Serie A,Lazio,media,Cataldi,32,Itália,VOL,36,70,75
+Serie A,Lazio,media,Taylor,24,Holanda,MC,50,61,76
+Serie A,Lazio,media,Basic,30,Croácia,MC,58,56,77
+Serie A,Lazio,media,Dele-Bashiru,25,Nigéria,MC,54,54,75
+Serie A,Lazio,media,Isaksen,25,Dinamarca,PD,79,24,51
+Serie A,Lazio,media,Zaccagni,31,Itália,PE,82,18,48
+Serie A,Lazio,media,Castellanos,27,Argentina,AT,81,14,47
+Serie A,Lazio,media,Dia,29,Senegal,AT,78,12,48
+Serie A,Lazio,media,Pedro,39,Espanha,AT,77,13,47
+Serie A,Lazio,media,Noslin,26,Holanda,PE,76,24,53
+Serie A,Lazio,media,Cancellieri,24,Itália,PD,75,22,49
+Serie A,Fiorentina,media,De Gea,36,Espanha,GL,9,82,27
+Serie A,Fiorentina,media,Pongračić,29,Croácia,ZC,14,80,46
+Serie A,Fiorentina,media,Comuzzo,21,Itália,ZC,11,78,47
+Serie A,Fiorentina,media,Ranieri,27,Itália,ZC,13,77,43
+Serie A,Fiorentina,media,Pablo Marí,33,Espanha,ZC,17,75,44
+Serie A,Fiorentina,media,Dodô,28,Brasil,ZD,28,79,52
+Serie A,Fiorentina,media,Gosens,32,Alemanha,ZE,44,80,60
+Serie A,Fiorentina,media,Parisi,25,Itália,ZE,27,77,51
+Serie A,Fiorentina,media,Mandragora,29,Itália,VOL,41,74,79
+Serie A,Fiorentina,media,Fagioli,25,Itália,MC,50,59,78
+Serie A,Fiorentina,media,Ndour,22,Itália,MC,59,55,77
+Serie A,Fiorentina,media,Sohm,25,Suíça,MC,49,51,75
+Serie A,Fiorentina,media,Fazzini,23,Itália,MEI,63,37,77
+Serie A,Fiorentina,media,Gudmundsson,29,Islândia,PE,80,24,51
+Serie A,Fiorentina,media,Dzeko,40,Bósnia,AT,78,12,42
+Serie A,Fiorentina,media,Kean,26,Itália,AT,83,20,44
+Serie A,Fiorentina,media,Piccoli,25,Itália,AT,77,19,44
+Serie A,Fiorentina,media,Brescianini,26,Itália,MC,60,53,75
+Serie A,Fiorentina,media,Harrison,30,Inglaterra,PE,77,21,47
+Serie A,Bologna,media,Skorupski,35,Polônia,GL,9,80,25
+Serie A,Bologna,media,Ravaglia,27,Itália,GL,8,71,23
+Serie A,Bologna,media,Lucumí,28,Colômbia,ZC,11,79,46
+Serie A,Bologna,media,Vitik,23,Rep. Tcheca,ZC,18,76,44
+Serie A,Bologna,media,Miranda,26,Espanha,ZE,36,77,48
+Serie A,Bologna,media,Lykogiannis,33,Grécia,ZE,29,75,52
+Serie A,Bologna,media,Freuler,32,Suíça,MC,51,60,81
+Serie A,Bologna,media,Moro,28,Croácia,MC,55,57,77
+Serie A,Bologna,media,Pobega,27,Itália,MC,61,58,77
+Serie A,Bologna,media,Odgaard,27,Dinamarca,MEI,65,41,79
+Serie A,Bologna,media,Orsolini,29,Itália,PD,80,23,51
+Serie A,Bologna,media,Fabbian,24,Itália,MC,57,50,75
+Serie A,Bologna,media,Castro,22,Argentina,AT,77,19,45
+Serie A,Bologna,media,Dallinga,27,Holanda,AT,76,15,43
+Serie A,Bologna,media,Dominguez,25,Chile,MC,47,64,76
+Serie A,Bologna,media,Cambiaghi,26,Itália,PD,75,28,46
+Serie A,Bologna,media,Immobile,36,Itália,AT,76,17,45
+Serie A,Bologna,media,Bernardeschi,32,Itália,PD,76,19,48
+Serie A,Torino,media,Paleari,33,Itália,GL,8,70,21
+Serie A,Torino,media,Coco,27,Itália,ZC,14,76,44
+Serie A,Torino,media,Maripán,32,Chile,ZC,15,77,47
+Serie A,Torino,media,Ismajli,30,Albânia,ZC,12,75,44
+Serie A,Torino,media,Walukiewicz,26,Polônia,ZC,14,75,44
+Serie A,Torino,media,Pedersen,29,Noruega,ZD,36,76,51
+Serie A,Torino,media,Lazaro,25,Áustria,ZE,24,76,54
+Serie A,Torino,media,Tameze,32,Camarões,VOL,45,65,76
+Serie A,Torino,media,Ilic,25,Sérvia,MC,48,62,77
+Serie A,Torino,media,Casadei,23,Itália,MC,46,56,75
+Serie A,Torino,media,Linetty,31,Polônia,MC,53,60,74
+Serie A,Torino,media,Vlasic,27,Croácia,MEI,70,43,80
+Serie A,Torino,media,Adams,30,Escócia,AT,77,10,41
+Serie A,Torino,media,Zapata,35,Colômbia,AT,76,19,46
+Serie A,Torino,media,Njie,24,Itália,PE,75,27,49
+Serie A,Torino,media,Sanabria,30,Paraguai,AT,76,16,40
+Serie A,Torino,media,Simeone,31,Argentina,AT,77,13,41
+Serie A,Torino,media,Gineitis,22,Lituânia,VOL,40,66,74
+Serie A,Torino,media,Aboukhlal,26,Marrocos,PD,75,18,44
+Serie A,Genoa,media,Leali,33,Itália,GL,9,75,20
+Serie A,Genoa,media,Sommariva,23,Itália,GL,7,72,19
+Serie A,Genoa,media,Vásquez,28,México,ZC,19,77,47
+Serie A,Genoa,media,Marcandalli,24,Itália,ZC,17,75,43
+Serie A,Genoa,media,Bijlow,27,Holanda,GL,9,70,21
+Serie A,Genoa,media,Martin,29,Espanha,ZE,27,74,47
+Serie A,Genoa,media,Sabelli,33,Itália,ZD,39,74,47
+Serie A,Genoa,media,Frendrup,25,Dinamarca,VOL,36,65,77
+Serie A,Genoa,media,Masini,22,Itália,MC,46,61,74
+Serie A,Genoa,media,Thorsby,30,Noruega,MC,55,51,75
+Serie A,Genoa,media,Malinovskyi,33,Ucrânia,MEI,73,40,79
+Serie A,Genoa,media,Messias,35,Brasil,MEI,65,44,76
+Serie A,Genoa,media,Vitinha,26,Portugal,AT,78,11,43
+Serie A,Genoa,media,Colombo,24,Itália,AT,76,10,46
+Serie A,Genoa,media,Ekuban,32,Gana,AT,75,14,41
+Serie A,Genoa,media,Ekhator,21,Nigéria,AT,75,18,41
+Serie A,Genoa,media,Miretti,23,Itália,MC,51,55,76
+Serie A,Genoa,media,Norton-Cuffy,22,Inglaterra,ZD,23,76,50
+Serie A,Genoa,media,Ellertsson,24,Islândia,ZD,31,74,47
+Serie A,Como,alta,Butez,31,França,GL,10,78,20
+Serie A,Como,alta,Reina,43,Espanha,GL,8,76,25
+Serie A,Como,alta,Dossena,28,Itália,ZC,15,76,44
+Serie A,Como,alta,Kempf,31,Alemanha,ZC,10,77,43
+Serie A,Como,alta,Diego Carlos,33,Brasil,ZC,11,78,48
+Serie A,Como,alta,Ramón,26,Espanha,ZC,13,75,46
+Serie A,Como,alta,Vojvoda,32,Kosovo,ZD,28,76,52
+Serie A,Como,alta,Moreno,26,Espanha,ZE,37,77,53
+Serie A,Como,alta,Smolčić,25,Croácia,ZC,19,77,44
+Serie A,Como,alta,Perrone,25,Argentina,MC,55,55,79
+Serie A,Como,alta,Sergi Roberto,34,Espanha,MC,47,61,77
+Serie A,Como,alta,Da Cunha,25,Brasil,MEI,75,42,80
+Serie A,Como,alta,Engelhardt,26,Alemanha,VOL,36,63,77
+Serie A,Como,alta,Caqueret,26,França,MC,60,56,77
+Serie A,Como,alta,Nico Paz,22,Argentina,MEI,69,49,84
+Serie A,Como,alta,Strefezza,30,Itália,PD,78,19,48
+Serie A,Como,alta,Diao,21,Senegal,PE,81,17,58
+Serie A,Como,alta,Douvikas,27,Grécia,AT,79,13,48
+Serie A,Como,alta,Baturina,23,Croácia,MEI,70,38,79
+Serie A,Como,alta,Morata,34,Espanha,AT,80,18,43
+Serie A,Como,alta,Addai,20,Itália,PE,75,26,49
+Serie A,Como,alta,Kühn,26,Alemanha,PE,74,28,48
+Serie A,Cagliari,baixa,Caprile,25,Itália,GL,8,76,23
+Serie A,Cagliari,baixa,Scuffet,30,Itália,GL,8,71,19
+Serie A,Cagliari,baixa,Mina,32,Colômbia,ZC,17,77,45
+Serie A,Cagliari,baixa,Luperto,30,Itália,ZC,11,75,42
+Serie A,Cagliari,baixa,Zappa,27,Itália,ZC,15,74,43
+Serie A,Cagliari,baixa,Obert,24,Itália,ZD,28,75,57
+Serie A,Cagliari,baixa,Palestra,21,Itália,ZD,23,74,50
+Serie A,Cagliari,baixa,Augello,32,Itália,ZE,34,74,55
+Serie A,Cagliari,baixa,Adopo,26,França,VOL,43,65,77
+Serie A,Cagliari,baixa,Prati,23,Itália,MC,50,54,75
+Serie A,Cagliari,baixa,Deiola,30,Itália,MC,55,55,75
+Serie A,Cagliari,baixa,Gaetano,26,Itália,MEI,70,44,77
+Serie A,Cagliari,baixa,Mazzitelli,32,Itália,VOL,39,60,74
+Serie A,Cagliari,baixa,Zortea,27,Itália,ZD,33,75,48
+Serie A,Cagliari,baixa,Luvumbo,24,Angola,PE,78,25,46
+Serie A,Cagliari,baixa,Felici,25,Itália,PD,74,16,47
+Serie A,Cagliari,baixa,Pavoletti,38,Itália,AT,75,10,44
+Serie A,Cagliari,baixa,Kingstone,28,Itália,AT,74,16,40
+Serie A,Cagliari,baixa,Belotti,32,Itália,AT,75,16,45
+Serie A,Cagliari,baixa,Borrelli,26,Itália,AT,74,17,40
+Serie A,Parma,baixa,Suzuki,24,Japão,GL,9,77,21
+Serie A,Parma,baixa,Corvi,33,Itália,GL,8,70,21
+Serie A,Parma,baixa,Delprato,25,Itália,ZC,18,75,46
+Serie A,Parma,baixa,Troilo,27,Itália,ZC,14,75,47
+Serie A,Parma,baixa,Circati,22,Austrália,ZC,16,76,44
+Serie A,Parma,baixa,Balogh,25,Hungria,ZC,16,74,42
+Serie A,Parma,baixa,Valeri,31,Argentina,ZE,39,75,50
+Serie A,Parma,baixa,Coulibaly,22,Itália,MC,58,54,75
+Serie A,Parma,baixa,Bernabé,25,Espanha,MEI,61,43,76
+Serie A,Parma,baixa,Estevez,25,Argentina,MC,54,54,74
+Serie A,Parma,baixa,Keita,25,Bélgica,MEI,68,38,76
+Serie A,Parma,baixa,Hernani,32,Brasil,VOL,38,64,75
+Serie A,Parma,baixa,Mihaila,27,Romênia,PD,77,29,46
+Serie A,Parma,baixa,Almqvist,22,Suécia,PE,75,26,50
+Serie A,Parma,baixa,Pellegrino,26,Argentina,AT,76,18,41
+Serie A,Parma,baixa,Cutrone,28,Itália,AT,74,10,39
+Serie A,Parma,baixa,Ondrejka,28,Eslováquia,PD,73,22,43
+Serie A,Parma,baixa,Oristanio,24,Itália,PD,75,17,48
+Serie A,Lecce,baixa,Falcone,31,Itália,GL,9,76,22
+Serie A,Lecce,baixa,Fruchtl,26,Alemanha,GL,8,70,18
+Serie A,Lecce,baixa,Gaspar,28,Angola,ZC,12,75,46
+Serie A,Lecce,baixa,Baschirotto,29,Itália,ZC,12,76,48
+Serie A,Lecce,baixa,Tiago Gabriel,22,Portugal,ZC,14,73,45
+Serie A,Lecce,baixa,Jean,27,França,ZC,16,73,42
+Serie A,Lecce,baixa,Veiga,25,Espanha,ZD,25,74,48
+Serie A,Lecce,baixa,Gallo,26,Itália,ZE,40,75,49
+Serie A,Lecce,baixa,Coulibaly,26,Mali,VOL,43,63,74
+Serie A,Lecce,baixa,Ramadani,30,Kosovo,VOL,37,65,75
+Serie A,Lecce,baixa,Berisha,22,Albânia,MC,54,60,74
+Serie A,Lecce,baixa,Pierotti,26,Itália,PD,76,25,47
+Serie A,Lecce,baixa,Banda,25,Zâmbia,PD,76,26,52
+Serie A,Lecce,baixa,Krstovic,26,Montenegro,AT,77,12,45
+Serie A,Lecce,baixa,Stulic,25,Sérvia,AT,74,14,41
+Serie A,Lecce,baixa,Tete Morente,29,Espanha,PE,73,20,49
+Serie A,Lecce,baixa,Rafia,23,França,MC,56,52,74
+Serie A,Lecce,baixa,Sansone,33,Itália,PD,73,15,49
+Serie A,Lecce,baixa,Kaba,30,França,MC,55,60,72
+Serie A,Sassuolo,baixa,Muric,27,Kosovo,GL,8,74,19
+Serie A,Sassuolo,baixa,Idzes,26,Indonésia,ZC,13,77,47
+Serie A,Sassuolo,baixa,Muharemovic,24,Bósnia,ZC,15,76,42
+Serie A,Sassuolo,baixa,Doig,24,Escócia,ZE,32,76,52
+Serie A,Sassuolo,baixa,Toljan,31,Alemanha,ZD,36,74,47
+Serie A,Sassuolo,baixa,Matic,38,Sérvia,VOL,35,65,75
+Serie A,Sassuolo,baixa,Thorstvedt,27,Noruega,MC,56,55,76
+Serie A,Sassuolo,baixa,Boloca,27,Itália,MC,46,61,74
+Serie A,Sassuolo,baixa,Berardi,32,Itália,MEI,71,37,81
+Serie A,Sassuolo,baixa,Laurienté,27,França,PE,77,29,54
+Serie A,Sassuolo,baixa,Pinamonti,27,Itália,AT,78,19,44
+Serie A,Sassuolo,baixa,Volpato,23,Itália,MEI,61,41,76
+Serie A,Sassuolo,baixa,Cheddira,28,Marrocos,AT,75,13,42
+Serie A,Sassuolo,baixa,Fadera,26,Gâmbia,AT,76,16,40
+Serie A,Sassuolo,baixa,Candé,23,Itália,ZD,31,72,45
+Serie A,Sassuolo,baixa,Lipani,22,Itália,MC,45,54,72
+Serie A,Udinese,media,Okoye,27,Nigéria,GL,9,77,20
+Serie A,Udinese,media,Sava,21,Romênia,GL,7,72,24
+Serie A,Udinese,media,Kristensen,24,Dinamarca,ZC,16,77,44
+Serie A,Udinese,media,Solet,24,França,ZC,19,77,47
+Serie A,Udinese,media,Giannetti,24,Itália,ZC,18,75,46
+Serie A,Udinese,media,Ehizibue,31,Nigéria,ZD,22,75,54
+Serie A,Udinese,media,Zemura,27,Zimbábue,ZE,37,76,50
+Serie A,Udinese,media,Kamara,32,Costa do Marfim,VOL,41,66,78
+Serie A,Udinese,media,Lovric,28,Eslovênia,MC,54,61,77
+Serie A,Udinese,media,Karlström,31,Suécia,MC,51,58,76
+Serie A,Udinese,media,Ekkelenkamp,26,Holanda,MC,53,63,77
+Serie A,Udinese,media,Atta,22,França,MEI,64,42,76
+Serie A,Udinese,media,Zaniolo,27,Itália,PE,79,20,49
+Serie A,Udinese,media,Davis,29,Inglaterra,AT,78,10,41
+Serie A,Udinese,media,Lucca,26,Itália,AT,77,18,46
+Serie A,Udinese,media,Bravo,21,Espanha,AT,76,15,46
+Serie A,Udinese,media,Payero,27,Argentina,MC,58,65,78
+Serie A,Udinese,media,Brenner,26,Brasil,AT,75,18,43
+Serie A,Venezia,baixa,Stankovic,24,Sérvia,GL,8,73,19
+Serie A,Venezia,baixa,Grandi,25,Itália,GL,7,70,22
+Serie A,Venezia,baixa,Svoboda,27,Rep. Tcheca,ZC,16,74,41
+Serie A,Venezia,baixa,Candela,30,Itália,ZE,25,73,46
+Serie A,Venezia,baixa,Haps,32,Holanda,ZE,22,72,47
+Serie A,Venezia,baixa,Busio,24,Estados Unidos,MC,54,57,75
+Serie A,Venezia,baixa,Nicolussi Caviglia,26,Itália,MC,52,55,74
+Serie A,Venezia,baixa,Doumbia,29,Mali,MC,52,57,73
+Serie A,Venezia,baixa,Duncan,26,Gana,MC,54,58,73
+Serie A,Venezia,baixa,Pohjanpalo,32,Finlândia,AT,77,16,47
+Serie A,Venezia,baixa,Yeboah,27,Gana,PE,73,21,47
+Serie A,Venezia,baixa,Zampano,32,Itália,ZD,39,72,51
+Serie A,Venezia,baixa,Sagrado,24,Itália,ZD,28,71,54
+Serie A,Venezia,baixa,Altare,27,Itália,ZC,14,71,39
+Serie A,Venezia,baixa,Gytkjaer,36,Dinamarca,AT,72,13,41
+Serie A,Venezia,baixa,Fila,25,Itália,MC,51,52,72
+Serie A,Frosinone,baixa,Turati,28,Itália,GL,8,72,24
+Serie A,Frosinone,baixa,Cerofolini,28,Itália,GL,8,68,18
+Serie A,Frosinone,baixa,Monterisi,24,Itália,ZC,17,72,44
+Serie A,Frosinone,baixa,Lusuardi,27,Itália,MC,55,57,72
+Serie A,Frosinone,baixa,Szymański,31,Polônia,MC,47,60,73
+Serie A,Frosinone,baixa,Gelli,30,Itália,MC,47,55,73
+Serie A,Frosinone,baixa,Bonifazi,30,Itália,ZC,15,72,41
+Serie A,Frosinone,baixa,Garritano,33,Itália,MC,49,48,72
+Serie A,Frosinone,baixa,Ghedjemis,22,Argélia,PE,73,19,53
+Serie A,Frosinone,baixa,Kvernadze,23,Geórgia,PE,73,25,50
+Serie A,Frosinone,baixa,Ambrosino,25,Itália,AT,73,14,43
+Serie A,Frosinone,baixa,Calò,29,Itália,AT,72,10,43
+Serie A,Frosinone,baixa,Distefano,27,Itália,ZD,32,70,51
+Serie A,Frosinone,baixa,Oyono,25,Camarões,ZE,38,71,48
+Serie A,Frosinone,baixa,Barcella,24,Itália,ZC,13,70,39
+Serie A,Frosinone,baixa,Sene,24,Senegal,ZD,25,72,47
+Serie A,Frosinone,baixa,Fini,23,Itália,ZD,28,70,44
+Serie A,Frosinone,baixa,Bergonzi,22,Itália,ZE,20,70,49
+Serie A,Monza,baixa,Pizzignacco,28,Itália,GL,7,68,20
+Serie A,Monza,baixa,Izzo,34,Itália,ZC,10,73,41
+Serie A,Monza,baixa,Carboni,21,Itália,ZC,18,72,43
+Serie A,Monza,baixa,Kyriakopoulos,30,Grécia,ZE,29,73,55
+Serie A,Monza,baixa,Birindelli,27,Itália,ZD,25,72,49
+Serie A,Monza,baixa,Pessina,29,Itália,MC,59,53,76
+Serie A,Monza,baixa,Bondo,26,Itália,MC,49,50,74
+Serie A,Monza,baixa,Mota Carvalho,21,Portugal,PD,76,26,50
+Serie A,Monza,baixa,Colpani,27,Itália,PD,78,17,52
+Serie A,Monza,baixa,Caprari,32,Itália,MEI,69,41,76
+Serie A,Monza,baixa,Mazza,22,Itália,AT,74,17,43
+Serie A,Monza,baixa,Keita Baldé,31,Senegal,AT,74,10,42
+Serie A,Monza,baixa,Pedro Pereira,28,Portugal,ZD,32,73,46
+Serie A,Monza,baixa,Bianco,28,Itália,MC,56,57,73
+Serie A,Monza,baixa,Gagliardini,32,Itália,MC,48,53,74
+Bundesliga,Bayern München,alta,Neuer,40,Alemanha,GL,10,86,25
+Bundesliga,Bayern München,alta,Urbig,22,Alemanha,GL,10,78,21
+Bundesliga,Bayern München,alta,Upamecano,28,França,ZC,16,88,53
+Bundesliga,Bayern München,alta,Kim,30,Coreia do Sul,ZC,20,85,51
+Bundesliga,Bayern München,alta,Tah,30,Alemanha,ZC,18,84,49
+Bundesliga,Bayern München,alta,Stanišić,26,Croácia,ZD,24,81,52
+Bundesliga,Bayern München,alta,Laimer,29,Áustria,ZD,42,81,55
+Bundesliga,Bayern München,alta,Davies,26,Canadá,ZE,40,82,56
+Bundesliga,Bayern München,alta,Guerreiro,33,Portugal,ZE,44,82,58
+Bundesliga,Bayern München,alta,Pavlović,22,Alemanha,MC,63,64,80
+Bundesliga,Bayern München,alta,Kimmich,31,Alemanha,VOL,45,75,90
+Bundesliga,Bayern München,alta,Goretzka,31,Alemanha,MC,62,67,83
+Bundesliga,Bayern München,alta,Gnabry,31,Alemanha,PD,82,18,56
+Bundesliga,Bayern München,alta,Olise,25,França,PD,92,26,62
+Bundesliga,Bayern München,alta,Musiala,23,Alemanha,MEI,74,53,91
+Bundesliga,Bayern München,alta,Díaz,29,Colômbia,PE,90,20,59
+Bundesliga,Bayern München,alta,Sané,30,Alemanha,PD,84,17,51
+Bundesliga,Bayern München,alta,Coman,30,França,PE,84,31,50
+Bundesliga,Bayern München,alta,Karl,19,Alemanha,MEI,69,44,76
+Bundesliga,Bayern München,alta,Kane,33,Inglaterra,AT,95,12,57
+Bundesliga,Bayern München,alta,Jackson,25,Senegal,AT,80,15,46
+Bundesliga,Bayern München,alta,Bischof,20,Alemanha,MC,53,54,76
+Bundesliga,Borussia Dortmund,alta,Kobel,28,Suíça,GL,10,86,27
+Bundesliga,Borussia Dortmund,alta,Meyer,35,Alemanha,GL,7,70,21
+Bundesliga,Borussia Dortmund,alta,Anselmino,21,Argentina,ZC,14,76,48
+Bundesliga,Borussia Dortmund,alta,Schlotterbeck,27,Alemanha,ZC,16,84,49
+Bundesliga,Borussia Dortmund,alta,Anton,30,Alemanha,ZC,19,81,48
+Bundesliga,Borussia Dortmund,alta,Süle,31,Alemanha,ZC,18,79,49
+Bundesliga,Borussia Dortmund,alta,Bensebaini,31,Argélia,ZE,42,80,52
+Bundesliga,Borussia Dortmund,alta,Ryerson,28,Noruega,ZD,38,78,58
+Bundesliga,Borussia Dortmund,alta,Couto,22,Portugal,ZD,34,77,56
+Bundesliga,Borussia Dortmund,alta,Can,32,Alemanha,VOL,39,75,80
+Bundesliga,Borussia Dortmund,alta,Sabitzer,32,Áustria,MC,60,68,81
+Bundesliga,Borussia Dortmund,alta,Gross,35,Alemanha,MC,52,60,79
+Bundesliga,Borussia Dortmund,alta,Nmecha,26,Alemanha,MC,56,57,81
+Bundesliga,Borussia Dortmund,alta,Jobe Bellingham,21,Inglaterra,MC,53,66,78
+Bundesliga,Borussia Dortmund,alta,Brandt,30,Alemanha,MEI,66,44,82
+Bundesliga,Borussia Dortmund,alta,Beier,24,Alemanha,AT,81,11,45
+Bundesliga,Borussia Dortmund,alta,Adeyemi,24,Alemanha,PE,81,20,57
+Bundesliga,Borussia Dortmund,alta,Guirassy,30,Guiné,AT,86,13,48
+Bundesliga,Borussia Dortmund,alta,Silva,24,Portugal,AT,80,18,44
+Bundesliga,Borussia Dortmund,alta,Chukwuemeka,22,Inglaterra,MEI,70,44,78
+Bundesliga,Borussia Dortmund,alta,Svensson,24,Suécia,ZC,19,77,44
+Bundesliga,Borussia Dortmund,alta,Reyna,24,Estados Unidos,MEI,64,40,77
+Bundesliga,RB Leipzig,alta,Gulácsi,36,Hungria,GL,9,80,26
+Bundesliga,RB Leipzig,alta,Vandevoordt,24,Bélgica,GL,8,78,20
+Bundesliga,RB Leipzig,alta,Orbán,34,Hungria,ZC,17,82,48
+Bundesliga,RB Leipzig,alta,Lukeba,24,França,ZC,12,84,51
+Bundesliga,RB Leipzig,alta,Geertruida,26,Holanda,ZC,19,80,46
+Bundesliga,RB Leipzig,alta,Bitshiabu,20,França,ZC,18,76,48
+Bundesliga,RB Leipzig,alta,Raum,28,Alemanha,ZE,25,80,53
+Bundesliga,RB Leipzig,alta,Henrichs,29,Alemanha,ZD,33,79,49
+Bundesliga,RB Leipzig,alta,Baumgartner,27,Áustria,MEI,77,38,83
+Bundesliga,RB Leipzig,alta,Schlager,29,Áustria,MC,52,63,79
+Bundesliga,RB Leipzig,alta,Haidara,28,Mali,MC,53,61,80
+Bundesliga,RB Leipzig,alta,Seiwald,25,Áustria,MC,58,65,79
+Bundesliga,RB Leipzig,alta,Diomande,20,Costa do Marfim,PE,82,29,50
+Bundesliga,RB Leipzig,alta,Nusa,21,Noruega,PE,81,32,49
+Bundesliga,RB Leipzig,alta,Poulsen,31,Dinamarca,AT,79,11,43
+Bundesliga,RB Leipzig,alta,Openda,26,Bélgica,AT,82,10,50
+Bundesliga,RB Leipzig,alta,Rômulo,20,Brasil,PD,76,28,46
+Bundesliga,RB Leipzig,alta,Vermeeren,20,Bélgica,MC,54,61,77
+Bundesliga,RB Leipzig,alta,Bakayoko,23,Bélgica,PD,76,17,52
+Bundesliga,Bayer Leverkusen,alta,Hrádecký,37,Finlândia,GL,10,83,27
+Bundesliga,Bayer Leverkusen,alta,Blaswich,35,Alemanha,GL,8,70,21
+Bundesliga,Bayer Leverkusen,alta,Tapsoba,27,Burkina Faso,ZC,14,83,49
+Bundesliga,Bayer Leverkusen,alta,Quansah,23,Inglaterra,ZC,14,80,50
+Bundesliga,Bayer Leverkusen,alta,Grimaldo,31,Espanha,ZE,25,86,56
+Bundesliga,Bayer Leverkusen,alta,Palacios,27,Argentina,VOL,42,67,81
+Bundesliga,Bayer Leverkusen,alta,Andrich,32,Alemanha,VOL,41,70,81
+Bundesliga,Bayer Leverkusen,alta,García,29,Espanha,MC,60,51,76
+Bundesliga,Bayer Leverkusen,alta,Terrier,24,França,MEI,73,39,80
+Bundesliga,Bayer Leverkusen,alta,Tella,27,Nigéria,PE,80,31,51
+Bundesliga,Bayer Leverkusen,alta,Poku,25,Gana,PE,79,26,52
+Bundesliga,Bayer Leverkusen,alta,Schick,30,Rep. Tcheca,AT,85,18,47
+Bundesliga,Bayer Leverkusen,alta,Boniface,25,Nigéria,AT,81,20,50
+Bundesliga,Bayer Leverkusen,alta,Maza,26,Argentina,MEI,72,40,79
+Bundesliga,Bayer Leverkusen,alta,Arthur,25,Brasil,ZD,32,76,54
+Bundesliga,Bayer Leverkusen,alta,Kofane,20,Camarões,AT,76,10,47
+Bundesliga,Bayer Leverkusen,alta,Fernández,24,Argentina,MC,48,58,77
+Bundesliga,VfB Stuttgart,alta,Nübel,30,Alemanha,GL,8,81,20
+Bundesliga,VfB Stuttgart,alta,Bredlow,37,Alemanha,GL,9,70,19
+Bundesliga,VfB Stuttgart,alta,Chabot,29,Alemanha,ZC,15,80,46
+Bundesliga,VfB Stuttgart,alta,Rouault,24,França,ZC,15,78,47
+Bundesliga,VfB Stuttgart,alta,Mittelstädt,27,Alemanha,ZE,38,80,55
+Bundesliga,VfB Stuttgart,alta,Vagnoman,26,Alemanha,ZD,26,78,53
+Bundesliga,VfB Stuttgart,alta,Stergiou,23,Suíça,ZC,13,77,45
+Bundesliga,VfB Stuttgart,alta,Hendriks,25,Holanda,ZC,16,75,42
+Bundesliga,VfB Stuttgart,alta,Karazor,29,Alemanha,VOL,35,64,78
+Bundesliga,VfB Stuttgart,alta,Stiller,25,Alemanha,VOL,38,67,81
+Bundesliga,VfB Stuttgart,alta,Millot,24,França,MC,59,57,79
+Bundesliga,VfB Stuttgart,alta,Bouanani,20,França,MEI,71,37,77
+Bundesliga,VfB Stuttgart,alta,Demirović,28,Bósnia,AT,82,20,45
+Bundesliga,VfB Stuttgart,alta,Undav,30,Alemanha,AT,83,12,46
+Bundesliga,VfB Stuttgart,alta,Leweling,25,Alemanha,PE,79,16,48
+Bundesliga,VfB Stuttgart,alta,Führich,28,Alemanha,PE,81,27,50
+Bundesliga,VfB Stuttgart,alta,Nartey,25,Gana,MC,53,57,74
+Bundesliga,VfB Stuttgart,alta,Tomás,22,Portugal,AT,77,11,47
+Bundesliga,VfB Stuttgart,alta,Jaquez,24,Espanha,PE,78,18,46
+Bundesliga,VfB Stuttgart,alta,Chase,22,Inglaterra,PD,73,26,43
+Bundesliga,VfB Stuttgart,alta,Assignon,25,França,ZD,29,75,51
+Bundesliga,Eintracht Frankfurt,alta,Zetterer,30,Alemanha,GL,10,77,23
+Bundesliga,Eintracht Frankfurt,alta,Trapp,36,Alemanha,GL,8,79,22
+Bundesliga,Eintracht Frankfurt,alta,Koch,30,Alemanha,ZC,18,82,49
+Bundesliga,Eintracht Frankfurt,alta,Theate,26,Bélgica,ZC,13,78,46
+Bundesliga,Eintracht Frankfurt,alta,Collins,21,Alemanha,ZC,16,77,48
+Bundesliga,Eintracht Frankfurt,alta,Brown,28,Alemanha,ZE,40,76,49
+Bundesliga,Eintracht Frankfurt,alta,Dahoud,30,Alemanha,MC,49,57,78
+Bundesliga,Eintracht Frankfurt,alta,Skhiri,31,Tunísia,VOL,39,74,80
+Bundesliga,Eintracht Frankfurt,alta,Larsson,28,Suécia,MEI,70,45,79
+Bundesliga,Eintracht Frankfurt,alta,Götze,34,Alemanha,MEI,68,39,82
+Bundesliga,Eintracht Frankfurt,alta,Chaibi,23,Argélia,MEI,70,36,79
+Bundesliga,Eintracht Frankfurt,alta,Uzun,21,Turquia,MEI,72,45,80
+Bundesliga,Eintracht Frankfurt,alta,Bahoya,21,França,PE,78,27,53
+Bundesliga,Eintracht Frankfurt,alta,Burkardt,26,Alemanha,AT,79,14,43
+Bundesliga,Eintracht Frankfurt,alta,Knauff,24,Alemanha,PD,76,21,46
+Bundesliga,Eintracht Frankfurt,alta,Kristensen,28,Dinamarca,ZD,35,76,50
+Bundesliga,Eintracht Frankfurt,alta,Amenda,21,Suíça,ZC,13,74,43
+Bundesliga,Hoffenheim,media,Baumann,36,Alemanha,GL,9,79,24
+Bundesliga,Hoffenheim,media,Philipp,22,Alemanha,GL,7,70,21
+Bundesliga,Hoffenheim,media,Hranáč,27,Rep. Tcheca,ZC,17,77,48
+Bundesliga,Hoffenheim,media,Bogarde,23,Holanda,ZC,16,76,46
+Bundesliga,Hoffenheim,media,Kabak,26,Turquia,ZC,14,77,48
+Bundesliga,Hoffenheim,media,Nsoki,27,França,ZE,28,76,54
+Bundesliga,Hoffenheim,media,Prömel,31,Alemanha,MC,54,60,77
+Bundesliga,Hoffenheim,media,Kramarić,35,Croácia,AT,81,12,47
+Bundesliga,Hoffenheim,media,Lemperle,24,Alemanha,AT,78,11,43
+Bundesliga,Hoffenheim,media,Bebou,31,Togo,PE,76,27,45
+Bundesliga,Hoffenheim,media,Burger,25,Alemanha,AT,76,18,46
+Bundesliga,Hoffenheim,media,Hlozek,24,Rep. Tcheca,PE,80,21,48
+Bundesliga,Hoffenheim,media,Moerstedt,26,Alemanha,AT,75,15,46
+Bundesliga,Hoffenheim,media,Becker,31,Alemanha,PE,76,25,51
+Bundesliga,Hoffenheim,media,Tohumcu,23,Alemanha,MC,58,52,76
+Bundesliga,Hoffenheim,media,Avdullahu,22,Suíça,MC,56,62,76
+Bundesliga,Hoffenheim,media,Gendrey,29,França,ZD,29,75,56
+Bundesliga,Union Berlin,media,Rønnow,34,Dinamarca,GL,10,78,20
+Bundesliga,Union Berlin,media,Ronnow,34,Dinamarca,GL,9,78,24
+Bundesliga,Union Berlin,media,Doekhi,28,Holanda,ZC,11,78,43
+Bundesliga,Union Berlin,media,Leite,29,Portugal,ZC,10,78,49
+Bundesliga,Union Berlin,media,Querfeld,22,Alemanha,ZC,11,77,47
+Bundesliga,Union Berlin,media,Trimmel,39,Áustria,ZD,29,75,55
+Bundesliga,Union Berlin,media,Juranović,31,Croácia,ZD,40,75,56
+Bundesliga,Union Berlin,media,Haberer,32,Alemanha,MC,60,53,76
+Bundesliga,Union Berlin,media,Khedira,32,Alemanha,VOL,42,68,76
+Bundesliga,Union Berlin,media,Schäfer,27,Alemanha,MC,56,56,77
+Bundesliga,Union Berlin,media,Prtajin,23,Alemanha,AT,74,16,42
+Bundesliga,Union Berlin,media,Ilić,25,Sérvia,MEI,69,35,76
+Bundesliga,Union Berlin,media,Rothe,25,Alemanha,AT,76,19,47
+Bundesliga,Union Berlin,media,Burcu,24,Turquia,PE,75,15,45
+Bundesliga,Union Berlin,media,Skarke,25,Alemanha,AT,75,17,41
+Bundesliga,Union Berlin,media,Siebatcheu,30,Estados Unidos,AT,74,10,42
+Bundesliga,Union Berlin,media,Michel,21,Alemanha,PD,76,27,45
+Bundesliga,Union Berlin,media,Vertessen,24,Bélgica,MEI,63,43,77
+Bundesliga,SC Freiburg,media,Atubolu,24,Alemanha,GL,10,79,25
+Bundesliga,SC Freiburg,media,Müller,36,Alemanha,GL,8,70,19
+Bundesliga,SC Freiburg,media,Ginter,32,Alemanha,ZC,13,79,48
+Bundesliga,SC Freiburg,media,Lienhart,30,Áustria,ZC,10,78,45
+Bundesliga,SC Freiburg,media,Kiliann,22,Alemanha,ZC,11,77,43
+Bundesliga,SC Freiburg,media,Günter,33,Alemanha,ZE,42,78,48
+Bundesliga,SC Freiburg,media,Kübler,33,Alemanha,ZD,25,76,57
+Bundesliga,SC Freiburg,media,Höfler,33,Alemanha,VOL,41,66,77
+Bundesliga,SC Freiburg,media,Eggestein,30,Alemanha,VOL,41,67,79
+Bundesliga,SC Freiburg,media,Scherhant,22,Alemanha,PE,75,26,51
+Bundesliga,SC Freiburg,media,Grifo,33,Itália,MEI,72,47,80
+Bundesliga,SC Freiburg,media,Beste,27,Alemanha,PE,77,23,55
+Bundesliga,SC Freiburg,media,Gregoritsch,32,Áustria,AT,78,19,42
+Bundesliga,SC Freiburg,media,Adamu,25,Áustria,AT,77,15,42
+Bundesliga,SC Freiburg,media,Röhl,25,Alemanha,MC,59,62,75
+Bundesliga,SC Freiburg,media,Makengo,27,França,MC,60,57,76
+Bundesliga,Mainz 05,media,Zentner,31,Alemanha,GL,9,77,25
+Bundesliga,Mainz 05,media,Batz,35,Alemanha,GL,8,68,20
+Bundesliga,Mainz 05,media,Bell,32,Alemanha,ZC,18,77,45
+Bundesliga,Mainz 05,media,Hanche-Olsen,29,Noruega,ZC,19,77,46
+Bundesliga,Mainz 05,media,Caci,27,França,ZC,13,77,46
+Bundesliga,Mainz 05,media,Widmer,33,Suíça,ZD,36,76,56
+Bundesliga,Mainz 05,media,Mwene,32,Áustria,ZE,40,76,51
+Bundesliga,Mainz 05,media,Sano,25,Japão,MC,56,53,78
+Bundesliga,Mainz 05,media,Amiri,29,Alemanha,MC,56,57,77
+Bundesliga,Mainz 05,media,Nebel,24,Alemanha,MC,53,58,76
+Bundesliga,Mainz 05,media,Lee,25,Coreia do Sul,MEI,63,43,79
+Bundesliga,Mainz 05,media,Weiper,22,Alemanha,PE,76,23,47
+Bundesliga,Mainz 05,media,Sieb,22,Alemanha,AT,75,9,45
+Bundesliga,Mainz 05,media,Hollerbach,25,Alemanha,MC,55,52,75
+Bundesliga,Mainz 05,media,Kohr,32,Alemanha,VOL,42,61,75
+Bundesliga,Borussia Mönchengladbach,media,Nicolas,26,França,GL,8,76,20
+Bundesliga,Borussia Mönchengladbach,media,Omlin,32,Suíça,GL,8,74,23
+Bundesliga,Borussia Mönchengladbach,media,Elvedi,30,Suíça,ZC,13,78,44
+Bundesliga,Borussia Mönchengladbach,media,Itakura,29,Japão,ZC,13,78,47
+Bundesliga,Borussia Mönchengladbach,media,Friedrich,30,Alemanha,ZC,17,77,44
+Bundesliga,Borussia Mönchengladbach,media,Scally,23,Estados Unidos,ZD,33,77,51
+Bundesliga,Borussia Mönchengladbach,media,Ullrich,22,Alemanha,ZE,38,76,57
+Bundesliga,Borussia Mönchengladbach,media,Neuhaus,29,Alemanha,MC,49,56,78
+Bundesliga,Borussia Mönchengladbach,media,Reitz,24,Alemanha,MC,61,55,79
+Bundesliga,Borussia Mönchengladbach,media,Kleindienst,30,Alemanha,AT,79,16,41
+Bundesliga,Borussia Mönchengladbach,media,Honorat,30,França,PE,77,27,47
+Bundesliga,Borussia Mönchengladbach,media,Hack,26,Alemanha,MC,47,59,76
+Bundesliga,Borussia Mönchengladbach,media,Sander,24,Alemanha,MC,46,59,75
+Bundesliga,Borussia Mönchengladbach,media,Plea,33,França,PD,77,24,54
+Bundesliga,Borussia Mönchengladbach,media,Machino,25,Japão,AT,76,17,46
+Bundesliga,Borussia Mönchengladbach,media,Ngoumou,20,França,AT,75,15,44
+Bundesliga,Borussia Mönchengladbach,media,Weigl,30,Alemanha,VOL,46,68,79
+Bundesliga,Borussia Mönchengladbach,media,Stöger,36,Áustria,PD,74,21,49
+Bundesliga,Werder Bremen,media,Backhaus,32,Alemanha,GL,9,77,21
+Bundesliga,Werder Bremen,media,Zetterer,30,Alemanha,GL,10,77,23
+Bundesliga,Werder Bremen,media,Friedl,28,Áustria,ZC,11,77,45
+Bundesliga,Werder Bremen,media,Pieper,28,Alemanha,ZC,12,77,44
+Bundesliga,Werder Bremen,media,Stark,29,Alemanha,ZC,13,77,45
+Bundesliga,Werder Bremen,media,Jung,26,Alemanha,ZD,38,75,57
+Bundesliga,Werder Bremen,media,Deman,24,Bélgica,ZD,22,75,52
+Bundesliga,Werder Bremen,media,Agu,24,Nigéria,ZE,28,75,49
+Bundesliga,Werder Bremen,media,Lynen,25,Alemanha,VOL,45,66,76
+Bundesliga,Werder Bremen,media,Stage,29,Dinamarca,MC,57,56,79
+Bundesliga,Werder Bremen,media,Schmid,26,Áustria,MEI,71,46,78
+Bundesliga,Werder Bremen,media,Grüll,28,Áustria,MEI,71,44,77
+Bundesliga,Werder Bremen,media,Njinmah,25,Nigéria,PE,77,30,49
+Bundesliga,Werder Bremen,media,Topp,22,Alemanha,AT,77,18,47
+Bundesliga,Werder Bremen,media,Burke,29,Escócia,AT,76,10,43
+Bundesliga,Werder Bremen,media,Ducksch,33,Alemanha,AT,79,18,46
+Bundesliga,Werder Bremen,media,Mbangula,23,Bélgica,PE,75,27,48
+Bundesliga,FC Augsburg,baixa,Dahmen,28,Alemanha,GL,10,75,20
+Bundesliga,FC Augsburg,baixa,Labrović,39,Croácia,GL,8,74,21
+Bundesliga,FC Augsburg,baixa,Gouweleeuw,35,Holanda,ZC,11,76,47
+Bundesliga,FC Augsburg,baixa,Uduokhai,28,Nigéria,ZC,14,76,43
+Bundesliga,FC Augsburg,baixa,Bauer,28,Alemanha,ZC,18,75,45
+Bundesliga,FC Augsburg,baixa,Giannoulis,31,Grécia,ZE,38,75,51
+Bundesliga,FC Augsburg,baixa,Matsima,24,França,ZC,11,75,46
+Bundesliga,FC Augsburg,baixa,Massengo,25,França,VOL,44,64,76
+Bundesliga,FC Augsburg,baixa,Rieder,33,Alemanha,MC,57,51,76
+Bundesliga,FC Augsburg,baixa,Claude-Maurice,26,França,MEI,70,35,77
+Bundesliga,FC Augsburg,baixa,Jakic,29,Croácia,VOL,35,65,75
+Bundesliga,FC Augsburg,baixa,Banks,24,Alemanha,PE,74,21,50
+Bundesliga,FC Augsburg,baixa,Wolf,26,Alemanha,AT,75,14,45
+Bundesliga,FC Augsburg,baixa,Kade,21,Alemanha,PE,75,15,48
+Bundesliga,FC Augsburg,baixa,Rexhbecaj,29,Kosovo,MC,56,57,75
+Bundesliga,FC Augsburg,baixa,Komur,20,Alemanha,PD,75,15,48
+Bundesliga,FC Augsburg,baixa,Zesiger,28,Suíça,ZC,15,74,45
+Bundesliga,1. FC Köln,baixa,Schwäbe,28,Alemanha,GL,10,76,22
+Bundesliga,1. FC Köln,baixa,Ehrhardt,24,Alemanha,GL,8,68,20
+Bundesliga,1. FC Köln,baixa,Schmitz,31,Alemanha,ZC,17,74,46
+Bundesliga,1. FC Köln,baixa,Hübers,25,Alemanha,ZC,15,75,45
+Bundesliga,1. FC Köln,baixa,Özkacar,26,Turquia,ZC,18,74,46
+Bundesliga,1. FC Köln,baixa,Paqarada,27,Kosovo,ZE,24,74,50
+Bundesliga,1. FC Köln,baixa,Martel,29,Alemanha,VOL,44,66,77
+Bundesliga,1. FC Köln,baixa,Kainz,33,Áustria,MEI,72,39,77
+Bundesliga,1. FC Köln,baixa,Maina,26,Quênia,PE,75,26,51
+Bundesliga,1. FC Köln,baixa,Waldschmidt,30,Alemanha,MEI,67,38,77
+Bundesliga,1. FC Köln,baixa,Thielmann,25,Alemanha,PE,77,22,48
+Bundesliga,1. FC Köln,baixa,Ljubicic,29,Áustria,MC,51,60,75
+Bundesliga,1. FC Köln,baixa,Downs,28,Inglaterra,MC,50,52,74
+Bundesliga,1. FC Köln,baixa,El Mala,20,Alemanha,PE,76,16,46
+Bundesliga,1. FC Köln,baixa,Tigges,24,Alemanha,AT,74,18,43
+Bundesliga,1. FC Köln,baixa,Castro-Montes,24,Bélgica,ZD,24,73,45
+Bundesliga,1. FC Köln,baixa,Sebulonsen,26,Noruega,ZE,32,73,54
+Bundesliga,Hamburger SV,baixa,Heuer Fernandes,33,Alemanha,GL,8,76,19
+Bundesliga,Hamburger SV,baixa,Raab,29,Áustria,ZD,25,75,48
+Bundesliga,Hamburger SV,baixa,Vuskovic,19,Croácia,ZC,12,80,49
+Bundesliga,Hamburger SV,baixa,Capaldo,28,Áustria,VOL,41,66,76
+Bundesliga,Hamburger SV,baixa,Torunarigha,28,Alemanha,ZC,19,75,43
+Bundesliga,Hamburger SV,baixa,Elfadli,27,Alemanha,ZC,12,74,46
+Bundesliga,Hamburger SV,baixa,Muheim,28,Suíça,ZE,21,75,50
+Bundesliga,Hamburger SV,baixa,Königsdörffer,27,Alemanha,AT,77,17,47
+Bundesliga,Hamburger SV,baixa,Meffert,30,Alemanha,VOL,35,64,77
+Bundesliga,Hamburger SV,baixa,Jatta,28,Gâmbia,PE,76,16,49
+Bundesliga,Hamburger SV,baixa,Dompé,30,França,PE,75,17,50
+Bundesliga,Hamburger SV,baixa,Remberg,26,Alemanha,MC,50,49,75
+Bundesliga,Hamburger SV,baixa,Hadzikadunic,31,Bósnia,ZC,15,74,47
+Bundesliga,Hamburger SV,baixa,Sterling,25,Alemanha,PE,74,23,50
+Bundesliga,Hamburger SV,baixa,Philippe,26,Alemanha,MC,56,60,73
+Bundesliga,Schalke 04,baixa,Karius,33,Alemanha,GL,9,72,20
+Bundesliga,Schalke 04,baixa,Langer,27,Alemanha,GL,8,70,20
+Bundesliga,Schalke 04,baixa,Kaminski,33,Alemanha,ZC,10,73,45
+Bundesliga,Schalke 04,baixa,Drexler,31,Alemanha,ZC,10,72,42
+Bundesliga,Schalke 04,baixa,Matriciani,25,Alemanha,ZD,25,73,55
+Bundesliga,Schalke 04,baixa,Ouédraogo,20,Alemanha,MC,51,53,76
+Bundesliga,Schalke 04,baixa,Aydin,24,Turquia,PE,74,29,52
+Bundesliga,Schalke 04,baixa,Antwi-Adjei,32,Gana,PE,74,22,50
+Bundesliga,Schalke 04,baixa,Bülter,33,Alemanha,PE,74,20,52
+Bundesliga,Schalke 04,baixa,Terodde,38,Alemanha,AT,74,10,39
+Bundesliga,Schalke 04,baixa,Karaman,31,Turquia,PE,75,27,50
+Bundesliga,Schalke 04,baixa,Seguin,32,Alemanha,MC,52,59,72
+Bundesliga,Schalke 04,baixa,Wilson-Esbrand,25,Inglaterra,ZE,22,72,49
+Bundesliga,Schalke 04,baixa,Murkin,27,Inglaterra,PD,73,28,45
+Bundesliga,Schalke 04,baixa,Kurucay,25,Turquia,ZC,13,71,43
+Bundesliga,Schalke 04,baixa,Lasme,25,França,ZC,10,71,40
+Bundesliga,Schalke 04,baixa,Nilsson,25,Dinamarca,MC,47,58,72
+Bundesliga,SV Elversberg,baixa,Kristof,28,Alemanha,GL,9,72,19
+Bundesliga,SV Elversberg,baixa,Fellhauer,30,Alemanha,ZC,10,72,45
+Bundesliga,SV Elversberg,baixa,Neubauer,24,Alemanha,ZC,14,72,44
+Bundesliga,SV Elversberg,baixa,Conteh,28,Alemanha,ZC,11,72,41
+Bundesliga,SV Elversberg,baixa,Dadashov,24,Alemanha,AT,74,10,45
+Bundesliga,SV Elversberg,baixa,Rochelt,30,Alemanha,MEI,66,41,74
+Bundesliga,SV Elversberg,baixa,Feil,26,Alemanha,MEI,65,42,73
+Bundesliga,SV Elversberg,baixa,Petkov,25,Bulgária,AT,73,17,43
+Bundesliga,SV Elversberg,baixa,Zeitz,27,Alemanha,PE,72,29,43
+Bundesliga,SV Elversberg,baixa,Marcus Spaeth,25,Alemanha,PD,71,17,48
+Bundesliga,SV Elversberg,baixa,Kasim,26,Alemanha,MC,54,50,72
+Bundesliga,SV Elversberg,baixa,Weber,29,Alemanha,VOL,42,61,72
+Bundesliga,SV Elversberg,baixa,Wanner,27,Alemanha,MC,55,60,72
+Bundesliga,SV Elversberg,baixa,Asllani,26,Kosovo,MC,50,50,72
+Bundesliga,SV Elversberg,baixa,Beyer,29,Alemanha,ZE,35,71,49
+Bundesliga,SC Paderborn,baixa,Seimen,26,Alemanha,GL,9,71,19
+Bundesliga,SC Paderborn,baixa,Brackelmann,25,Alemanha,GL,7,68,18
+Bundesliga,SC Paderborn,baixa,Obermair,25,Alemanha,ZE,39,72,48
+Bundesliga,SC Paderborn,baixa,Hünemeier,33,Alemanha,ZC,14,72,45
+Bundesliga,SC Paderborn,baixa,Zehnter,29,Alemanha,ZC,16,72,44
+Bundesliga,SC Paderborn,baixa,Mehlem,28,Alemanha,MC,57,55,73
+Bundesliga,SC Paderborn,baixa,Bilbija,26,Alemanha,AT,73,14,39
+Bundesliga,SC Paderborn,baixa,Sichone,28,Zâmbia,ZC,14,71,41
+Bundesliga,SC Paderborn,baixa,Grimaldi,25,Alemanha,PD,73,24,44
+Bundesliga,SC Paderborn,baixa,Sarenren Bazee,29,Nigéria,PE,72,20,49
+Bundesliga,SC Paderborn,baixa,Hoffmeier,28,Alemanha,ZD,33,71,54
+Bundesliga,SC Paderborn,baixa,Klaas,25,Alemanha,PE,72,27,49
+Bundesliga,SC Paderborn,baixa,Mees,27,Alemanha,MC,43,60,71
+Bundesliga,SC Paderborn,baixa,Muslija,32,Kosovo,MEI,66,36,72
+Bundesliga,SC Paderborn,baixa,Bulic,29,Alemanha,ZC,16,71,43
+Ligue 1,Paris Saint-Germain,alta,Safonov,27,Rússia,GL,9,78,22
+Ligue 1,Paris Saint-Germain,alta,Marquinhos,32,Brasil,ZC,18,87,51
+Ligue 1,Paris Saint-Germain,alta,Pacho,25,Equador,ZC,11,84,46
+Ligue 1,Paris Saint-Germain,alta,Beraldo,23,Brasil,ZC,17,81,45
+Ligue 1,Paris Saint-Germain,alta,Hakimi,28,Marrocos,ZD,30,90,62
+Ligue 1,Paris Saint-Germain,alta,Zabarnyi,24,Ucrânia,ZC,12,80,47
+Ligue 1,Paris Saint-Germain,alta,Nuno Mendes,24,Portugal,ZE,49,89,57
+Ligue 1,Paris Saint-Germain,alta,Lucas Hernández,30,França,ZE,27,80,54
+Ligue 1,Paris Saint-Germain,alta,Vitinha,26,Portugal,MC,68,62,90
+Ligue 1,Paris Saint-Germain,alta,Fabián Ruiz,30,Espanha,MC,63,62,86
+Ligue 1,Paris Saint-Germain,alta,Neves,22,Portugal,MC,62,64,86
+Ligue 1,Paris Saint-Germain,alta,Zaïre-Emery,20,França,MC,54,59,84
+Ligue 1,Paris Saint-Germain,alta,Mayulu,20,França,MC,48,51,77
+Ligue 1,Paris Saint-Germain,alta,Dembélé,29,França,PD,94,25,62
+Ligue 1,Paris Saint-Germain,alta,Barcola,24,França,PE,88,35,56
+Ligue 1,Paris Saint-Germain,alta,Doué,21,França,PD,89,22,63
+Ligue 1,Paris Saint-Germain,alta,Kvaratskhelia,25,Geórgia,PE,91,34,64
+Ligue 1,Paris Saint-Germain,alta,Ramos,25,Portugal,AT,83,17,45
+Ligue 1,Paris Saint-Germain,alta,Lee Kang-in,25,Coreia do Sul,MEI,73,50,83
+Ligue 1,Paris Saint-Germain,alta,Mbaye,19,França,PD,74,20,45
+Ligue 1,Marseille,alta,Rulli,33,Argentina,GL,10,80,26
+Ligue 1,Marseille,alta,De Lange,34,Holanda,GL,7,74,24
+Ligue 1,Marseille,alta,Balerdi,27,Argentina,ZC,15,80,45
+Ligue 1,Marseille,alta,Pavard,30,França,ZC,20,80,46
+Ligue 1,Marseille,alta,Mbemba,32,RD Congo,ZC,12,79,45
+Ligue 1,Marseille,alta,Medina,28,Argentina,ZE,40,78,50
+Ligue 1,Marseille,alta,Murillo,30,Panamá,ZC,14,76,45
+Ligue 1,Marseille,alta,Emerson,27,Itália,ZD,25,78,58
+Ligue 1,Marseille,alta,Hojbjerg,31,Dinamarca,VOL,43,72,82
+Ligue 1,Marseille,alta,Kondogbia,33,França,VOL,42,68,79
+Ligue 1,Marseille,alta,Greenwood,25,Inglaterra,PD,85,31,50
+Ligue 1,Marseille,alta,Rowe,23,Inglaterra,MEI,68,47,81
+Ligue 1,Marseille,alta,Paixão,26,Brasil,PE,80,22,50
+Ligue 1,Marseille,alta,Aubameyang,37,Gabão,AT,79,11,46
+Ligue 1,Marseille,alta,Gouiri,26,Argélia,AT,81,19,47
+Ligue 1,Marseille,alta,Weah,22,Estados Unidos,PD,78,30,52
+Ligue 1,Marseille,alta,Nadir,22,Argélia,PE,76,25,47
+Ligue 1,Marseille,alta,Vaz,20,França,AT,77,11,45
+Ligue 1,Marseille,alta,Harit,29,Marrocos,MEI,67,38,79
+Ligue 1,Monaco,alta,Köhn,28,Suíça,GL,9,79,20
+Ligue 1,Monaco,alta,Majecki,26,Polônia,GL,8,72,21
+Ligue 1,Monaco,alta,Salisu,27,Gana,ZC,17,80,49
+Ligue 1,Monaco,alta,Singo,25,Costa do Marfim,ZD,24,81,56
+Ligue 1,Monaco,alta,Kehrer,30,Alemanha,ZC,15,81,48
+Ligue 1,Monaco,alta,Vanderson,25,Brasil,ZD,39,80,52
+Ligue 1,Monaco,alta,Henrique,29,Brasil,ZE,36,76,55
+Ligue 1,Monaco,alta,Teze,26,Holanda,ZE,38,79,58
+Ligue 1,Monaco,alta,Zakaria,30,Suíça,VOL,49,74,82
+Ligue 1,Monaco,alta,Camara,22,Senegal,VOL,37,70,80
+Ligue 1,Monaco,alta,Fofana,26,França,MC,56,67,82
+Ligue 1,Monaco,alta,Akliouche,24,França,MEI,70,42,83
+Ligue 1,Monaco,alta,Golovin,30,Rússia,MEI,66,46,82
+Ligue 1,Monaco,alta,Ben Seghir,21,Marrocos,PE,81,24,53
+Ligue 1,Monaco,alta,Balogun,25,Estados Unidos,AT,82,15,44
+Ligue 1,Monaco,alta,Embolo,29,Suíça,AT,81,10,43
+Ligue 1,Monaco,alta,Biereth,23,Dinamarca,AT,77,19,41
+Ligue 1,Monaco,alta,Minamino,31,Japão,PE,79,31,55
+Ligue 1,Monaco,alta,Pogba,33,França,MC,57,64,76
+Ligue 1,Monaco,alta,Dier,32,Inglaterra,ZC,14,77,48
+Ligue 1,Monaco,alta,Coulibaly,22,França,ZD,39,76,53
+Ligue 1,Monaco,alta,Diatta,23,Senegal,PE,78,21,49
+Ligue 1,Lyon,alta,Perri,29,Brasil,GL,9,78,21
+Ligue 1,Lyon,alta,Descamps,21,França,GL,8,72,21
+Ligue 1,Lyon,alta,Niakhaté,27,França,ZC,18,80,49
+Ligue 1,Lyon,alta,Mata,22,França,ZE,38,77,52
+Ligue 1,Lyon,alta,Tagliafico,34,Argentina,ZE,35,81,56
+Ligue 1,Lyon,alta,Maitland-Niles,29,Inglaterra,VOL,34,64,75
+Ligue 1,Lyon,alta,Caleta-Car,30,Croácia,ZC,15,79,49
+Ligue 1,Lyon,alta,Tessmann,24,Romênia,MC,50,56,79
+Ligue 1,Lyon,alta,Morton,24,Inglaterra,MC,58,63,78
+Ligue 1,Lyon,alta,Tolisso,32,França,MC,48,59,78
+Ligue 1,Lyon,alta,Nuamah,22,Gana,PE,78,28,51
+Ligue 1,Lyon,alta,Sulc,26,Rep. Tcheca,MEI,65,47,80
+Ligue 1,Lyon,alta,Lacazette,35,França,AT,80,12,44
+Ligue 1,Lyon,alta,Moreira,22,Portugal,PE,77,30,53
+Ligue 1,Lyon,alta,Karabec,22,Rep. Tcheca,PE,76,17,51
+Ligue 1,Lyon,alta,Merlin,20,França,ZC,13,75,45
+Ligue 1,Lyon,alta,Maouassa,27,França,ZE,33,75,49
+Ligue 1,Lyon,alta,Abner,26,Brasil,ZE,38,76,57
+Ligue 1,Lyon,alta,Himbert,20,França,ZC,14,74,42
+Ligue 1,Lille,alta,Chevalier,24,França,GL,10,80,23
+Ligue 1,Lille,alta,Ozer,28,Turquia,GL,9,72,22
+Ligue 1,Lille,alta,Alexsandro,27,Brasil,ZC,17,81,47
+Ligue 1,Lille,alta,Mandi,33,Argélia,ZC,12,78,49
+Ligue 1,Lille,alta,Ismaily,36,Brasil,ZE,36,77,50
+Ligue 1,Lille,alta,Meunier,35,Bélgica,ZD,40,78,55
+Ligue 1,Lille,alta,André,25,Brasil,VOL,46,70,82
+Ligue 1,Lille,alta,Bentaleb,32,Argélia,MC,58,55,76
+Ligue 1,Lille,alta,Mukau,22,Bélgica,MEI,70,42,79
+Ligue 1,Lille,alta,Fernández-Pardo,20,Espanha,PD,77,26,54
+Ligue 1,Lille,alta,Haraldsson,25,Islândia,MC,53,62,78
+Ligue 1,Lille,alta,E. Mbappé,20,França,AT,76,13,40
+Ligue 1,Lille,alta,Cabella,36,Uruguai,MEI,66,39,77
+Ligue 1,Lille,alta,Sahraoui,25,Marrocos,PE,79,24,52
+Ligue 1,Lille,alta,Igamane,23,Marrocos,PE,76,21,50
+Ligue 1,Lille,alta,Broholm,25,Dinamarca,ZC,17,75,42
+Ligue 1,Lille,alta,Salles-Lamonge,22,França,MC,47,57,74
+Ligue 1,Nice,media,Bulka,27,Polônia,GL,9,79,22
+Ligue 1,Nice,media,Diouf,23,França,GL,8,70,19
+Ligue 1,Nice,media,Bard,21,França,ZE,39,78,51
+Ligue 1,Nice,media,Dante,43,Brasil,ZC,16,76,48
+Ligue 1,Nice,media,Mendy,20,França,ZC,17,77,42
+Ligue 1,Nice,media,Pablo Rosario,29,Holanda,VOL,44,69,77
+Ligue 1,Nice,media,Boga,29,Costa do Marfim,PE,79,21,54
+Ligue 1,Nice,media,Moffi,27,Nigéria,AT,80,18,50
+Ligue 1,Nice,media,Louchet,29,França,MC,57,54,74
+Ligue 1,Nice,media,Sanson,32,França,MC,60,64,77
+Ligue 1,Nice,media,Cho,22,França,MEI,70,43,77
+Ligue 1,Nice,media,Laborde,32,França,AT,79,13,48
+Ligue 1,Nice,media,Rosario,29,Holanda,VOL,38,62,77
+Ligue 1,Nice,media,Clauss,34,França,ZD,40,77,58
+Ligue 1,Nice,media,Abdi,21,França,PE,74,28,50
+Ligue 1,Lens,alta,Risser,26,França,GL,9,79,22
+Ligue 1,Lens,alta,Samba,32,Congo,GL,9,78,22
+Ligue 1,Lens,alta,Sarr,25,França,ZC,17,76,45
+Ligue 1,Lens,alta,Gradit,34,França,ZE,42,79,55
+Ligue 1,Lens,alta,Aguilar,33,França,ZC,16,77,44
+Ligue 1,Lens,alta,Frankowski,31,Polônia,ZD,27,79,51
+Ligue 1,Lens,alta,Sima,25,Senegal,PE,76,27,53
+Ligue 1,Lens,alta,Thomasson,32,França,VOL,44,72,79
+Ligue 1,Lens,alta,Saïd,31,França,MEI,68,38,77
+Ligue 1,Lens,alta,Fulgini,28,França,PE,77,19,47
+Ligue 1,Lens,alta,Sotoca,36,França,PD,77,23,50
+Ligue 1,Lens,alta,Wahi,23,França,AT,80,13,47
+Ligue 1,Lens,alta,Edouard,28,França,AT,80,10,46
+Ligue 1,Lens,alta,Guilavogui,36,França,VOL,40,66,78
+Ligue 1,Lens,alta,Labeau,22,França,ZD,23,75,52
+Ligue 1,Lens,alta,Machado,25,França,ZD,24,75,54
+Ligue 1,Lens,alta,Abdallah,25,Gâmbia,AT,75,10,40
+Ligue 1,Lens,alta,Kakuta,35,França,PE,75,27,45
+Ligue 1,Rennes,media,Mandanda,41,França,GL,8,76,21
+Ligue 1,Rennes,media,Bernardoni,29,França,GL,8,76,20
+Ligue 1,Rennes,media,Wooh,25,Camarões,ZC,13,76,42
+Ligue 1,Rennes,media,Jacquet,21,França,ZD,26,76,50
+Ligue 1,Rennes,media,Seidu,25,Gana,ZD,28,76,56
+Ligue 1,Rennes,media,Matusiwa,27,Holanda,VOL,38,71,77
+Ligue 1,Rennes,media,Hateboer,32,Holanda,ZD,34,73,50
+Ligue 1,Rennes,media,Kalimuendo,24,França,AT,82,15,47
+Ligue 1,Rennes,media,Blas,22,Argentina,PE,78,26,56
+Ligue 1,Rennes,media,Rongier,31,França,VOL,46,71,77
+Ligue 1,Rennes,media,Meling,30,Noruega,ZE,38,76,55
+Ligue 1,Rennes,media,Cissé,22,França,AT,74,16,41
+Ligue 1,Rennes,media,Lepaul,25,França,AT,74,13,39
+Ligue 1,Strasbourg,media,Penders,26,Bélgica,GL,9,75,20
+Ligue 1,Strasbourg,media,Hoffmann,25,Alemanha,ZC,11,75,45
+Ligue 1,Strasbourg,media,Doukouré,24,Costa do Marfim,ZC,13,74,44
+Ligue 1,Strasbourg,media,Sylla,26,Senegal,ZC,11,77,44
+Ligue 1,Strasbourg,media,Santos,21,França,ZE,27,76,51
+Ligue 1,Strasbourg,media,Bellegarde,27,França,MC,49,62,80
+Ligue 1,Strasbourg,media,Emegha,23,Holanda,AT,80,12,47
+Ligue 1,Strasbourg,media,Panichelli,24,Bélgica,AT,76,17,42
+Ligue 1,Strasbourg,media,Barco,26,Argentina,ZD,34,76,48
+Ligue 1,Strasbourg,media,Diong,25,Senegal,ZC,14,75,45
+Ligue 1,Strasbourg,media,Godo,24,França,MC,50,49,75
+Ligue 1,Toulouse,media,Restes,33,França,GL,9,76,24
+Ligue 1,Toulouse,media,Dupé,33,França,GL,9,74,21
+Ligue 1,Toulouse,media,Cresswell,27,Inglaterra,ZC,12,77,48
+Ligue 1,Toulouse,media,Nicolaisen,28,Dinamarca,ZC,11,76,43
+Ligue 1,Toulouse,media,Costa,25,França,ZE,35,76,57
+Ligue 1,Toulouse,media,Sauer,31,França,ZD,31,75,47
+Ligue 1,Toulouse,media,Spierings,28,Holanda,MC,49,53,76
+Ligue 1,Toulouse,media,Donnum,28,Noruega,PE,77,24,55
+Ligue 1,Toulouse,media,Magri,27,França,AT,75,17,44
+Ligue 1,Toulouse,media,Gboho,26,Costa do Marfim,PD,76,27,51
+Ligue 1,Toulouse,media,Suazo,31,Chile,PE,76,28,54
+Ligue 1,Toulouse,media,Vossah,24,França,MC,46,49,74
+Ligue 1,Toulouse,media,Casseres,28,Venezuela,MC,48,53,75
+Ligue 1,Toulouse,media,Dønnum,28,Noruega,PE,77,23,48
+Ligue 1,Brest,baixa,Coudert,23,França,GL,9,74,23
+Ligue 1,Brest,baixa,Chardonnet,25,França,ZC,10,76,45
+Ligue 1,Brest,baixa,Lala,28,França,ZC,17,75,43
+Ligue 1,Brest,baixa,Brassier,25,França,ZC,13,75,47
+Ligue 1,Brest,baixa,Locko,21,França,ZE,35,74,49
+Ligue 1,Brest,baixa,Camblan,22,França,ZD,28,74,55
+Ligue 1,Brest,baixa,Lees-Melou,33,França,MC,56,54,77
+Ligue 1,Brest,baixa,Magnetti,25,França,MC,53,56,76
+Ligue 1,Brest,baixa,Del Castillo,30,Argentina,AT,78,14,48
+Ligue 1,Brest,baixa,Ajorque,32,França,AT,76,17,43
+Ligue 1,Brest,baixa,Mounié,31,Benin,AT,76,16,44
+Ligue 1,Brest,baixa,Fernandes,31,Portugal,MC,46,61,74
+Ligue 1,Brest,baixa,Le Cardinal,27,França,VOL,38,69,75
+Ligue 1,Brest,baixa,Doumbia,24,Mali,VOL,40,67,75
+Ligue 1,Brest,baixa,Charbonnier,21,França,AT,76,13,43
+Ligue 1,Angers,baixa,Koffi,25,França,GL,8,73,23
+Ligue 1,Angers,baixa,Hountondji,26,Benin,ZC,15,74,44
+Ligue 1,Angers,baixa,Bamba,23,França,ZC,13,74,41
+Ligue 1,Angers,baixa,Capelle,33,França,ZE,39,74,56
+Ligue 1,Angers,baixa,Diony,31,Senegal,AT,76,11,43
+Ligue 1,Angers,baixa,Abdelli,27,Argélia,MEI,61,35,76
+Ligue 1,Angers,baixa,Raolisoa,31,Madagascar,MC,56,51,73
+Ligue 1,Angers,baixa,Belkhdim,29,França,MC,55,55,73
+Ligue 1,Angers,baixa,Cherif,28,França,AT,74,14,39
+Ligue 1,Angers,baixa,Sbaï,23,França,MC,53,56,73
+Ligue 1,Angers,baixa,Mohamed,24,Comores,MC,56,48,72
+Ligue 1,Angers,baixa,Bentayeb,20,França,ZC,16,71,41
+Ligue 1,Angers,baixa,Lefort,27,França,ZD,33,72,45
+Ligue 1,Angers,baixa,Ounahi,26,Marrocos,MC,59,52,74
+Ligue 1,Angers,baixa,Pereira Lage,22,Brasil,MC,48,61,74
+Ligue 1,Auxerre,baixa,Léon,29,França,GL,9,74,21
+Ligue 1,Auxerre,baixa,Sinclair,33,Inglaterra,GL,8,68,22
+Ligue 1,Auxerre,baixa,Sinayoko,27,Mali,AT,77,17,47
+Ligue 1,Auxerre,baixa,Danois,25,França,ZC,14,74,46
+Ligue 1,Auxerre,baixa,Jubal,32,Brasil,ZC,18,73,44
+Ligue 1,Auxerre,baixa,Mensah,24,Gana,ZC,13,73,43
+Ligue 1,Auxerre,baixa,Hamed,26,França,VOL,35,64,74
+Ligue 1,Auxerre,baixa,Sakhi,27,França,ZE,29,72,50
+Ligue 1,Auxerre,baixa,Perrin,29,França,VOL,40,62,73
+Ligue 1,Auxerre,baixa,Akpa-Akpro,33,Costa do Marfim,MC,57,51,73
+Ligue 1,Auxerre,baixa,Gaudin,27,França,ZD,38,72,51
+Ligue 1,Auxerre,baixa,Lloris,25,França,MEI,63,42,74
+Ligue 1,Auxerre,baixa,Sy,25,Senegal,PE,74,20,45
+Ligue 1,Auxerre,baixa,Ndiaye,26,Senegal,AT,73,12,43
+Ligue 1,Auxerre,baixa,Ugochukwu,22,Bélgica,MC,46,52,72
+Ligue 1,Le Havre,baixa,Sangante,26,França,GL,8,72,22
+Ligue 1,Le Havre,baixa,Gorgelin,33,França,GL,9,70,23
+Ligue 1,Le Havre,baixa,Touzghar,25,Tunísia,ZC,13,72,45
+Ligue 1,Le Havre,baixa,Kechta,25,França,VOL,40,67,73
+Ligue 1,Le Havre,baixa,Cornette,25,França,ZE,21,72,47
+Ligue 1,Le Havre,baixa,Casimir,20,França,PE,72,24,51
+Ligue 1,Le Havre,baixa,Sagnan,25,França,ZC,13,72,44
+Ligue 1,Lorient,baixa,Mvogo,32,Suíça,GL,8,75,21
+Ligue 1,Lorient,baixa,Dreyer,25,França,GL,8,68,18
+Ligue 1,Lorient,baixa,Silva,22,França,ZC,17,73,42
+Ligue 1,Lorient,baixa,Kone,25,Costa do Marfim,MC,54,60,73
+Ligue 1,Lorient,baixa,Le Goff,28,França,MC,55,48,73
+Ligue 1,Lorient,baixa,Abergel,33,França,MC,54,50,75
+Ligue 1,Lorient,baixa,Pagis,26,França,AT,75,13,46
+Ligue 1,Lorient,baixa,Hamoud,23,França,PE,72,26,44
+Ligue 1,Lorient,baixa,Avom,22,Camarões,AT,72,9,38
+Ligue 1,Lorient,baixa,Mendes,26,Portugal,MC,53,61,72
+Ligue 1,Paris FC,baixa,Lopes,30,Portugal,GL,9,73,20
+Ligue 1,Paris FC,baixa,Gragnic,27,França,GL,8,70,21
+Ligue 1,Paris FC,baixa,Kebbal,27,França,MEI,67,39,75
+Ligue 1,Paris FC,baixa,Marin,24,França,ZD,30,73,52
+Ligue 1,Paris FC,baixa,Ousmane,26,França,AT,74,16,39
+Ligue 1,Paris FC,baixa,Simon,25,França,PE,73,22,45
+Ligue 1,Paris FC,baixa,Dewaele,25,França,ZC,14,73,45
+Ligue 1,Paris FC,baixa,Pacha,24,França,MC,57,52,72
+Ligue 1,Paris FC,baixa,Ikoné,28,França,PE,76,30,51
+Ligue 1,Paris FC,baixa,Zouaoui,25,França,AT,72,17,43
+Ligue 1,Le Mans,baixa,Moussa,28,França,GL,8,68,22
+Ligue 1,Le Mans,baixa,Kouassi,25,França,ZC,16,70,44
+Ligue 1,Le Mans,baixa,Nanitamo,24,França,MEI,67,34,72
+Ligue 1,Le Mans,baixa,Asemota,30,Nigéria,AT,71,16,42
+Ligue 1,Troyes,baixa,Seri,35,Costa do Marfim,MC,53,48,71
+Ligue 1,Troyes,baixa,Jenz,25,França,PE,72,27,46
+Ligue 1,Troyes,baixa,Chambost,24,França,PE,71,16,42
+Liga Portugal,Porto,alta,Costa,27,Portugal,GL,10,84,27
+Liga Portugal,Porto,alta,Cláudio Ramos,35,Portugal,GL,9,74,19
+Liga Portugal,Porto,alta,Otávio,31,Portugal,ZC,15,81,46
+Liga Portugal,Porto,alta,Bednarek,30,Polônia,ZC,13,80,45
+Liga Portugal,Porto,alta,Pérez,26,Argentina,ZC,16,79,48
+Liga Portugal,Porto,alta,Kiwior,26,Polônia,ZC,14,80,48
+Liga Portugal,Porto,alta,João Mário,26,Portugal,ZD,32,80,53
+Liga Portugal,Porto,alta,Alberto Costa,23,Portugal,ZD,29,79,60
+Liga Portugal,Porto,alta,Zaidu,29,Nigéria,ZE,41,76,50
+Liga Portugal,Porto,alta,Gómez,23,Espanha,ZC,13,78,46
+Liga Portugal,Porto,alta,Varela,25,Argentina,VOL,44,68,82
+Liga Portugal,Porto,alta,Eustáquio,30,Canadá,MC,51,68,81
+Liga Portugal,Porto,alta,Nehuén Pérez,26,Argentina,ZC,17,79,46
+Liga Portugal,Porto,alta,Froholdt,24,Dinamarca,MEI,68,42,79
+Liga Portugal,Porto,alta,Gabri Veiga,24,Espanha,MC,62,62,81
+Liga Portugal,Porto,alta,Pepê,29,Brasil,PD,83,23,59
+Liga Portugal,Porto,alta,Rodrigo Mora,19,Portugal,MEI,74,47,80
+Liga Portugal,Porto,alta,Borja Sainz,25,Espanha,PE,80,24,52
+Liga Portugal,Porto,alta,Samu,23,Espanha,AT,84,12,51
+Liga Portugal,Porto,alta,Gül,22,Turquia,AT,78,12,45
+Liga Portugal,Porto,alta,Moura,22,Brasil,PE,77,30,55
+Liga Portugal,Porto,alta,Fernando Cainã,22,Brasil,VOL,43,62,74
+Liga Portugal,Benfica,alta,Trubin,25,Ucrânia,GL,10,84,26
+Liga Portugal,Benfica,alta,Soares,22,Portugal,GL,9,70,22
+Liga Portugal,Benfica,alta,Otamendi,38,Argentina,ZC,12,80,47
+Liga Portugal,Benfica,alta,António Silva,23,Portugal,ZC,14,83,52
+Liga Portugal,Benfica,alta,Tomás Araújo,24,Portugal,ZC,13,79,48
+Liga Portugal,Benfica,alta,Dedić,24,Bósnia,ZD,40,79,51
+Liga Portugal,Benfica,alta,Bah,29,Dinamarca,ZD,31,79,51
+Liga Portugal,Benfica,alta,Aursnes,31,Noruega,MC,63,70,84
+Liga Portugal,Benfica,alta,Barreiro,26,Portugal,VOL,48,67,82
+Liga Portugal,Benfica,alta,Florentino,27,Portugal,VOL,47,74,81
+Liga Portugal,Benfica,alta,Rios,26,Colômbia,VOL,39,66,82
+Liga Portugal,Benfica,alta,Schjelderup,22,Noruega,PE,80,25,54
+Liga Portugal,Benfica,alta,Kökçü,25,Turquia,MEI,75,46,82
+Liga Portugal,Benfica,alta,Sudakov,24,Ucrânia,MEI,76,43,82
+Liga Portugal,Benfica,alta,Di María,38,Argentina,PD,82,18,58
+Liga Portugal,Benfica,alta,Aktürkoğlu,28,Turquia,PE,82,31,56
+Liga Portugal,Benfica,alta,Pavlidis,28,Grécia,AT,86,10,48
+Liga Portugal,Benfica,alta,Prestianni,20,Argentina,PD,79,21,48
+Liga Portugal,Benfica,alta,Amdouni,26,Suíça,AT,77,18,43
+Liga Portugal,Benfica,alta,José Neto,21,Portugal,MC,45,58,74
+Liga Portugal,Benfica,alta,Durán,23,Colômbia,AT,79,13,49
+Liga Portugal,Sporting CP,alta,Silva,32,Portugal,GL,10,81,22
+Liga Portugal,Sporting CP,alta,Israel,26,Uruguai,GL,9,78,22
+Liga Portugal,Sporting CP,alta,Diomande,22,Costa do Marfim,ZC,12,83,47
+Liga Portugal,Sporting CP,alta,Inácio,24,Portugal,ZC,20,84,49
+Liga Portugal,Sporting CP,alta,Fresneda,21,Espanha,ZD,31,79,59
+Liga Portugal,Sporting CP,alta,Quenda,19,Portugal,PD,82,17,49
+Liga Portugal,Sporting CP,alta,Matheus Reis,31,Brasil,ZE,36,78,50
+Liga Portugal,Sporting CP,alta,Araújo,26,Uruguai,ZE,25,79,54
+Liga Portugal,Sporting CP,alta,Hjulmand,27,Dinamarca,VOL,43,76,86
+Liga Portugal,Sporting CP,alta,Morita,31,Japão,MC,53,67,82
+Liga Portugal,Sporting CP,alta,Bragança,27,Portugal,MC,61,55,83
+Liga Portugal,Sporting CP,alta,Pedro Gonçalves,28,Portugal,MEI,70,51,85
+Liga Portugal,Sporting CP,alta,Trincão,27,Portugal,PE,83,25,59
+Liga Portugal,Sporting CP,alta,Catamo,25,Moçambique,PD,80,19,51
+Liga Portugal,Sporting CP,alta,Harder,21,Dinamarca,AT,83,18,43
+Liga Portugal,Sporting CP,alta,Suárez,27,Colômbia,AT,87,21,51
+Liga Portugal,Sporting CP,alta,Fotis Ioannidis,26,Grécia,AT,77,17,46
+Liga Portugal,Sporting CP,alta,Debast,23,Bélgica,ZC,12,82,47
+Liga Portugal,Sporting CP,alta,Vagiannidis,25,Grécia,ZD,23,80,56
+Liga Portugal,Sporting CP,alta,Simões,20,Portugal,PE,80,25,49
+Liga Portugal,Sporting CP,alta,Kochorashvili,27,Geórgia,MC,53,52,76
+Liga Portugal,SC Braga,alta,Tiago Sá,24,Portugal,GL,10,78,25
+Liga Portugal,SC Braga,alta,Matheus,27,Brasil,GL,8,76,20
+Liga Portugal,SC Braga,alta,Niakaté,27,França,ZC,16,79,48
+Liga Portugal,SC Braga,alta,Vitor Carvalho,25,Brasil,VOL,38,68,77
+Liga Portugal,SC Braga,alta,Sikou,27,Nigéria,ZC,17,77,45
+Liga Portugal,SC Braga,alta,Paulo Oliveira,34,Portugal,ZC,11,77,43
+Liga Portugal,SC Braga,alta,Gabri Martínez,23,Espanha,PE,78,19,54
+Liga Portugal,SC Braga,alta,Víctor Gómez,26,Espanha,ZD,32,77,57
+Liga Portugal,SC Braga,alta,Zalazar,26,Uruguai,MEI,69,42,78
+Liga Portugal,SC Braga,alta,Bruma,32,Portugal,PE,77,19,48
+Liga Portugal,SC Braga,alta,Horta,32,Portugal,MEI,77,41,81
+Liga Portugal,SC Braga,alta,Pau Víctor,25,Espanha,AT,80,15,49
+Liga Portugal,SC Braga,alta,El Ouazzani,24,Marrocos,AT,77,16,40
+Liga Portugal,SC Braga,alta,Gharbi,24,Tunísia,MC,56,53,77
+Liga Portugal,SC Braga,alta,Fran Navarro,28,Portugal,AT,77,11,41
+Liga Portugal,SC Braga,alta,Huseinbašić,25,Sérvia,MC,58,61,78
+Liga Portugal,SC Braga,alta,Diego Rodrigues,22,Portugal,MC,60,59,76
+Liga Portugal,SC Braga,alta,Ricardo Horta,32,Portugal,MEI,69,37,81
+Liga Portugal,SC Braga,alta,Lagerbielke,26,Suécia,ZC,15,75,46
+Liga Portugal,Vitória SC,media,Charles,27,Portugal,GL,9,77,25
+Liga Portugal,Vitória SC,media,Bruno Varela,32,Portugal,GL,8,74,23
+Liga Portugal,Vitória SC,media,Maga,24,Portugal,ZC,18,76,44
+Liga Portugal,Vitória SC,media,Villanueva,28,Espanha,ZC,12,76,42
+Liga Portugal,Vitória SC,media,Mikel Álvaro,26,Espanha,VOL,37,64,75
+Liga Portugal,Vitória SC,media,Tomás Händel,25,Portugal,VOL,37,64,76
+Liga Portugal,Vitória SC,media,Nelson Oliveira,35,Portugal,AT,76,17,46
+Liga Portugal,Vitória SC,media,Jota Silva,26,Portugal,PD,77,19,52
+Liga Portugal,Vitória SC,media,Samú,28,Espanha,AT,77,15,47
+Liga Portugal,Vitória SC,media,Telmo Arcanjo,25,Portugal,MC,47,55,75
+Liga Portugal,Vitória SC,media,Gustavo Silva,24,Brasil,VOL,34,65,74
+Liga Portugal,Vitória SC,media,Manu Silva,25,Portugal,MC,47,50,75
+Liga Portugal,Vitória SC,media,Tiago Silva,24,Portugal,MC,53,61,75
+Liga Portugal,Vitória SC,media,Rafa Mujica,24,Espanha,AT,75,14,41
+Liga Portugal,Famalicão,media,Quentin Beunardeau,28,França,GL,10,75,21
+Liga Portugal,Famalicão,media,Zlobin,30,Rússia,GL,9,72,21
+Liga Portugal,Famalicão,media,Justin de Haas,28,Holanda,ZC,12,75,46
+Liga Portugal,Famalicão,media,Riccieli,31,Brasil,ZC,13,75,43
+Liga Portugal,Famalicão,media,Rodrigo Pinho,33,Brasil,AT,76,17,46
+Liga Portugal,Famalicão,media,Gustavo Sá,28,Portugal,MC,54,55,75
+Liga Portugal,Famalicão,media,Gustavo Assunção,30,Brasil,VOL,40,65,75
+Liga Portugal,Famalicão,media,Zaydou Youssouf,27,França,VOL,46,72,76
+Liga Portugal,Famalicão,media,Simon Elisor,30,França,AT,75,15,40
+Liga Portugal,Famalicão,media,Dorgeles Nene,24,Mali,AT,76,19,44
+Liga Portugal,Famalicão,media,Mathias De Amorim,24,Uruguai,MC,54,49,75
+Liga Portugal,Famalicão,media,Mario González,31,Espanha,AT,75,14,43
+Liga Portugal,Famalicão,media,Aranda,29,Espanha,PD,74,29,43
+Liga Portugal,Famalicão,media,Tiago Gouveia,25,Portugal,PD,75,21,52
+Liga Portugal,Famalicão,media,Lazar Carevic,22,Sérvia,ZC,18,74,45
+Liga Portugal,Gil Vicente,media,Andrew,24,Brasil,GL,10,76,23
+Liga Portugal,Gil Vicente,media,Rúben Fernandes,31,Portugal,ZC,12,74,42
+Liga Portugal,Gil Vicente,media,Zé Carlos,31,Brasil,ZC,17,73,45
+Liga Portugal,Gil Vicente,media,Bruno Wilson,25,Portugal,ZC,10,73,45
+Liga Portugal,Gil Vicente,media,Lucas Cunha,27,Brasil,ZE,27,73,52
+Liga Portugal,Gil Vicente,media,Talocha,25,Portugal,ZD,32,73,46
+Liga Portugal,Gil Vicente,media,Jordan Amaral,23,Brasil,MC,54,50,73
+Liga Portugal,Gil Vicente,media,Mama Samba,28,Senegal,MC,54,59,73
+Liga Portugal,Gil Vicente,media,Daniel Silva,26,Portugal,AT,73,12,41
+Liga Portugal,Gil Vicente,media,Aurélio Buta,29,Portugal,ZD,34,73,54
+Liga Portugal,Gil Vicente,media,Mohamed Sylla,26,Guiné,MC,53,59,73
+Liga Portugal,Moreirense,media,Kewin,22,Brasil,GL,9,74,23
+Liga Portugal,Moreirense,media,Marcelo Carvalho,24,Portugal,ZC,16,73,42
+Liga Portugal,Moreirense,media,Cassiano,25,Brasil,ZC,17,73,41
+Liga Portugal,Moreirense,media,Bruno Rodrigues,27,Portugal,ZC,10,72,44
+Liga Portugal,Moreirense,media,Ofori,29,Gana,AT,73,11,38
+Liga Portugal,Moreirense,media,Alan Schons,28,Brasil,AT,73,12,41
+Liga Portugal,Moreirense,media,Fábio Abreu,33,Angola,AT,72,14,38
+Liga Portugal,Moreirense,media,Vasco Sousa,25,Portugal,MC,58,48,73
+Liga Portugal,Moreirense,media,Pedro Machado,28,Portugal,MC,45,55,72
+Liga Portugal,Moreirense,media,Mike Lúcio,24,Portugal,PE,72,28,51
+Liga Portugal,Moreirense,media,Silvestre Varela,41,Portugal,MC,50,51,72
+Liga Portugal,Moreirense,media,Gustavo Marques,32,Brasil,ZC,13,72,41
+Liga Portugal,Moreirense,media,Stefano Beltrame,29,Itália,AT,72,12,39
+Liga Portugal,Estoril Praia,media,Joel Robles,36,Espanha,GL,8,74,23
+Liga Portugal,Estoril Praia,media,Bruno Gaspar,33,Portugal,ZD,25,73,53
+Liga Portugal,Estoril Praia,media,Pedro Álvaro,22,Portugal,ZC,16,73,44
+Liga Portugal,Estoril Praia,media,Ramón Martínez,27,Argentina,ZC,18,73,46
+Liga Portugal,Estoril Praia,media,Carlos Eduardo,28,Brasil,ZC,16,72,42
+Liga Portugal,Estoril Praia,media,Rodrigo Martins,25,Portugal,PE,75,21,48
+Liga Portugal,Estoril Praia,media,Alejandro Marqués,26,Espanha,AT,73,10,39
+Liga Portugal,Estoril Praia,media,Marcelo Ferreira,24,Portugal,PE,72,27,46
+Liga Portugal,Estoril Praia,media,Nené,30,Portugal,MC,43,52,72
+Liga Portugal,Estoril Praia,media,Ricardo Esgaio,33,Portugal,ZD,31,72,45
+Liga Portugal,Estoril Praia,media,Gonçalo Costa,24,Portugal,MC,52,51,72
+Liga Portugal,Estoril Praia,media,Alexandre Franco,24,Portugal,VOL,42,62,72
+Liga Portugal,Estoril Praia,media,André Franco,28,Portugal,MEI,60,33,73
+Liga Portugal,Casa Pia,baixa,Ricardo Batista,27,Portugal,GL,8,72,20
+Liga Portugal,Casa Pia,baixa,Mikael Mansilla,29,Argentina,GL,7,70,21
+Liga Portugal,Casa Pia,baixa,Lucas Soares,29,Portugal,ZC,10,72,45
+Liga Portugal,Casa Pia,baixa,Rafael Fernandes,28,Portugal,ZC,12,72,41
+Liga Portugal,Casa Pia,baixa,Rúben Pinto,28,Portugal,ZC,15,72,43
+Liga Portugal,Casa Pia,baixa,Godwill Kukonki,24,RD Congo,ZC,10,71,44
+Liga Portugal,Casa Pia,baixa,Rafael Carrascal,29,Venezuela,MC,56,60,72
+Liga Portugal,Casa Pia,baixa,Gui Sá,24,Portugal,AT,72,14,43
+Liga Portugal,Casa Pia,baixa,Peixoto,27,Portugal,AT,72,17,43
+Liga Portugal,Casa Pia,baixa,Alfie Wood,25,Inglaterra,PE,72,24,46
+Liga Portugal,Arouca,baixa,Ignacio Arrayago,27,Argentina,GL,7,70,21
+Liga Portugal,Arouca,baixa,Alan Ruiz,32,Argentina,MEI,70,37,74
+Liga Portugal,Arouca,baixa,Quaresma,29,Portugal,AT,72,14,39
+Liga Portugal,Arouca,baixa,Oday Dabbagh,27,Palestina,AT,72,17,41
+Liga Portugal,Arouca,baixa,Bokhang Dikamona,22,Portugal,ZC,16,71,40
+Liga Portugal,Arouca,baixa,Marcelo,29,Portugal,ZE,28,70,53
+Liga Portugal,Arouca,baixa,Ba,27,Portugal,AT,72,13,40
+Liga Portugal,Arouca,baixa,Fábio Sambú,24,Portugal,VOL,38,59,71
+Liga Portugal,Arouca,baixa,Jason Rafael,26,Brasil,AT,71,10,37
+Liga Portugal,Nacional,baixa,Álvaro Madrigal,33,Espanha,AT,72,15,43
+Liga Portugal,Nacional,baixa,Ivan Ramos,30,Portugal,ZC,13,71,42
+Liga Portugal,Nacional,baixa,Rúben Macedo,28,Portugal,ZC,12,70,41
+Liga Portugal,Nacional,baixa,Edgardo,29,Argentina,ZC,15,70,40
+Liga Portugal,Nacional,baixa,Miguel Silva,30,Portugal,GL,7,70,19
+Liga Portugal,Nacional,baixa,Gil Dias,29,Portugal,PD,72,17,49
+Liga Portugal,Nacional,baixa,Stefano,27,Brasil,AT,70,13,41
+Liga Portugal,Nacional,baixa,Fabrício,28,Brasil,MC,45,49,71
+Liga Portugal,Nacional,baixa,Fabio Abreu,33,Angola,AT,71,17,42
+Liga Portugal,Rio Ave,baixa,Alexandre Penetra,28,Portugal,ZC,12,70,43
+Liga Portugal,Rio Ave,baixa,Aderllan Santos,35,Brasil,ZC,17,70,42
+Liga Portugal,Rio Ave,baixa,Jonathan Costa,28,Cabo Verde,PD,71,22,47
+Liga Portugal,Rio Ave,baixa,Leo Cancelo,27,Portugal,ZD,31,70,44
+Liga Portugal,Rio Ave,baixa,Pedro Rodrigues,25,Portugal,AT,71,17,41
+Liga Portugal,Rio Ave,baixa,Robinho,26,Portugal,PE,70,27,49
+Liga Portugal,Rio Ave,baixa,Costinha,25,Portugal,AT,70,17,39
+Liga Portugal,Santa Clara,baixa,Gabriel Batista,26,Brasil,GL,8,71,19
+Liga Portugal,Santa Clara,baixa,Gabriel Silva,22,Brasil,PD,72,28,47
+Liga Portugal,Santa Clara,baixa,Cryzan,22,Brasil,ZC,15,71,40
+Liga Portugal,Santa Clara,baixa,Bruno Almeida,33,Portugal,MC,46,53,71
+Liga Portugal,Santa Clara,baixa,Kaio Cesar,26,Brasil,ZC,13,70,41
+Liga Portugal,Santa Clara,baixa,Vinícius Lopes,26,Brasil,PE,72,20,49
+Liga Portugal,Santa Clara,baixa,Lincoln,28,Brasil,AT,72,16,41
+Liga Portugal,Santa Clara,baixa,Rafael Ramos,24,Portugal,ZD,37,70,53
+Liga Portugal,Santa Clara,baixa,Adriano Castanheira,27,Portugal,VOL,35,57,71
+Liga Portugal,Alverca,baixa,Jhonatan,29,Brasil,GL,8,70,23
+Liga Portugal,Alverca,baixa,Fabiano,36,Brasil,GL,7,70,18
+Liga Portugal,Alverca,baixa,Mateus Fernandes,21,Portugal,MC,43,54,70
+Liga Portugal,Alverca,baixa,Rhuan,23,Brasil,AT,70,13,43
+Liga Portugal,Alverca,baixa,Léo Lima,26,Brasil,AT,70,13,42
+Liga Portugal,Alverca,baixa,Carlinhos,24,Brasil,ZC,17,70,39
+Liga Portugal,Alverca,baixa,Josué,22,Portugal,ZC,15,70,39
+Liga Portugal,Alverca,baixa,Neto,27,Brasil,AT,70,12,39
+Liga Portugal,Estrela da Amadora,baixa,Kévin Pinheiro,34,França,GL,8,70,18
+Liga Portugal,Estrela da Amadora,baixa,Gaspar Santos,29,Portugal,ZC,16,70,39
+Liga Portugal,Estrela da Amadora,baixa,Hugo Lopes,27,Portugal,ZC,13,70,41
+Liga Portugal,Estrela da Amadora,baixa,Jordan Siebatcheu,30,Estados Unidos,AT,71,9,42
+Liga Portugal,Estrela da Amadora,baixa,Bruno Bacelar,27,Portugal,MC,52,54,70
+Liga Portugal,Estrela da Amadora,baixa,Leandro Antunes,33,Portugal,MC,42,46,70
+Liga Portugal,Marítimo,baixa,Zé Gomes,28,Portugal,ZC,16,69,40
+Liga Portugal,Marítimo,baixa,Joel Soares,28,Portugal,ZC,15,69,42
+Liga Portugal,Marítimo,baixa,Pedro Jacó,25,Portugal,MC,46,53,69
+Liga Portugal,Marítimo,baixa,André Gouveia,25,Portugal,MC,46,54,69
+Liga Portugal,Marítimo,baixa,Edgar Costa,29,Portugal,AT,70,9,38
+Liga Portugal,Marítimo,baixa,Carlos Daniel,29,Portugal,AT,69,11,42
+Liga Portugal,Académico de Viseu,baixa,Pedro Trigueira,31,Portugal,GL,7,66,18
+Liga Portugal,Académico de Viseu,baixa,Miguel Neves,26,Portugal,ZC,14,66,42
+Liga Portugal,Académico de Viseu,baixa,Diogo Tavares,28,Portugal,ZC,13,66,37
+Liga Portugal,Académico de Viseu,baixa,André Martins,29,Portugal,MC,50,54,66
+Liga Portugal,Académico de Viseu,baixa,Hélder Tavares,27,Portugal,MC,48,43,66
+Liga Portugal,Académico de Viseu,baixa,Rúben Ferreira,28,Portugal,AT,66,10,38
+Brasileirão,Flamengo,alta,Rossi,30,Argentina,GL,9,83,27
+Brasileirão,Flamengo,alta,Matheus Cunha,26,Brasil,GL,9,70,19
+Brasileirão,Flamengo,alta,Léo Pereira,30,Brasil,ZC,16,83,51
+Brasileirão,Flamengo,alta,Léo Ortiz,30,Brasil,ZC,15,84,53
+Brasileirão,Flamengo,alta,Danilo,35,Brasil,ZC,19,80,50
+Brasileirão,Flamengo,alta,Fabrício Bruno,30,Brasil,ZC,13,78,48
+Brasileirão,Flamengo,alta,Varela,33,Uruguai,ZD,34,79,57
+Brasileirão,Flamengo,alta,Alex Sandro,35,Brasil,ZE,36,77,58
+Brasileirão,Flamengo,alta,Ayrton Lucas,29,Brasil,ZE,41,80,57
+Brasileirão,Flamengo,alta,Viña,29,Uruguai,ZE,35,76,57
+Brasileirão,Flamengo,alta,Erick Pulgar,32,Chile,VOL,38,71,79
+Brasileirão,Flamengo,alta,Jorginho,35,Itália,VOL,36,69,78
+Brasileirão,Flamengo,alta,Evertton Araújo,30,Brasil,VOL,37,61,75
+Brasileirão,Flamengo,alta,Saúl Ñíguez,32,Espanha,MC,53,64,80
+Brasileirão,Flamengo,alta,Gerson,29,Brasil,MC,62,69,85
+Brasileirão,Flamengo,alta,De la Cruz,29,Uruguai,MEI,76,47,84
+Brasileirão,Flamengo,alta,Arrascaeta,32,Uruguai,MEI,70,50,87
+Brasileirão,Flamengo,alta,Carrascal,28,Colômbia,MEI,72,44,82
+Brasileirão,Flamengo,alta,Luiz Araújo,30,Brasil,PD,81,22,54
+Brasileirão,Flamengo,alta,Samuel Lino,26,Brasil,PE,80,28,57
+Brasileirão,Flamengo,alta,Plata,25,Equador,PD,80,24,51
+Brasileirão,Flamengo,alta,Cebolinha,30,Brasil,PE,79,19,49
+Brasileirão,Flamengo,alta,Bruno Henrique,36,Brasil,PE,80,18,52
+Brasileirão,Flamengo,alta,Pedro,29,Brasil,AT,85,14,51
+Brasileirão,Flamengo,alta,Lucas Paquetá,29,Brasil,MEI,68,41,84
+Brasileirão,Palmeiras,alta,Weverton,39,Brasil,GL,10,81,21
+Brasileirão,Palmeiras,alta,Carlos Miguel,27,Brasil,GL,8,72,19
+Brasileirão,Palmeiras,alta,Gustavo Gómez,33,Paraguai,ZC,17,83,50
+Brasileirão,Palmeiras,alta,Murilo,29,Brasil,ZC,19,82,51
+Brasileirão,Palmeiras,alta,Bruno Fuchs,27,Brasil,ZC,11,77,45
+Brasileirão,Palmeiras,alta,Micael,22,Brasil,ZC,11,75,45
+Brasileirão,Palmeiras,alta,Khellven,25,Brasil,ZD,39,77,52
+Brasileirão,Palmeiras,alta,Marcos Rocha,37,Brasil,ZD,41,76,49
+Brasileirão,Palmeiras,alta,Piquerez,28,Uruguai,ZE,34,80,50
+Brasileirão,Palmeiras,alta,Vanderlan,22,Brasil,ZE,34,75,49
+Brasileirão,Palmeiras,alta,Aníbal Moreno,27,Argentina,VOL,38,70,80
+Brasileirão,Palmeiras,alta,Raphael Veiga,31,Brasil,MEI,67,46,83
+Brasileirão,Palmeiras,alta,Richard Ríos,26,Colômbia,MC,59,52,80
+Brasileirão,Palmeiras,alta,Emiliano Martínez,25,Uruguai,MC,59,53,77
+Brasileirão,Palmeiras,alta,Mauricio,20,Brasil,MEI,67,47,79
+Brasileirão,Palmeiras,alta,Allan,29,Brasil,VOL,37,64,76
+Brasileirão,Palmeiras,alta,Facundo Torres,26,Uruguai,PD,79,20,54
+Brasileirão,Palmeiras,alta,Maurício,20,Brasil,PE,79,25,52
+Brasileirão,Palmeiras,alta,Flaco López,25,Argentina,AT,81,12,48
+Brasileirão,Palmeiras,alta,Vitor Roque,21,Brasil,AT,82,17,45
+Brasileirão,Palmeiras,alta,Paulinho,26,Brasil,AT,80,13,47
+Brasileirão,Palmeiras,alta,Ramón Sosa,27,Paraguai,PD,78,25,48
+Brasileirão,Palmeiras,alta,Bruno Rodrigues,30,Brasil,AT,77,18,46
+Brasileirão,Palmeiras,alta,Andreas Pereira,30,Brasil,MEI,64,37,79
+Brasileirão,Palmeiras,alta,Estêvão Willian,23,Brasil,PE,76,18,45
+Brasileirão,Fluminense,alta,Fábio,46,Brasil,GL,8,78,21
+Brasileirão,Fluminense,alta,Vitor Eudes,24,Brasil,GL,8,70,22
+Brasileirão,Fluminense,alta,Thiago Silva,42,Brasil,ZC,16,82,48
+Brasileirão,Fluminense,alta,Freytes,27,Argentina,ZC,14,76,46
+Brasileirão,Fluminense,alta,Ignácio,26,Brasil,ZC,11,75,45
+Brasileirão,Fluminense,alta,Manoel,35,Brasil,ZC,16,75,45
+Brasileirão,Fluminense,alta,Samuel Xavier,35,Brasil,ZD,41,76,50
+Brasileirão,Fluminense,alta,Guga,28,Brasil,ZD,29,75,47
+Brasileirão,Fluminense,alta,Renê,34,Brasil,ZE,24,75,52
+Brasileirão,Fluminense,alta,Gabriel Fuentes,29,Colômbia,ZE,36,76,53
+Brasileirão,Fluminense,alta,Martinelli,25,Brasil,VOL,39,69,80
+Brasileirão,Fluminense,alta,Nonato,29,Brasil,MC,57,61,78
+Brasileirão,Fluminense,alta,Hércules,25,Brasil,VOL,41,63,76
+Brasileirão,Fluminense,alta,Facundo Bernal,24,Uruguai,VOL,41,62,76
+Brasileirão,Fluminense,alta,Lima,29,Brasil,MEI,70,42,77
+Brasileirão,Fluminense,alta,Canobbio,28,Uruguai,PD,77,21,51
+Brasileirão,Fluminense,alta,Keno,37,Brasil,PE,76,29,51
+Brasileirão,Fluminense,alta,Kevin Serna,25,Colômbia,PE,77,28,55
+Brasileirão,Fluminense,alta,John Kennedy,24,Brasil,AT,78,11,44
+Brasileirão,Fluminense,alta,Germán Cano,38,Argentina,AT,82,20,48
+Brasileirão,Fluminense,alta,Jhon Arias,29,Colômbia,PD,80,22,49
+Brasileirão,Fluminense,alta,Savarino,30,Venezuela,PE,78,30,50
+Brasileirão,Fluminense,alta,Soteldo,29,Venezuela,PE,78,24,54
+Brasileirão,Corinthians,alta,Hugo Souza,27,Brasil,GL,9,76,21
+Brasileirão,Corinthians,alta,Felipe Longo,25,Brasil,GL,7,70,22
+Brasileirão,Corinthians,alta,André Ramalho,34,Brasil,ZC,11,76,42
+Brasileirão,Corinthians,alta,Gustavo Henrique,33,Brasil,ZC,17,76,46
+Brasileirão,Corinthians,alta,Cacá,27,Brasil,ZC,17,75,44
+Brasileirão,Corinthians,alta,Gustavo Mosquito,24,Brasil,ZC,17,74,43
+Brasileirão,Corinthians,alta,Matheuzinho,26,Brasil,ZD,35,76,57
+Brasileirão,Corinthians,alta,Fagner,37,Brasil,ZD,34,74,49
+Brasileirão,Corinthians,alta,Hugo,28,Brasil,ZE,40,74,47
+Brasileirão,Corinthians,alta,Matheus Bidu,27,Brasil,ZE,33,75,55
+Brasileirão,Corinthians,alta,Raniele,29,Brasil,VOL,44,69,77
+Brasileirão,Corinthians,alta,José Martínez,31,Venezuela,VOL,36,66,77
+Brasileirão,Corinthians,alta,Breno Bidon,21,Brasil,MC,50,57,75
+Brasileirão,Corinthians,alta,Maycon,29,Brasil,MC,53,55,76
+Brasileirão,Corinthians,alta,Ryan,23,Brasil,MC,51,49,73
+Brasileirão,Corinthians,alta,Rodrigo Garro,28,Argentina,MEI,77,47,82
+Brasileirão,Corinthians,alta,Memphis Depay,32,Holanda,PE,82,23,51
+Brasileirão,Corinthians,alta,Yuri Alberto,25,Brasil,AT,82,13,47
+Brasileirão,Corinthians,alta,Romero,26,Paraguai,PD,80,20,56
+Brasileirão,Corinthians,alta,Talles Magno,24,Brasil,PD,77,19,46
+Brasileirão,Corinthians,alta,Gui Negão,22,Brasil,AT,74,9,40
+Brasileirão,Corinthians,alta,Carrillo,31,Peru,PD,78,17,50
+Brasileirão,Corinthians,alta,Dieguinho,25,Brasil,PD,74,23,52
+Brasileirão,Cruzeiro,alta,Cássio,39,Brasil,GL,9,76,23
+Brasileirão,Cruzeiro,alta,Otávio,31,Brasil,GL,8,70,19
+Brasileirão,Cruzeiro,alta,João Marcelo,26,Brasil,ZC,19,76,43
+Brasileirão,Cruzeiro,alta,Villalba,27,Argentina,ZC,18,75,41
+Brasileirão,Cruzeiro,alta,Jonathan Jesus,29,Brasil,ZC,13,75,43
+Brasileirão,Cruzeiro,alta,William,31,Brasil,ZD,31,76,48
+Brasileirão,Cruzeiro,alta,Kaiki Bruno,24,Brasil,ZE,34,74,49
+Brasileirão,Cruzeiro,alta,Matheus Pereira,30,Brasil,MEI,71,48,84
+Brasileirão,Cruzeiro,alta,Lucas Romero,31,Argentina,VOL,36,67,77
+Brasileirão,Cruzeiro,alta,Lucas Silva,33,Brasil,VOL,42,65,75
+Brasileirão,Cruzeiro,alta,Christian,30,Brasil,VOL,39,61,76
+Brasileirão,Cruzeiro,alta,Wanderson,31,Brasil,PE,77,19,55
+Brasileirão,Cruzeiro,alta,Kaio Jorge,24,Brasil,AT,81,17,47
+Brasileirão,Cruzeiro,alta,Neiser Villarreal,30,Colômbia,AT,78,18,46
+Brasileirão,Cruzeiro,alta,Gabigol,30,Brasil,AT,80,17,45
+Brasileirão,Cruzeiro,alta,Eduardo Sasha,30,Brasil,PD,77,30,47
+Brasileirão,Cruzeiro,alta,Walace,31,Brasil,VOL,37,71,77
+Brasileirão,Cruzeiro,alta,Marquinhos,23,Brasil,PD,76,20,49
+Brasileirão,Cruzeiro,alta,Japa,25,Brasil,ZD,23,73,48
+Brasileirão,Atlético-MG,alta,Everson,36,Brasil,GL,8,76,22
+Brasileirão,Atlético-MG,alta,Gabriel Delfim,24,Brasil,GL,9,70,18
+Brasileirão,Atlético-MG,alta,Lyanco,29,Brasil,ZC,17,77,47
+Brasileirão,Atlético-MG,alta,Ruan,21,Brasil,ZC,17,75,44
+Brasileirão,Atlético-MG,alta,Junior Alonso,33,Paraguai,ZC,16,77,44
+Brasileirão,Atlético-MG,alta,Vitor Hugo,35,Brasil,ZC,18,75,45
+Brasileirão,Atlético-MG,alta,Natanael,34,Brasil,ZD,39,74,53
+Brasileirão,Atlético-MG,alta,Renzo Saravia,33,Argentina,ZD,22,75,57
+Brasileirão,Atlético-MG,alta,Guilherme Arana,29,Brasil,ZE,39,81,55
+Brasileirão,Atlético-MG,alta,Alan Franco,29,Argentina,VOL,40,69,78
+Brasileirão,Atlético-MG,alta,Alan Minda,22,Equador,MC,50,52,75
+Brasileirão,Atlético-MG,alta,Igor Gomes,28,Brasil,MC,48,60,75
+Brasileirão,Atlético-MG,alta,Otávio,31,Brasil,VOL,40,68,76
+Brasileirão,Atlético-MG,alta,Gustavo Scarpa,32,Brasil,MEI,72,42,81
+Brasileirão,Atlético-MG,alta,Bernard,34,Brasil,MEI,61,36,76
+Brasileirão,Atlético-MG,alta,Hulk,40,Brasil,AT,82,20,44
+Brasileirão,Atlético-MG,alta,Cuello,30,Argentina,PE,77,24,54
+Brasileirão,Atlético-MG,alta,Rony,31,Brasil,PD,78,16,52
+Brasileirão,Atlético-MG,alta,Biel,28,Brasil,PD,76,16,48
+Brasileirão,Atlético-MG,alta,Deyverson,35,Brasil,AT,74,18,45
+Brasileirão,Atlético-MG,alta,Júnior Santos,30,Brasil,AT,77,18,42
+Brasileirão,Atlético-MG,alta,Reinier,24,Brasil,MEI,59,42,74
+Brasileirão,Grêmio,alta,Tiago Volpi,35,Brasil,GL,8,77,24
+Brasileirão,Grêmio,alta,Gabriel Grando,31,Brasil,GL,8,70,19
+Brasileirão,Grêmio,alta,Kannemann,35,Argentina,ZC,18,77,45
+Brasileirão,Grêmio,alta,Jemerson,34,Brasil,ZC,17,75,42
+Brasileirão,Grêmio,alta,Viery,28,Brasil,ZC,10,75,43
+Brasileirão,Grêmio,alta,Wagner Leonardo,26,Brasil,ZC,16,75,43
+Brasileirão,Grêmio,alta,João Pedro,27,Brasil,ZD,31,74,50
+Brasileirão,Grêmio,alta,Pavón,27,Argentina,ZD,27,74,46
+Brasileirão,Grêmio,alta,Marlon,29,Brasil,ZE,34,75,48
+Brasileirão,Grêmio,alta,Mayk,28,Brasil,ZE,30,74,56
+Brasileirão,Grêmio,alta,Arezo,28,Uruguai,VOL,42,68,77
+Brasileirão,Grêmio,alta,Dodi,29,Brasil,VOL,41,71,76
+Brasileirão,Grêmio,alta,Pepê,29,Brasil,MC,50,54,75
+Brasileirão,Grêmio,alta,Villasanti,29,Paraguai,VOL,40,68,79
+Brasileirão,Grêmio,alta,Cristaldo,27,Argentina,MEI,64,43,78
+Brasileirão,Grêmio,alta,Edenilson,37,Brasil,VOL,44,64,76
+Brasileirão,Grêmio,alta,Carlos Vinícius,31,Brasil,AT,76,13,44
+Brasileirão,Grêmio,alta,Braithwaite,35,Dinamarca,AT,77,16,48
+Brasileirão,Grêmio,alta,Alysson,26,Brasil,PD,78,20,52
+Brasileirão,Grêmio,alta,Aravena,24,Argentina,PD,77,25,48
+Brasileirão,Grêmio,alta,Tetê,26,Brasil,PD,76,30,49
+Brasileirão,Grêmio,alta,Monsalve,24,Chile,MEI,67,42,74
+Brasileirão,Grêmio,alta,Amuzu,27,Bélgica,AT,75,13,44
+Brasileirão,Internacional,alta,Sergio Rochet,33,Uruguai,GL,9,79,25
+Brasileirão,Internacional,alta,Anthoni,25,Brasil,GL,8,71,19
+Brasileirão,Internacional,alta,Vitão,26,Brasil,ZC,18,78,45
+Brasileirão,Internacional,alta,Juninho,30,Brasil,ZC,10,76,45
+Brasileirão,Internacional,alta,Mercado,38,Argentina,ZC,11,75,47
+Brasileirão,Internacional,alta,Clayton Sampaio,32,Brasil,ZC,11,76,47
+Brasileirão,Internacional,alta,Bernabei,25,Argentina,ZE,32,75,47
+Brasileirão,Internacional,alta,Aguirre,28,Uruguai,ZE,24,74,53
+Brasileirão,Internacional,alta,Bruno Gomes,25,Brasil,VOL,36,73,77
+Brasileirão,Internacional,alta,Fernando,24,Brasil,VOL,40,71,78
+Brasileirão,Internacional,alta,Thiago Maia,29,Brasil,VOL,40,62,75
+Brasileirão,Internacional,alta,Ricardo Mathias,31,Brasil,VOL,36,62,72
+Brasileirão,Internacional,alta,Alan Patrick,35,Argentina,MEI,66,41,80
+Brasileirão,Internacional,alta,Gustavo Prado,24,Brasil,MC,47,51,74
+Brasileirão,Internacional,alta,Wesley,26,Brasil,PD,77,16,54
+Brasileirão,Internacional,alta,Alexandro Bernabei,25,Argentina,ZE,36,75,49
+Brasileirão,Internacional,alta,Vitinho,27,Brasil,PD,76,17,44
+Brasileirão,Internacional,alta,Borré,31,Colômbia,AT,79,17,46
+Brasileirão,Internacional,alta,Enner Valencia,37,Equador,AT,78,15,44
+Brasileirão,Internacional,alta,Alerrandro,28,Brasil,AT,76,11,42
+Brasileirão,Internacional,alta,Carbonero,26,Colômbia,MEI,63,44,74
+Brasileirão,Botafogo,alta,John,30,Brasil,GL,9,78,21
+Brasileirão,Botafogo,alta,Neto,36,Brasil,GL,8,76,21
+Brasileirão,Botafogo,alta,Alexander Barboza,31,Argentina,ZC,10,78,45
+Brasileirão,Botafogo,alta,Bastos,35,Brasil,ZC,16,77,43
+Brasileirão,Botafogo,alta,Jair,30,Brasil,ZC,12,75,45
+Brasileirão,Botafogo,alta,Mateo Ponte,23,Uruguai,ZD,35,75,48
+Brasileirão,Botafogo,alta,Cuiabano,24,Brasil,ZE,26,76,49
+Brasileirão,Botafogo,alta,Alex Telles,34,Brasil,ZE,36,77,58
+Brasileirão,Botafogo,alta,Marlon Freitas,30,Brasil,VOL,41,72,79
+Brasileirão,Botafogo,alta,Danilo Barbosa,30,Brasil,VOL,40,70,76
+Brasileirão,Botafogo,alta,Artur Jorge,24,Brasil,MEI,70,40,76
+Brasileirão,Botafogo,alta,Matheus Martins,22,Brasil,PD,77,25,50
+Brasileirão,Botafogo,alta,Jeffinho,27,Brasil,PD,77,16,45
+Brasileirão,Botafogo,alta,Artur,28,Brasil,PD,76,25,52
+Brasileirão,Botafogo,alta,Igor Jesus,25,Brasil,AT,82,17,49
+Brasileirão,Botafogo,alta,Arthur Cabral,28,Brasil,AT,77,15,41
+Brasileirão,Botafogo,alta,Nathan Fernandes,20,Brasil,MEI,70,43,76
+Brasileirão,Botafogo,alta,Tiquinho Soares,36,Brasil,AT,76,9,45
+Brasileirão,Botafogo,alta,Ronald,27,Brasil,MC,46,59,74
+Brasileirão,Bahia,media,Ronaldo,29,Brasil,GL,9,76,21
+Brasileirão,Bahia,media,Marcos Felipe,29,Brasil,GL,8,76,24
+Brasileirão,Bahia,media,Gabriel Xavier,24,Brasil,ZC,19,76,42
+Brasileirão,Bahia,media,Santiago Mingo,24,Argentina,ZC,10,75,43
+Brasileirão,Bahia,media,Kanu,28,Brasil,ZC,13,75,42
+Brasileirão,Bahia,media,David Duarte,28,Brasil,ZC,14,74,42
+Brasileirão,Bahia,media,Gilberto,33,Brasil,ZD,37,76,53
+Brasileirão,Bahia,media,Iago,25,Brasil,ZD,32,73,53
+Brasileirão,Bahia,media,Luciano Juba,26,Brasil,ZE,27,77,50
+Brasileirão,Bahia,media,Erick Pulga,27,Brasil,PD,76,28,54
+Brasileirão,Bahia,media,Michel Araújo,29,Uruguai,MC,52,55,78
+Brasileirão,Bahia,media,Jean Lucas,28,Brasil,VOL,38,67,77
+Brasileirão,Bahia,media,Acevedo,29,Uruguai,VOL,37,67,76
+Brasileirão,Bahia,media,Everton Ribeiro,37,Brasil,MEI,75,40,80
+Brasileirão,Bahia,media,Cauly,31,Brasil,MEI,67,42,78
+Brasileirão,Bahia,media,Willian José,35,Brasil,AT,77,12,46
+Brasileirão,Bahia,media,Everaldo,35,Brasil,AT,77,17,46
+Brasileirão,Bahia,media,Ademir,26,Brasil,PD,77,17,45
+Brasileirão,Bahia,media,Rodrigo Nestor,26,Brasil,MEI,69,40,76
+Brasileirão,Bahia,media,Luiz Henrique,25,Brasil,PE,76,25,52
+Brasileirão,Bahia,media,Ramos Mingo,25,Argentina,ZC,10,75,46
+Brasileirão,Santos,media,Gabriel Brazão,25,Brasil,GL,10,75,19
+Brasileirão,Santos,media,João Basso,28,Brasil,ZC,16,74,46
+Brasileirão,Santos,media,Luan Peres,32,Brasil,ZC,11,74,41
+Brasileirão,Santos,media,Gil,39,Brasil,ZC,11,74,46
+Brasileirão,Santos,media,Zé Ivaldo,29,Brasil,ZC,17,73,44
+Brasileirão,Santos,media,Hayner,30,Brasil,ZE,27,74,48
+Brasileirão,Santos,media,Escobar,28,Colômbia,ZE,30,74,55
+Brasileirão,Santos,media,JP Chermont,25,Brasil,ZD,29,73,50
+Brasileirão,Santos,media,Tomás Rincón,38,Venezuela,VOL,43,64,77
+Brasileirão,Santos,media,Willian Arão,34,Brasil,VOL,40,62,74
+Brasileirão,Santos,media,Gabriel Bontempo,23,Brasil,MEI,69,38,73
+Brasileirão,Santos,media,Neymar,34,Brasil,MEI,72,46,84
+Brasileirão,Santos,media,Barreal,25,Argentina,MEI,71,43,76
+Brasileirão,Santos,media,Guilherme,20,Brasil,AT,75,18,40
+Brasileirão,Santos,media,Rollheiser,25,Argentina,MEI,64,42,76
+Brasileirão,Santos,media,Otero,31,Venezuela,PE,77,18,47
+Brasileirão,Santos,media,Deivid Washington,21,Brasil,AT,76,12,43
+Brasileirão,São Paulo,alta,Rafael,37,Brasil,GL,8,78,22
+Brasileirão,São Paulo,alta,Young,28,Brasil,GL,8,70,18
+Brasileirão,São Paulo,alta,Arboleda,35,Equador,ZC,11,78,45
+Brasileirão,São Paulo,alta,Ruan Tressoldi,28,Brasil,ZC,14,76,44
+Brasileirão,São Paulo,alta,Sabino,28,Brasil,ZC,12,76,44
+Brasileirão,São Paulo,alta,Cédric Soares,35,Portugal,ZD,26,74,49
+Brasileirão,São Paulo,alta,Rafinha,41,Brasil,ZD,31,74,55
+Brasileirão,São Paulo,alta,Enzo Díaz,30,Argentina,ZE,25,76,57
+Brasileirão,São Paulo,alta,Wendell,33,Brasil,ZE,22,77,55
+Brasileirão,São Paulo,alta,Pablo Maia,24,Brasil,VOL,43,63,77
+Brasileirão,São Paulo,alta,Alisson,27,Brasil,MC,58,52,77
+Brasileirão,São Paulo,alta,Luiz Gustavo,39,Brasil,VOL,44,61,75
+Brasileirão,São Paulo,alta,Bobadilla,28,Paraguai,VOL,39,67,75
+Brasileirão,São Paulo,alta,Lucas Moura,34,Brasil,PD,80,18,55
+Brasileirão,São Paulo,alta,Oscar,35,Brasil,MEI,72,39,82
+Brasileirão,São Paulo,alta,Ferreirinha,28,Brasil,PD,77,21,55
+Brasileirão,São Paulo,alta,André Silva,24,Brasil,AT,76,19,45
+Brasileirão,São Paulo,alta,Calleri,32,Argentina,AT,80,19,49
+Brasileirão,São Paulo,alta,Luciano,33,Brasil,AT,80,14,45
+Brasileirão,São Paulo,alta,Ryan Francisco,22,Brasil,PE,76,28,48
+Brasileirão,São Paulo,alta,Lucas Ferreira,22,Brasil,MEI,66,34,75
+Brasileirão,São Paulo,alta,Marcos Antônio,26,Brasil,VOL,36,68,74
+Brasileirão,Vasco da Gama,alta,Léo Jardim,31,Brasil,GL,8,77,22
+Brasileirão,Vasco da Gama,alta,Daniel Fuzato,29,Brasil,GL,8,70,18
+Brasileirão,Vasco da Gama,alta,Robert Renan,23,Brasil,ZC,11,77,46
+Brasileirão,Vasco da Gama,alta,João Victor,28,Brasil,ZC,16,76,42
+Brasileirão,Vasco da Gama,alta,Lucas Piton,26,Brasil,ZE,42,78,52
+Brasileirão,Vasco da Gama,alta,Paulo Henrique,28,Brasil,ZD,39,76,55
+Brasileirão,Vasco da Gama,alta,Puma Rodríguez,30,Uruguai,ZD,37,77,56
+Brasileirão,Vasco da Gama,alta,Léo,31,Brasil,ZC,14,75,42
+Brasileirão,Vasco da Gama,alta,Hugo Moura,28,Brasil,VOL,44,68,76
+Brasileirão,Vasco da Gama,alta,Barros,28,Brasil,VOL,36,66,75
+Brasileirão,Vasco da Gama,alta,Dimitri Payet,39,França,MEI,73,43,79
+Brasileirão,Vasco da Gama,alta,Philippe Coutinho,34,Brasil,MEI,65,46,79
+Brasileirão,Vasco da Gama,alta,David,28,Brasil,AT,77,16,45
+Brasileirão,Vasco da Gama,alta,Vegetti,38,Argentina,AT,80,12,46
+Brasileirão,Vasco da Gama,alta,Nuno Moreira,26,Portugal,PE,77,17,54
+Brasileirão,Vasco da Gama,alta,Spinelli,25,Brasil,AT,75,12,43
+Brasileirão,Vasco da Gama,alta,Johan Rojas,24,Equador,MEI,62,38,74
+Brasileirão,Vasco da Gama,alta,Adson,28,Brasil,PD,74,18,49
+Brasileirão,Athletico-PR,media,Mycael,21,Brasil,GL,9,74,19
+Brasileirão,Athletico-PR,media,Santos,31,Brasil,GL,8,74,21
+Brasileirão,Athletico-PR,media,Thiago Heleno,38,Brasil,ZC,15,76,43
+Brasileirão,Athletico-PR,media,Léo Godoy,30,Brasil,ZD,22,75,50
+Brasileirão,Athletico-PR,media,Esquivel,26,Brasil,ZE,34,76,53
+Brasileirão,Athletico-PR,media,Kaíque Rocha,24,Brasil,ZC,12,74,43
+Brasileirão,Athletico-PR,media,Gamarra,36,Paraguai,ZC,17,74,44
+Brasileirão,Athletico-PR,media,Zapelli,24,Argentina,MEI,64,46,79
+Brasileirão,Athletico-PR,media,Fernandinho,41,Brasil,VOL,45,67,76
+Brasileirão,Athletico-PR,media,Bruno Zapelli,24,Argentina,MEI,73,38,79
+Brasileirão,Athletico-PR,media,Mastriani,24,Brasil,AT,76,16,43
+Brasileirão,Athletico-PR,media,Pablo,31,Brasil,AT,78,14,44
+Brasileirão,Athletico-PR,media,Julimar,25,Brasil,ZC,15,73,41
+Brasileirão,Athletico-PR,media,Kevin Viveros,28,Colômbia,AT,75,19,44
+Brasileirão,Coritiba,baixa,Pedro Morisco,28,Brasil,GL,8,71,18
+Brasileirão,Coritiba,baixa,Gabriel Gomes,21,Brasil,GL,9,70,20
+Brasileirão,Coritiba,baixa,Maurício Antônio,26,Brasil,ZC,13,72,43
+Brasileirão,Coritiba,baixa,Jacy,24,Brasil,ZC,16,72,41
+Brasileirão,Coritiba,baixa,Thiago Santos,31,Brasil,ZC,16,72,45
+Brasileirão,Coritiba,baixa,Tinga,28,Brasil,ZE,29,71,49
+Brasileirão,Coritiba,baixa,Tiago Pagnussat,26,Brasil,PE,72,19,51
+Brasileirão,Coritiba,baixa,Willian Farias,30,Brasil,VOL,43,64,74
+Brasileirão,Coritiba,baixa,Josué,26,Brasil,VOL,40,59,72
+Brasileirão,Coritiba,baixa,Sebastián Gómez,29,Colômbia,MEI,61,37,75
+Brasileirão,Coritiba,baixa,Gustavo Pestana,24,Brasil,AT,73,18,43
+Brasileirão,Coritiba,baixa,Pedro Rocha,28,Brasil,PE,73,19,46
+Brasileirão,Coritiba,baixa,Lucas Ronier,23,Brasil,AT,72,10,43
+Brasileirão,Coritiba,baixa,Josué Pesqueira,25,Brasil,MC,48,51,72
+Brasileirão,Coritiba,baixa,Alef Manga,31,Brasil,PE,73,27,46
+Brasileirão,Red Bull Bragantino,media,Cleiton,27,Brasil,GL,8,76,22
+Brasileirão,Red Bull Bragantino,media,Lucão,25,Brasil,GL,7,72,18
+Brasileirão,Red Bull Bragantino,media,Eduardo Santos,24,Brasil,ZC,15,75,46
+Brasileirão,Red Bull Bragantino,media,Pedro Henrique,29,Brasil,ZC,17,75,47
+Brasileirão,Red Bull Bragantino,media,Luan Cândido,24,Brasil,ZE,37,74,48
+Brasileirão,Red Bull Bragantino,media,Juninho Capixaba,27,Brasil,ZE,23,75,51
+Brasileirão,Red Bull Bragantino,media,Nathan Mendes,21,Brasil,ZD,37,73,55
+Brasileirão,Red Bull Bragantino,media,Jhon Jhon,24,Brasil,MC,52,62,75
+Brasileirão,Red Bull Bragantino,media,Gustavo Neves,24,Brasil,MC,45,63,74
+Brasileirão,Red Bull Bragantino,media,Eric Ramires,30,Brasil,VOL,40,69,75
+Brasileirão,Red Bull Bragantino,media,Matheus Fernandes,28,Brasil,VOL,34,65,74
+Brasileirão,Red Bull Bragantino,media,Lincoln,25,Brasil,MEI,64,43,75
+Brasileirão,Red Bull Bragantino,media,Henry Mosquera,24,Colômbia,PD,77,28,49
+Brasileirão,Red Bull Bragantino,media,Isidro Pitta,28,Brasil,AT,78,14,42
+Brasileirão,Red Bull Bragantino,media,Helinho,29,Brasil,PD,75,28,47
+Brasileirão,Red Bull Bragantino,media,Sorriso,25,Brasil,PE,74,15,49
+Brasileirão,Mirassol,media,Walter,36,Brasil,GL,10,75,23
+Brasileirão,Mirassol,media,Alex Muralha,32,Brasil,GL,9,72,23
+Brasileirão,Mirassol,media,Lucas Ramon,27,Brasil,ZC,13,74,44
+Brasileirão,Mirassol,media,Tobias Figueiredo,32,Portugal,ZC,16,75,44
+Brasileirão,Mirassol,media,Jemmes,26,Brasil,ZC,12,73,43
+Brasileirão,Mirassol,media,Daniel Borges,28,Brasil,ZD,25,74,51
+Brasileirão,Mirassol,media,Reinaldo,36,Brasil,ZE,35,75,48
+Brasileirão,Mirassol,media,Neto Moura,30,Brasil,VOL,35,71,75
+Brasileirão,Mirassol,media,Danielzinho,29,Brasil,MC,49,57,75
+Brasileirão,Mirassol,media,Chico Kim,30,Brasil,VOL,42,67,74
+Brasileirão,Mirassol,media,Gabriel,25,Brasil,MC,47,49,74
+Brasileirão,Mirassol,media,Shaylon,33,Brasil,PE,76,21,51
+Brasileirão,Mirassol,media,Negueba,33,Brasil,PD,75,27,44
+Brasileirão,Mirassol,media,Edson Carioca,33,Brasil,AT,75,12,46
+Brasileirão,Mirassol,media,Aparecido,25,Brasil,PE,74,24,49
+Brasileirão,Mirassol,media,Rafael Chorão,31,Brasil,PD,74,20,50
+Brasileirão,Mirassol,media,Mateus Silva,24,Brasil,AT,73,13,39
+Brasileirão,Vitória,media,Lucas Arcanjo,27,Brasil,GL,9,75,24
+Brasileirão,Vitória,media,Gabriel Vasconcelos,25,Brasil,GL,8,70,23
+Brasileirão,Vitória,media,Neris,31,Brasil,ZC,18,74,42
+Brasileirão,Vitória,media,Camutanga,27,Brasil,ZC,10,73,44
+Brasileirão,Vitória,media,Zé Marcos,28,Brasil,ZC,10,72,44
+Brasileirão,Vitória,media,Raúl Cáceres,28,Paraguai,ZD,31,73,47
+Brasileirão,Vitória,media,Claudio Martínez,28,Paraguai,ZE,39,72,46
+Brasileirão,Vitória,media,Willian Oliveira,30,Brasil,VOL,36,66,75
+Brasileirão,Vitória,media,Ricardo Ryller,23,Brasil,VOL,35,64,73
+Brasileirão,Vitória,media,Dudu,30,Brasil,MC,56,55,73
+Brasileirão,Vitória,media,Jamerson,25,Brasil,AT,73,12,40
+Brasileirão,Vitória,media,Renzo López,24,Uruguai,AT,75,12,45
+Brasileirão,Vitória,media,Osvaldo,30,Brasil,PE,76,22,47
+Brasileirão,Vitória,media,Janderson,30,Brasil,AT,76,12,46
+Brasileirão,Vitória,media,Erick,29,Brasil,PE,74,24,43
+Brasileirão,Vitória,media,Ramon,24,Brasil,PD,72,19,44
+Brasileirão,Remo,baixa,Marcelo Rangel,32,Brasil,GL,9,72,22
+Brasileirão,Remo,baixa,Vinícius,29,Brasil,GL,8,68,20
+Brasileirão,Remo,baixa,Ligger,29,Brasil,ZC,10,72,42
+Brasileirão,Remo,baixa,Kayky Almeida,23,Brasil,ZC,11,71,43
+Brasileirão,Remo,baixa,Marcelo Hermes,29,Brasil,ZE,29,71,47
+Brasileirão,Remo,baixa,Pablo Roberto,32,Brasil,ZD,20,70,50
+Brasileirão,Remo,baixa,Anderson Uchôa,28,Brasil,MC,49,61,72
+Brasileirão,Remo,baixa,Jean Victor,26,Brasil,MEI,61,35,72
+Brasileirão,Remo,baixa,Yago Pikachu,34,Brasil,PD,74,17,51
+Brasileirão,Remo,baixa,Marrony,28,Brasil,AT,73,11,38
+Brasileirão,Remo,baixa,Fabinho,31,Brasil,VOL,36,66,71
+Brasileirão,Remo,baixa,Gabriel Pereira,24,Brasil,PE,71,27,46
+Brasileirão,Chapecoense,baixa,Léo Vieira,29,Brasil,GL,7,71,20
+Brasileirão,Chapecoense,baixa,Matheus Nogueira,31,Brasil,GL,8,68,20
+Brasileirão,Chapecoense,baixa,Rafael Carvalheira,27,Brasil,ZC,10,71,44
+Brasileirão,Chapecoense,baixa,Gabriel Inocêncio,28,Brasil,ZC,15,70,42
+Brasileirão,Chapecoense,baixa,Bruno Matias,26,Brasil,ZD,35,71,46
+Brasileirão,Chapecoense,baixa,Zé Matheus,22,Brasil,ZE,26,70,44
+Brasileirão,Chapecoense,baixa,Marlon,28,Brasil,MC,52,58,72
+Brasileirão,Chapecoense,baixa,Rodrigo Varanda,31,Brasil,MEI,63,43,72
+Brasileirão,Chapecoense,baixa,Gabriel Vareta,28,Brasil,VOL,38,62,71
+Brasileirão,Chapecoense,baixa,Walter Clar,27,Argentina,PE,72,21,44
+Brasileirão,Chapecoense,baixa,Rafael Bilú,34,Brasil,AT,72,17,43
+Brasileirão,Chapecoense,baixa,Gabriel Coutinho,22,Brasil,AT,72,12,39
+Libertadores,Boca Juniors (ARG),baixa,Marchesín,38,Argentina,GL,8,77,24
+Libertadores,Boca Juniors (ARG),baixa,Brey,30,Argentina,GL,7,70,18
+Libertadores,Boca Juniors (ARG),baixa,Rojo,35,Argentina,ZC,12,75,44
+Libertadores,Boca Juniors (ARG),baixa,Ayrton Costa,27,Argentina,ZC,15,75,42
+Libertadores,Boca Juniors (ARG),baixa,Lautaro Di Lollo,25,Argentina,ZC,12,74,43
+Libertadores,Boca Juniors (ARG),baixa,Blanco,24,Argentina,ZC,11,73,43
+Libertadores,Boca Juniors (ARG),baixa,Advíncula,36,Peru,ZD,35,74,48
+Libertadores,Boca Juniors (ARG),baixa,Lautaro Blanco,27,Argentina,ZE,22,74,48
+Libertadores,Boca Juniors (ARG),baixa,Paredes,32,Argentina,VOL,42,70,80
+Libertadores,Boca Juniors (ARG),baixa,Delgado,26,Argentina,VOL,35,61,75
+Libertadores,Boca Juniors (ARG),baixa,Belmonte,27,Argentina,MC,52,55,73
+Libertadores,Boca Juniors (ARG),baixa,Milton Giménez,22,Argentina,AT,74,11,39
+Libertadores,Boca Juniors (ARG),baixa,Merentiel,30,Argentina,AT,78,17,43
+Libertadores,Boca Juniors (ARG),baixa,Cavani,39,Uruguai,AT,78,18,47
+Libertadores,Boca Juniors (ARG),baixa,Zenón,25,Argentina,MEI,69,39,76
+Libertadores,Boca Juniors (ARG),baixa,Battaglia,34,Argentina,VOL,35,63,73
+Libertadores,Boca Juniors (ARG),baixa,Zeballos,24,Argentina,PE,76,24,48
+Libertadores,Boca Juniors (ARG),baixa,Velasco,23,Argentina,PD,74,23,51
+Libertadores,Estudiantes (ARG),baixa,Muslera,40,Uruguai,GL,8,76,24
+Libertadores,Estudiantes (ARG),baixa,Facundo Rodríguez,28,Argentina,ZD,36,73,55
+Libertadores,Estudiantes (ARG),baixa,Ezequiel Muñoz,30,Argentina,ZC,14,74,43
+Libertadores,Estudiantes (ARG),baixa,Gastón Benedetti,25,Argentina,ZC,14,73,42
+Libertadores,Estudiantes (ARG),baixa,Eros Mancuso,27,Argentina,ZC,14,72,43
+Libertadores,Estudiantes (ARG),baixa,Santiago Ascacíbar,29,Argentina,VOL,41,68,75
+Libertadores,Estudiantes (ARG),baixa,Fernando Zuqui,34,Argentina,MC,53,58,74
+Libertadores,Estudiantes (ARG),baixa,Cristian Medina,24,Argentina,MC,58,56,75
+Libertadores,Estudiantes (ARG),baixa,Edwin Cetré,28,Colômbia,PE,75,28,45
+Libertadores,Estudiantes (ARG),baixa,Alexis Cuello,26,Argentina,PE,74,27,49
+Libertadores,Estudiantes (ARG),baixa,José Sosa,41,Argentina,MEI,67,40,75
+Libertadores,Estudiantes (ARG),baixa,Tiago Palacios,27,Argentina,PE,74,15,48
+Libertadores,Estudiantes (ARG),baixa,Guido Carrillo,35,Argentina,AT,73,15,40
+Libertadores,Estudiantes (ARG),baixa,Mauro Méndez,30,Argentina,AT,72,11,44
+Libertadores,Rosario Central (ARG),baixa,Jorge Broun,38,Argentina,GL,7,74,24
+Libertadores,Rosario Central (ARG),baixa,Agustín Sández,28,Argentina,ZC,13,73,45
+Libertadores,Rosario Central (ARG),baixa,Alejo Véliz,23,Argentina,AT,73,17,39
+Libertadores,Rosario Central (ARG),baixa,Ángel Di María,38,Argentina,PD,82,32,48
+Libertadores,Rosario Central (ARG),baixa,Ignacio Malcorra,33,Argentina,MEI,62,37,75
+Libertadores,Rosario Central (ARG),baixa,Enzo Copetti,30,Argentina,AT,74,13,39
+Libertadores,Rosario Central (ARG),baixa,Ignacio Ibarra,28,Argentina,PE,73,28,42
+Libertadores,Rosario Central (ARG),baixa,Franco Ibarra,25,Argentina,VOL,43,67,74
+Libertadores,Rosario Central (ARG),baixa,Facundo Buonanotte,22,Argentina,MEI,61,35,75
+Libertadores,Rosario Central (ARG),baixa,Marco Ruben,40,Argentina,AT,73,14,44
+Libertadores,Rosario Central (ARG),baixa,Kevin Ortiz,27,Argentina,MC,47,58,72
+Libertadores,Lanús (ARG),baixa,Nahuel Losada,32,Argentina,GL,8,72,23
+Libertadores,Lanús (ARG),baixa,Carlos Izquierdoz,38,Argentina,ZC,10,73,45
+Libertadores,Lanús (ARG),baixa,Matías Pérez Acuña,29,Argentina,ZC,11,72,40
+Libertadores,Lanús (ARG),baixa,Ronaldo Dejesús,25,Argentina,ZC,10,71,44
+Libertadores,Lanús (ARG),baixa,Brian Aguirre,27,Argentina,PD,73,15,43
+Libertadores,Lanús (ARG),baixa,Marcelino Moreno,32,Argentina,MEI,65,39,75
+Libertadores,Lanús (ARG),baixa,Eduardo Salvio,36,Argentina,PD,74,23,43
+Libertadores,Lanús (ARG),baixa,Rodrigo Castillo,27,Argentina,AT,73,16,40
+Libertadores,Lanús (ARG),baixa,Lautaro Acosta,38,Argentina,PD,73,24,46
+Libertadores,Lanús (ARG),baixa,Nicolás Orsini,27,Argentina,AT,72,9,42
+Libertadores,Lanús (ARG),baixa,Agustín Medina,24,Argentina,VOL,36,65,72
+Libertadores,Lanús (ARG),baixa,Tomás Belmonte,25,Argentina,MC,50,57,73
+Libertadores,Platense (ARG),baixa,Juan Pablo Cozzani,31,Argentina,GL,8,70,21
+Libertadores,Platense (ARG),baixa,Franco Baldassarra,28,Argentina,VOL,42,62,72
+Libertadores,Platense (ARG),baixa,Ronaldo Martínez,31,Paraguai,AT,73,14,45
+Libertadores,Platense (ARG),baixa,Luciano Vietto,33,Argentina,AT,75,9,41
+Libertadores,Platense (ARG),baixa,Ramón Mierez,32,Argentina,AT,72,15,43
+Libertadores,Platense (ARG),baixa,Facundo Mura,27,Argentina,ZD,22,72,53
+Libertadores,Platense (ARG),baixa,Gastón Suso,25,Argentina,PD,72,27,44
+Libertadores,Platense (ARG),baixa,Juan Ignacio Saborido,24,Argentina,ZC,18,71,43
+Libertadores,Independiente Rivadavia (ARG),baixa,Gonzalo Marinelli,25,Argentina,GL,9,72,24
+Libertadores,Independiente Rivadavia (ARG),baixa,Luciano Gondou,26,Argentina,AT,72,12,39
+Libertadores,Independiente Rivadavia (ARG),baixa,Alex Arce,34,Paraguai,AT,73,11,42
+Libertadores,Independiente Rivadavia (ARG),baixa,Fernando Cáseres,33,Argentina,ZC,13,71,44
+Libertadores,Independiente Rivadavia (ARG),baixa,Sebastián Villa,30,Colômbia,PD,75,20,45
+Libertadores,Independiente Rivadavia (ARG),baixa,Ever Banega,38,Argentina,MEI,68,43,74
+Libertadores,Independiente Rivadavia (ARG),baixa,Diego Pereyra,25,Argentina,MC,43,51,71
+Libertadores,Independiente Rivadavia (ARG),baixa,Leonel Bucca,30,Argentina,MC,46,53,71
+Libertadores,Peñarol (URU),baixa,Washington Aguerre,36,Uruguai,GL,9,73,19
+Libertadores,Peñarol (URU),baixa,Javier Cabrera,28,Uruguai,ZC,14,72,42
+Libertadores,Peñarol (URU),baixa,Maxi Olivera,29,Uruguai,ZE,31,74,47
+Libertadores,Peñarol (URU),baixa,Lucas Hernández,31,Uruguai,ZC,11,72,42
+Libertadores,Peñarol (URU),baixa,Leonardo Fernández,29,Uruguai,MEI,69,38,76
+Libertadores,Peñarol (URU),baixa,Jhonatan Candia,29,Uruguai,PE,72,26,43
+Libertadores,Peñarol (URU),baixa,Maximiliano Silvera,25,Uruguai,AT,73,18,41
+Libertadores,Peñarol (URU),baixa,Jesús Trindade,26,Uruguai,VOL,39,64,72
+Libertadores,Peñarol (URU),baixa,Javier Méndez,25,Uruguai,AT,73,18,42
+Libertadores,Peñarol (URU),baixa,Facundo Batista,25,Uruguai,VOL,33,63,71
+Libertadores,Nacional (URU),baixa,Camilo Cándido,24,Uruguai,ZC,11,72,44
+Libertadores,Nacional (URU),baixa,Matías Zunino,28,Uruguai,ZC,17,71,42
+Libertadores,Nacional (URU),baixa,Diego Zabala,28,Uruguai,PE,73,16,45
+Libertadores,Nacional (URU),baixa,Franco Fagúndez,25,Uruguai,PD,72,22,49
+Libertadores,Nacional (URU),baixa,Gonzalo Carneiro,32,Uruguai,AT,72,16,40
+Libertadores,Nacional (URU),baixa,Luciano Boggio,30,Uruguai,MEI,67,41,73
+Libertadores,Nacional (URU),baixa,Jorge Rodríguez,28,Uruguai,MC,46,52,72
+Libertadores,Nacional (URU),baixa,Gonzalo Bergessio,42,Argentina,AT,72,17,41
+Libertadores,Universitario (PER),baixa,Sebastián Britos,28,Peru,GL,8,71,19
+Libertadores,Universitario (PER),baixa,Alex Valera,31,Peru,AT,74,11,45
+Libertadores,Universitario (PER),baixa,Edison Flores,32,Peru,MEI,69,44,74
+Libertadores,Universitario (PER),baixa,Jairo Concha,25,Peru,MC,52,61,72
+Libertadores,Universitario (PER),baixa,José Rivera,34,Peru,ZC,10,71,44
+Libertadores,Universitario (PER),baixa,Williams Riveros,28,Peru,ZC,13,71,44
+Libertadores,Universitario (PER),baixa,Andy Polo,32,Peru,PD,73,27,47
+Libertadores,Universitario (PER),baixa,Álvaro Barco,26,Peru,PD,71,24,49
+Libertadores,Universitario (PER),baixa,Martín Pérez Guedes,25,Uruguai,MC,47,52,71
+Libertadores,Cusco FC (PER),baixa,Diego Romero,30,Peru,GL,8,68,22
+Libertadores,Cusco FC (PER),baixa,Gerardo Gordillo,28,Peru,ZC,16,68,39
+Libertadores,Cusco FC (PER),baixa,Ronaldo Rojas,28,Peru,MC,52,53,69
+Libertadores,Cusco FC (PER),baixa,Rafael Marín,28,Peru,PE,69,23,49
+Libertadores,Cusco FC (PER),baixa,Jesús Pretell,25,Peru,AT,70,14,38
+Libertadores,Sporting Cristal (PER),baixa,Diego Enríquez,30,Peru,GL,9,69,21
+Libertadores,Sporting Cristal (PER),baixa,Maxloren Castro,29,Peru,PD,72,24,46
+Libertadores,Sporting Cristal (PER),baixa,Jorge Cazulo,38,Uruguai,MEI,67,37,72
+Libertadores,Sporting Cristal (PER),baixa,Gianfranco Chávez,32,Peru,ZC,16,70,40
+Libertadores,Sporting Cristal (PER),baixa,Felipe Vizeu,29,Brasil,AT,72,9,39
+Libertadores,Sporting Cristal (PER),baixa,Martín Cauteruccio,39,Uruguai,AT,73,14,43
+Libertadores,Sporting Cristal (PER),baixa,Yoshimar Yotún,36,Peru,MC,50,63,74
+Libertadores,Sporting Cristal (PER),baixa,Irven Ávila,36,Peru,AT,72,13,40
+Libertadores,Independiente Medellín (COL),baixa,Éder Chaux,36,Colômbia,GL,7,70,21
+Libertadores,Independiente Medellín (COL),baixa,Andrés Cadavid,29,Colômbia,ZC,16,70,44
+Libertadores,Independiente Medellín (COL),baixa,Daniel Londoño,25,Colômbia,PD,70,22,46
+Libertadores,Independiente Medellín (COL),baixa,Luis Fernando Mosquera,28,Colômbia,PD,71,20,43
+Libertadores,Independiente Medellín (COL),baixa,Edwin Mosquera,26,Colômbia,PD,71,24,43
+Libertadores,Independiente Medellín (COL),baixa,Baldomero Perlaza,30,Colômbia,PD,72,17,52
+Libertadores,Independiente Medellín (COL),baixa,Jhon Fredy Pérez,24,Colômbia,AT,70,10,37
+Libertadores,Independiente Medellín (COL),baixa,Dairon Asprilla,34,Colômbia,AT,71,16,37
+Libertadores,Deportes Tolima (COL),baixa,Álvaro Montero,30,Colômbia,GL,9,73,19
+Libertadores,Deportes Tolima (COL),baixa,Anderson Plata,26,Colômbia,PD,72,28,49
+Libertadores,Deportes Tolima (COL),baixa,Jhon Lucumí,28,Colômbia,ZC,10,71,42
+Libertadores,Deportes Tolima (COL),baixa,Cristian Trujillo,25,Colômbia,AT,71,12,41
+Libertadores,Deportes Tolima (COL),baixa,Ricardo Márquez,36,Colômbia,AT,70,16,41
+Libertadores,Deportes Tolima (COL),baixa,Yeison Gordillo,29,Colômbia,VOL,37,58,70
+Libertadores,Deportes Tolima (COL),baixa,Junior Hernández,25,Colômbia,PD,70,16,50
+Libertadores,Independiente Santa Fe (COL),baixa,Andrés Mosquera,25,Colômbia,GL,7,71,19
+Libertadores,Independiente Santa Fe (COL),baixa,Héctor Fabián Acuña,28,Colômbia,PD,71,15,45
+Libertadores,Independiente Santa Fe (COL),baixa,Fabián González,27,Colômbia,ZC,15,70,41
+Libertadores,Independiente Santa Fe (COL),baixa,Hugo Rodallega,41,Colômbia,AT,70,17,40
+Libertadores,Independiente Santa Fe (COL),baixa,Jhon Meneses,28,Colômbia,AT,71,14,37
+Libertadores,Independiente Santa Fe (COL),baixa,Dairon Mosquera,24,Colômbia,AT,70,9,42
+Libertadores,Independiente Santa Fe (COL),baixa,Jeisson Palacios,25,Colômbia,PD,70,25,44
+Libertadores,Junior (COL),baixa,Santiago Mele,30,Uruguai,GL,9,72,18
+Libertadores,Junior (COL),baixa,Carlos Bacca,40,Colômbia,AT,74,14,46
+Libertadores,Junior (COL),baixa,Jhon Duque,28,Colômbia,PD,72,20,50
+Libertadores,Junior (COL),baixa,Dídier Moreno,32,Colômbia,VOL,36,68,72
+Libertadores,Junior (COL),baixa,Fabián Viáfara,33,Colômbia,ZE,35,70,46
+Libertadores,Junior (COL),baixa,Jhon Narváez,29,Colômbia,ZD,22,70,50
+Libertadores,Junior (COL),baixa,Jhon Vásquez,27,Colômbia,PD,71,23,51
+Libertadores,Junior (COL),baixa,Yimmi Chará,35,Colômbia,MEI,65,34,72
+Libertadores,LDU Quito (ECU),baixa,Alexander Domínguez,39,Equador,GL,9,74,24
+Libertadores,LDU Quito (ECU),baixa,Gonzalo Valle,30,Equador,GL,9,70,21
+Libertadores,LDU Quito (ECU),baixa,Richard Mina,33,Equador,ZC,15,70,42
+Libertadores,LDU Quito (ECU),baixa,Ricardo Adé,30,Equador,ZC,15,71,42
+Libertadores,LDU Quito (ECU),baixa,José Quintero,28,Equador,ZC,14,70,40
+Libertadores,LDU Quito (ECU),baixa,Ángel Mena,36,Equador,PE,73,17,48
+Libertadores,LDU Quito (ECU),baixa,Michael Estrada,30,Equador,AT,73,18,39
+Libertadores,LDU Quito (ECU),baixa,Alexander Alvarado,27,Equador,MEI,68,41,73
+Libertadores,LDU Quito (ECU),baixa,Jhojan Julio,28,Equador,MEI,66,35,71
+Libertadores,Independiente del Valle (ECU),baixa,Moisés Ramírez,27,Equador,GL,8,72,19
+Libertadores,Independiente del Valle (ECU),baixa,Yaimar Medina,24,Equador,ZC,16,70,39
+Libertadores,Independiente del Valle (ECU),baixa,Luis Segovia,31,Argentina,ZC,12,70,43
+Libertadores,Independiente del Valle (ECU),baixa,Jhon Mercado,24,Equador,PD,71,28,47
+Libertadores,Independiente del Valle (ECU),baixa,Jean Pierre Colorado,29,Equador,MC,52,60,71
+Libertadores,Independiente del Valle (ECU),baixa,Júnior Sornoza,32,Equador,MEI,64,39,72
+Libertadores,Independiente del Valle (ECU),baixa,Lisandro Alzugaray,31,Argentina,AT,71,12,37
+Libertadores,Barcelona SC (ECU),baixa,Javier Burrai,29,Equador,GL,9,71,22
+Libertadores,Barcelona SC (ECU),baixa,Mario Pineida,33,Equador,ZE,20,72,51
+Libertadores,Barcelona SC (ECU),baixa,Gabriel Marques,29,Brasil,AT,71,10,43
+Libertadores,Barcelona SC (ECU),baixa,Jonathan Perlaza,26,Equador,ZC,14,70,41
+Libertadores,Barcelona SC (ECU),baixa,Leonai Souza,27,Brasil,MC,54,47,71
+Libertadores,Barcelona SC (ECU),baixa,Adrián Cantos,32,Equador,MC,56,47,71
+Libertadores,Barcelona SC (ECU),baixa,Tomás Chancalay,27,Argentina,PD,72,23,50
+Libertadores,Barcelona SC (ECU),baixa,Janner Corozo,27,Equador,PD,71,19,42
+Libertadores,Libertad (PAR),baixa,Rodrigo Morínigo,31,Paraguai,GL,8,71,21
+Libertadores,Libertad (PAR),baixa,Lorenzo Melgarejo,35,Paraguai,PE,72,28,48
+Libertadores,Libertad (PAR),baixa,Diego Torres,25,Paraguai,AT,72,11,38
+Libertadores,Libertad (PAR),baixa,Marcelo Fernández,27,Paraguai,AT,71,17,43
+Libertadores,Libertad (PAR),baixa,Cristian Riveros,32,Paraguai,MC,52,50,70
+Libertadores,Libertad (PAR),baixa,Walter Bobadilla,26,Paraguai,ZC,17,70,43
+Libertadores,Libertad (PAR),baixa,Iván Ramírez,25,Paraguai,ZC,11,70,39
+Libertadores,Cerro Porteño (PAR),baixa,Alexis Martín Arias,34,Paraguai,GL,7,71,21
+Libertadores,Cerro Porteño (PAR),baixa,Federico Carrizo,35,Argentina,PD,72,20,46
+Libertadores,Cerro Porteño (PAR),baixa,Diego Churín,34,Argentina,AT,72,12,39
+Libertadores,Cerro Porteño (PAR),baixa,Jean Fernandes,33,Paraguai,VOL,41,61,70
+Libertadores,Cerro Porteño (PAR),baixa,Robert Rojas,29,Paraguai,MC,51,51,70
+Libertadores,Cerro Porteño (PAR),baixa,Ángel Romero,33,Paraguai,AT,73,10,42
+Libertadores,Cerro Porteño (PAR),baixa,Alexis Duarte,28,Paraguai,ZC,11,69,42
+Libertadores,Bolívar (BOL),baixa,Carlos Lampe,38,Bolívia,GL,9,72,22
+Libertadores,Bolívar (BOL),baixa,Marcelo Suárez,30,Bolívia,ZC,15,69,40
+Libertadores,Bolívar (BOL),baixa,Ramiro Vaca,31,Bolívia,VOL,33,66,70
+Libertadores,Bolívar (BOL),baixa,Erwin Saavedra,32,Bolívia,PD,71,26,44
+Libertadores,Bolívar (BOL),baixa,Robson Matheus,28,Brasil,AT,70,17,40
+Libertadores,Bolívar (BOL),baixa,Ricardo Zamora,26,Bolívia,ZC,14,69,42
+Libertadores,Bolívar (BOL),baixa,Ryan Ariel Ramos,27,Bolívia,AT,70,15,40
+Libertadores,Always Ready (BOL),baixa,Diego Bejarano,30,Bolívia,GL,8,68,18
+Libertadores,Always Ready (BOL),baixa,Gustavo Cristaldo,24,Bolívia,MEI,62,36,70
+Libertadores,Always Ready (BOL),baixa,Gabriel Villamil,31,Bolívia,MC,55,54,69
+Libertadores,Always Ready (BOL),baixa,Pedro Gallese,36,Peru,GL,8,72,19
+Libertadores,Universidad Católica (CHI),baixa,Vicente Reyes,25,Chile,GL,8,69,19
+Libertadores,Universidad Católica (CHI),baixa,Fernando Zampedri,38,Argentina,AT,73,15,41
+Libertadores,Universidad Católica (CHI),baixa,Cristian Cuevas,36,Chile,ZE,24,70,48
+Libertadores,Universidad Católica (CHI),baixa,Branco Ampuero,28,Chile,ZC,16,69,38
+Libertadores,Universidad Católica (CHI),baixa,Juan Cornejo,33,Chile,ZC,17,69,42
+Libertadores,Universidad Católica (CHI),baixa,Gonzalo Tapia,28,Chile,PD,70,20,42
+Libertadores,Universidad Católica (CHI),baixa,Clemente Montes,25,Chile,PD,69,23,42
+Libertadores,Universidad Católica (CHI),baixa,Alfred Canales,25,Chile,VOL,35,59,69
+Libertadores,Coquimbo Unido (CHI),baixa,Diego Sánchez,33,Chile,GL,7,69,19
+Libertadores,Coquimbo Unido (CHI),baixa,Cristián Zavala,33,Chile,PD,70,17,47
+Libertadores,Coquimbo Unido (CHI),baixa,Cecilio Waterman,33,Panamá,AT,71,11,40
+Libertadores,Coquimbo Unido (CHI),baixa,Luis Jiménez,33,Chile,MEI,66,38,71
+Libertadores,Coquimbo Unido (CHI),baixa,Matías Palavecino,29,Argentina,MC,56,52,70
+Libertadores,Coquimbo Unido (CHI),baixa,Juan Cuevas,31,Chile,ZE,35,69,51
+Libertadores,Coquimbo Unido (CHI),baixa,Cristian Gutiérrez,31,Chile,ZE,31,69,43
+Libertadores,Deportivo La Guaira (VEN),baixa,Wuilker Faríñez,28,Venezuela,GL,9,70,22
+Libertadores,Deportivo La Guaira (VEN),baixa,Sebastián Ibarra,29,Venezuela,AT,67,12,35
+Libertadores,Deportivo La Guaira (VEN),baixa,Gleiker Mendoza,28,Venezuela,MC,46,44,66
+Libertadores,Deportivo La Guaira (VEN),baixa,Luis Peña,30,Venezuela,ZC,15,66,38
+Libertadores,Deportivo La Guaira (VEN),baixa,Jhon Chancellor,32,Venezuela,ZC,15,67,39
+Libertadores,Universidad Central (VEN),baixa,Frank Feltscher,39,Venezuela,ZD,23,67,42
+Libertadores,Universidad Central (VEN),baixa,Aarón Mendoza,28,Venezuela,AT,66,16,39
+Libertadores,Universidad Central (VEN),baixa,Jan Hurtado,29,Venezuela,AT,68,9,41
+Libertadores,Universidad Central (VEN),baixa,Fernando Aristeguieta,37,Venezuela,AT,68,14,42

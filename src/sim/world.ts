@@ -1,0 +1,179 @@
+// Avanço do tempo: um "dia de jogo" por chamada.
+
+import { createRng, subRng } from './rng';
+import type { Club, Fixture, World } from './types';
+import { MatchSim, type MatchResult, type MatchSideInput } from './match/engine';
+import { bestLineup } from './team/lineup';
+import { isAvailable } from './player/ratings';
+import { recordLeagueResult } from './competition/league';
+import { daysBetween } from './calendar/season';
+
+export interface DayReport {
+  day: number;
+  date: string;
+  results: { fixtureId: string; result: MatchResult }[];
+  seasonOver: boolean;
+}
+
+export interface AdvanceOptions {
+  /** resultado já jogado ao vivo pela UI, por fixtureId */
+  played?: Record<string, MatchResult>;
+  /** guarda os eventos completos só destes clubes (para a UI) */
+  keepEventsFor?: string[];
+}
+
+export function isSeasonOver(world: World): boolean {
+  return world.day >= world.calendar.length;
+}
+
+/** prepara a escalação de um clube para a partida (IA ou humano com correção de indisponíveis) */
+export function prepareSide(world: World, club: Club, auto: boolean): MatchSideInput {
+  const squad = club.squad.map((id) => world.players[id]);
+  const isHuman = club.id === world.humanClubId;
+  if (!isHuman || !validLineup(world, club)) {
+    const r = bestLineup(squad, club.tactics.formation);
+    club.lineup = r.lineup;
+    club.bench = r.bench;
+  }
+  const starters = club.lineup.map((id) => world.players[id]).filter(Boolean);
+  const startersSet = new Set(club.lineup);
+  const bench = club.bench
+    .map((id) => world.players[id])
+    .filter((p) => p && !startersSet.has(p.id) && isAvailable(p))
+    .slice(0, 9);
+  return { clubId: club.id, tactics: club.tactics, starters, bench, auto };
+}
+
+function validLineup(world: World, club: Club): boolean {
+  if (club.lineup.length !== 11) return false;
+  const set = new Set(club.squad);
+  return club.lineup.every((id) => set.has(id) && world.players[id] && isAvailable(world.players[id]));
+}
+
+export function simulateFixture(world: World, f: Fixture): MatchResult {
+  const home = world.clubs[f.home];
+  const away = world.clubs[f.away];
+  const rng = subRng(world.seed, f.id);
+  const sim = new MatchSim(prepareSide(world, home, true), prepareSide(world, away, true), rng, {
+    ko: f.ko,
+    referee: 1 + (rng.int(0, 4)),
+    injuries: world.settings.injuries,
+  });
+  return sim.run();
+}
+
+/** aplica o resultado: placar, tabela, estatísticas, condição, lesões, suspensões, moral */
+export function applyResult(world: World, f: Fixture, res: MatchResult): void {
+  f.hg = res.hg;
+  f.ag = res.ag;
+  if (res.hp !== undefined) { f.hp = res.hp; f.ap = res.ap; }
+  f.played = true;
+  const comp = world.competitions[f.comp];
+  if (comp?.kind === 'league') recordLeagueResult(comp, f);
+
+  const sideClub = [f.home, f.away];
+  const used = new Set<number>();
+  for (const l of res.players) {
+    const p = world.players[l.id];
+    if (!p) continue;
+    used.add(p.id);
+    const s = p.stats;
+    s.apps++;
+    if (l.started) s.starts++;
+    s.minutes += l.minutes;
+    s.goals += l.goals;
+    s.assists += l.assists;
+    s.ratingSum += l.rating;
+    s.yellows += l.yellow;
+    if (l.red) s.reds++;
+    s.saves += l.saves;
+    s.tackles += l.tackles;
+    if (res.motm === p.id) s.motm++;
+    const conceded = l.side === 0 ? res.ag : res.hg;
+    if (conceded === 0 && l.minutes >= 60 && (p.pos === 'GL' || p.pos === 'ZC' || p.pos === 'ZD' || p.pos === 'ZE')) s.cleanSheets++;
+    if (comp) {
+      if (l.goals) comp.scorers[p.id] = (comp.scorers[p.id] ?? 0) + l.goals;
+      if (l.assists) comp.assists[p.id] = (comp.assists[p.id] ?? 0) + l.assists;
+    }
+    p.fitness = l.fitness;
+    p.form.push(l.rating);
+    if (p.form.length > 5) p.form.shift();
+    // moral pelo resultado
+    const my = l.side === 0 ? res.hg : res.ag;
+    const their = l.side === 0 ? res.ag : res.hg;
+    p.morale = clamp(p.morale + (my > their ? 4 : my < their ? -4 : 0) + (l.rating >= 7.5 ? 2 : l.rating < 5.5 ? -2 : 0), 0, 100);
+    // cartões
+    if (l.red) {
+      p.suspension += l.yellow >= 2 ? 1 : 2;
+    } else if (l.yellow) {
+      const acc = (p.yellowAcc[f.comp] ?? 0) + l.yellow;
+      if (acc >= 5) { p.suspension += 1; p.yellowAcc[f.comp] = 0; } else p.yellowAcc[f.comp] = acc;
+    }
+  }
+  for (const inj of res.injuries) {
+    const p = world.players[inj.id];
+    if (p && (!p.injury || p.injury.days < inj.days)) p.injury = { days: inj.days, kind: inj.kind };
+  }
+  // suspensões cumpridas por quem não pôde jogar
+  for (const cid of sideClub) {
+    const club = world.clubs[cid];
+    for (const pid of club.squad) {
+      const p = world.players[pid];
+      if (!used.has(pid) && p.suspension > 0) p.suspension--;
+      if (!used.has(pid) && p.suspension === 0 && !p.injury) {
+        // quem não joga perde um pouco de moral (mais se for bom)
+        p.morale = clamp(p.morale - 0.5, 20, 100);
+      }
+    }
+  }
+}
+
+/** recuperação física e de lesões pela passagem de `days` dias */
+export function passDays(world: World, days: number): void {
+  if (days <= 0) return;
+  for (const p of Object.values(world.players)) {
+    if (p.clubId === null) continue;
+    p.fitness = Math.min(100, p.fitness + days * 6);
+    if (p.injury) {
+      p.injury.days -= days;
+      if (p.injury.days <= 0) p.injury = null;
+    }
+    // moral volta lentamente para 60
+    p.morale += (60 - p.morale) * Math.min(1, days * 0.01);
+  }
+}
+
+/** joga o próximo dia de jogo do calendário */
+export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
+  if (isSeasonOver(world)) return { day: world.day, date: '', results: [], seasonOver: true };
+  const gd = world.calendar[world.day];
+  if (world.day > 0) passDays(world, daysBetween(world.calendar[world.day - 1].date, gd.date));
+  const results: DayReport['results'] = [];
+  for (const fid of gd.fixtureIds) {
+    const f = world.fixtures[fid];
+    if (f.played) continue;
+    const res = opts.played?.[fid] ?? simulateFixture(world, f);
+    applyResult(world, f, res);
+    const keep = opts.keepEventsFor?.some((c) => c === f.home || c === f.away);
+    results.push({ fixtureId: fid, result: keep ? res : { ...res, events: [] } });
+  }
+  world.day++;
+  // estado do RNG global avança (usado por IA/mercado nos próximos marcos)
+  const rng = createRng(world.rng);
+  rng.next();
+  world.rng = rng.state();
+  return { day: gd.index, date: gd.date, results, seasonOver: isSeasonOver(world) };
+}
+
+/** avança até a condição ser verdadeira ou a temporada acabar */
+export function advanceUntil(world: World, stop: (w: World) => boolean, maxDays = 1000): DayReport[] {
+  const out: DayReport[] = [];
+  for (let i = 0; i < maxDays && !isSeasonOver(world); i++) {
+    out.push(advanceDay(world));
+    if (stop(world)) break;
+  }
+  return out;
+}
+
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+

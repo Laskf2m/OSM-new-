@@ -1,0 +1,15 @@
+{
+  "_ajuda": "Ligas do jogo. 'nomeNaPlanilha' é o valor da coluna Liga em fonte/elencos.csv. 'desempate' é a ordem dos critérios: pts, v (vitórias), sg (saldo), gp (gols pró), cd (confronto direto). 'tv' = receita de TV por temporada (milhões) para o clube médio da liga.",
+  "ligas": [
+    { "id": "ENG", "nome": "Premier League", "nomeNaPlanilha": "Premier League", "pais": "Inglaterra", "desempate": ["pts", "sg", "gp", "cd"], "tv": 60, "nivel": 1 },
+    { "id": "ESP", "nome": "La Liga", "nomeNaPlanilha": "La Liga", "pais": "Espanha", "desempate": ["pts", "cd", "sg", "gp"], "tv": 35, "nivel": 1 },
+    { "id": "ITA", "nome": "Serie A", "nomeNaPlanilha": "Serie A", "pais": "Itália", "desempate": ["pts", "cd", "sg", "gp"], "tv": 30, "nivel": 1 },
+    { "id": "GER", "nome": "Bundesliga", "nomeNaPlanilha": "Bundesliga", "pais": "Alemanha", "desempate": ["pts", "sg", "gp", "cd"], "tv": 30, "nivel": 1 },
+    { "id": "FRA", "nome": "Ligue 1", "nomeNaPlanilha": "Ligue 1", "pais": "França", "desempate": ["pts", "sg", "gp", "cd"], "tv": 18, "nivel": 1 },
+    { "id": "POR", "nome": "Liga Portugal", "nomeNaPlanilha": "Liga Portugal", "pais": "Portugal", "desempate": ["pts", "cd", "sg", "gp"], "tv": 10, "nivel": 2 },
+    { "id": "BRA", "nome": "Brasileirão Série A", "nomeNaPlanilha": "Brasileirão", "pais": "Brasil", "desempate": ["pts", "v", "sg", "gp", "cd"], "tv": 14, "nivel": 2 }
+  ],
+  "apoio": [
+    { "id": "CONMEBOL", "nome": "Clubes sul-americanos (Libertadores)", "nomeNaPlanilha": "Libertadores", "tv": 6, "nivel": 3 }
+  ]
+}
