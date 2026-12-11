@@ -74,6 +74,7 @@ export function makePlayer(
     injury: null, suspension: 0, yellowAcc: {}, clubId: o.clubId, shirt: 0,
     contractUntil: o.season + rng.int(1, 5), wage: 0, value: 0, real,
     injuryProne: Math.round(rng.range(0.1, 0.9) * 100) / 100,
+    seasonGain: 0,
     stats: emptyStats(), history: [],
   };
   const cur = p[o.pos === 'GL' || o.pos === 'ZC' || o.pos === 'ZD' || o.pos === 'ZE' ? 'def' : o.pos === 'VOL' || o.pos === 'MC' || o.pos === 'MEI' ? 'med' : 'ata'];

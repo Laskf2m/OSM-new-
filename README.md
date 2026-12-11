@@ -9,7 +9,7 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 |---|---|---|
 | 1 | Arquitetura | ✅ |
 | 2 | Núcleo: dados, motor de partida, calendário, ligas, testes, calibração | ✅ |
-| 3 | IA da CPU + economia (20 temporadas) | próximo |
+| 3 | IA da CPU + economia (20 temporadas) | ✅ |
 | 4–8 | Interface, treino, mercado, copas, telas extras, polimento | a fazer |
 
 Ainda **não há tela**: por enquanto o jogo roda pelos scripts abaixo.
@@ -23,6 +23,7 @@ npm install
 npm test                      # testes automáticos
 npm run sim:season            # cria o mundo e simula uma temporada inteira das 7 ligas
 npm run calibrate:matches     # 10.000 partidas: distribuição de placares e vitórias por diferença de overall
+npm run calibrate:world       # 20 temporadas seguidas só com a CPU: campeões, caixa, talentos, transferências
 npm run data:check            # confere a planilha e os arquivos de /data
 npm run dev                   # (a partir do marco 4) abre o jogo no navegador
 ```
@@ -53,6 +54,20 @@ Resultado atual de `npm run calibrate:matches`:
 - time 5 pontos de overall melhor vence 56%; 10 pontos, 73%; 15 pontos, 87%
 - por jogo: 24 finalizações, 9 no alvo, 11 escanteios, 22 faltas, 3,4 amarelos, 0,16 vermelho, 0,24 pênalti
 - cerca de 0,5 ms por partida; uma temporada inteira das 7 ligas (2.438 jogos) em cerca de 2 s
+
+## Calibração do mundo (20 temporadas, só CPU)
+
+Resultado atual de `npm run calibrate:world` (seed 2026). A CPU treina, compra, vende, troca de formação e
+renova o elenco com jovens; o mercado fica aberto o ano todo (sem janelas).
+
+- roda 20 temporadas sem erro, cerca de 3 s por temporada (testado também com a seed 7: mesmo comportamento)
+- jogadores 80+: 364 no início, sobem até ~570 nas primeiras temporadas e voltam para ~355 no fim;
+  jogadores 85+: 57 no início, pico de ~127 e ~60 no fim
+- overall médio das ligas fica a até ~1,5 ponto do inicial (Inglaterra 79,0 no início e 78,0 na temporada 20)
+- caixa médio por clube: 11,5M no início, ~62M depois de 20 anos; o maior fica abaixo de 450M;
+  poucos clubes no vermelho, nenhum abaixo de −7M
+- cerca de 500 transferências por temporada no começo e ~1.100 depois; idades: 23% até 20 anos, 31% de 25 a 29, 3% com 34+
+- campeões variam: Premier League com 5 campeões diferentes, Serie A com 7, Brasileirão com 5; o PSG domina a França
 
 ## Estrutura
 

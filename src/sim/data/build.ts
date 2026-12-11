@@ -12,6 +12,12 @@ import { applyCurve, ovr } from '../player/ratings';
 import { POSITIONS } from '../team/formations';
 import { bestFormation } from '../team/lineup';
 import { setupSeason } from '../season/setup';
+import { registerNameData } from './registry';
+import { clubLevel } from '../team/level';
+import { newTrainers } from '../player/training';
+import { emptyBook, expectedRevenue } from '../economy/finance';
+import { teamRatings } from '../team/lineup';
+import { playerValue, playerWage } from '../player/value';
 
 export const SCHEMA_VERSION = 1;
 export const FIRST_SEASON = 2026;
@@ -39,6 +45,7 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
   const pools = strip<{ nomes: string[]; sobrenomes: string[] }>(raw.nomes) as NamePools;
   const curve = raw.escala.pontos;
   const potMax = raw.escala.potencialMaximo;
+  registerNameData(pools, countries);
   const rows = parseElencosCsv(raw.elencosCsv);
 
   const leagueBySheet = new Map<string, { def: RawLeague; support: boolean }>();
@@ -64,9 +71,15 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
     })),
     news: [],
     humanClubId: opts.humanClubId ?? null,
-    settings: { trainingPerDay: 1, scoutDays: 1, noWait: false, injuries: true, marketAlwaysOpen: true, difficulty: 2 },
+    potMax,
+    talentTarget: { over85: 0, over80: 0 },
+    talentPressure: { p80: 1, p85: 1 },
+    settings: { trainingPerDay: 1, scoutDays: 1, noWait: false, injuries: true, difficulty: 2 },
+    market: { listings: [], offers: [], history: [], nextOfferId: 1, countBySeason: {} },
+    archive: [],
   };
 
+  const lowConfidence = new Set<string>();
   // --- clubes e jogadores da planilha
   const byTeam = new Map<string, typeof rows>();
   for (const r of rows) {
@@ -96,9 +109,13 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
       reputation: meta.rep, crest,
       stadium: { name: meta.estadio, capacity: meta.cap * 1000, level: 0, ticketPrice: 0 },
       managerId: '', squad: [], tactics: { formation: '4-3-3', style: 'equilibrado', pressing: 2, line: 2 },
-      lineup: [], bench: [], cash: 0, trainingLevel: 0,
+      lineup: [], bench: [], cash: 0,
+      trainingLevel: meta.rep >= 88 ? 2 : meta.rep >= 78 ? 1 : 0,
+      baseReputation: meta.rep, trainers: newTrainers(),
+      finance: { season: emptyBook(), lastSeason: null }, lastTacticsReview: 0,
     };
     world.clubs[id] = club;
+    if (teamRows[0].confianca?.toLowerCase().startsWith('baixa')) lowConfidence.add(id);
     if (!lg.support) world.leagues.find((l) => l.id === lg.def.id)!.clubIds.push(id);
 
     for (const r of teamRows) {
@@ -114,7 +131,6 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
       world.players[p.id] = p;
       club.squad.push(p.id);
     }
-    club.cash = initialCash(club, lg.def.tv);
   }
 
   // --- completa elencos com jogadores gerados
@@ -131,6 +147,34 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
     club.managerId = m.id;
   }
 
+  // --- reforço de times de baixa confiança muito abaixo da própria liga
+  const boostMax = raw.escala.reforcoBaixaConfianca ?? 0;
+  if (boostMax > 0) {
+    for (const lg of world.leagues) {
+      const lineupOvr = (c: Club) => {
+        const squad = c.squad.map((pid) => world.players[pid]);
+        const r = bestFormation(squad);
+        return teamRatings(world.players, r.formation, r.lineup).overall;
+      };
+      const ovrs = lg.clubIds.map((cid) => ({ cid, o: lineupOvr(world.clubs[cid]) }));
+      const sorted = ovrs.map((x) => x.o).sort((a, b) => a - b);
+      const median = sorted[Math.floor(sorted.length / 2)];
+      for (const { cid, o } of ovrs) {
+        if (!lowConfidence.has(cid) || o >= median - 5) continue;
+        const boost = Math.min(boostMax, median - 5 - o);
+        for (const pid of world.clubs[cid].squad) {
+          const p = world.players[pid];
+          p.ata = Math.min(99, p.ata + boost);
+          p.def = Math.min(99, p.def + boost);
+          p.med = Math.min(99, p.med + boost);
+          p.potential = Math.min(Math.max(potMax, p.potential), p.potential + boost);
+          p.value = playerValue(p);
+          p.wage = playerWage(p.value);
+        }
+      }
+    }
+  }
+
   // --- táticas iniciais e escalação
   for (const club of Object.values(world.clubs)) {
     const squad = club.squad.map((id) => world.players[id]);
@@ -143,6 +187,9 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
     if (mgr.personality === 'defensivo') club.tactics.style = rng.chance(0.5) ? 'defensivo' : 'contra-ataque';
   }
 
+  for (const club of Object.values(world.clubs)) club.cash = initialCash(world, club);
+  const all = Object.values(world.players);
+  world.talentTarget = { over85: all.filter((p) => ovr(p) >= 85).length, over80: all.filter((p) => ovr(p) >= 80).length };
   setupSeason(world, rng);
   world.rng = rng.state();
   return world;
@@ -153,21 +200,11 @@ function normalizePos(p: string): Pos {
   return map[p] ?? 'MC';
 }
 
-/** caixa inicial (M) conforme a TV da liga e a reputação */
-export function initialCash(club: Club, tv: number): number {
-  const r = club.reputation / 100;
-  return Math.round(tv * (0.15 + Math.pow(r, 4) * 1.1) * 10) / 10;
+/** caixa inicial (M): ~30% da receita esperada da temporada */
+export function initialCash(world: World, club: Club): number {
+  return Math.round(expectedRevenue(world, club) * 0.3 * 10) / 10;
 }
 
-function clubLevel(world: World, club: Club): number {
-  const ovrs = club.squad.map((id) => ovr(world.players[id])).sort((a, b) => b - a);
-  const top = ovrs.slice(0, 14);
-  const repLevel = 52 + club.reputation * 0.3;
-  if (top.length === 0) return repLevel;
-  const avg = top.reduce((a, b) => a + b, 0) / top.length;
-  const w = Math.min(1, top.length / 12);
-  return avg * w + repLevel * (1 - w);
-}
 
 function fillSquad(world: World, club: Club, rng: Rng, pools: NamePools, countries: CountryInfo, potMax: number): void {
   const level = clubLevel(world, club);

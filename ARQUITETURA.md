@@ -131,8 +131,8 @@ passa para o Worker por `postMessage`. Estimativa: ~5–7 mil jogadores, save de
 - **Modo sem esperas**: treino e olheiro concluem no mesmo dia. Configurável: treino por dia (1x/2x/3x),
   duração do olheiro (0–3 dias, padrão 1).
 - **Calendário único ago–mai para todas as ligas, incluindo o Brasileirão** (decisão de simplicidade;
-  calendário real brasileiro fica como possível toggle futuro). Mercado: aberto o ano todo (padrão) ou janelas
-  jul–ago e jan (toggle).
+  calendário real brasileiro fica como possível toggle futuro). **Mercado aberto o ano todo, sem janelas de
+  transferência** (pedido do usuário).
 
 ## 5. Motor de partida
 
@@ -194,9 +194,9 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 
 ## 7. Jogador, treino e economia
 
-- **Valor** = f(overall, idade, potencial, posição, liga) — fórmula fechada, não depende de "mercado", portanto
-  **sem inflação**. Escala parecida com os prints: overall 80 (24 anos) ≈ 10M; 90 ≈ 45M; 70 ≈ 2M; 60 ≈ 0,5M
-  (`10M · e^(0,15·(ovr−80))` × fatores de idade/potencial). Salário anual ≈ 8–12% do valor.
+- **Valor** = f(overall, idade, potencial, posição) — fórmula fechada, não depende de "mercado", portanto
+  **sem inflação**. Overall 80 (24 anos) ≈ 10M; 90 ≈ 55M; 70 ≈ 2M (`10M · e^(0,17·(ovr−80))` × fatores de
+  idade/potencial; goleiro × 0,75). Salário anual = 20% do valor.
 - **Treino**: cada professor (Ata, Mei, Zag, Gol, como no print; Universal com 25 créditos)
   treina 1 jogador por ciclo. Ao fim do ciclo, sorteio com chance
   `p = base(idade) × gap(potencial − atual) × moral × centroDeTreino × (1 − penalidade de overall alto)`;
@@ -207,9 +207,21 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
   variância; aposentadoria 33–40 probabilística. **Regens** repõem aposentados, com qualidade guiada pelo nível
   de base do clube e por um **controle global de distribuição** (mantém nº de jogadores 85+ / 80+ por liga
   numa faixa alvo).
-- **Finanças**: receitas = TV (por liga) + bilheteria (capacidade × preço × ocupação f(reputação, fase)) +
-  patrocínios (fixo por jogo + bônus por objetivo) + premiações; despesas = salários + manutenção do
-  estádio/CT. Caixa negativo bloqueia compras; CPU endividada vende.
+- **Finanças**: receitas = TV + patrocínio (∝ peso da liga × reputação⁵, pagos dia a dia) + bilheteria
+  (capacidade × ocupação × preço, por jogo em casa) + premiação por posição; despesas = salários + manutenção
+  do estádio/CT. Caixa negativo bloqueia compras; CPU endividada vende (venda forçada a ~0,9 × valor).
+- **Freios contra inflação** (calibrados em 20 temporadas): comprador paga +10% de comissões; CPU com caixa
+  acima da receita investe em CT/estádio; no fim da temporada a diretoria da CPU gasta 50% do que passar de
+  1,2 × a receita anual; teto de salários = 72% da receita.
+- **Controle de talentos** (`season/talent.ts`): toda semana compara o nº de jogadores 80+ e 85+ do mundo com
+  o do início. Se há demais, quem já é 76+ (e mais ainda 83+) evolui mais devagar — o limite de evolução da
+  temporada encolhe e a chance cai; se faltam, acelera. Age na hora, então não oscila (um controle pelo
+  potencial dos regens foi testado e oscilava, porque só faz efeito anos depois). Regens: potencial ≈ nível
+  do clube − 3 (±2 de correção leve).
+- **Ritmo de evolução**: o potencial é alcançado em alguns anos. Limite por treino na temporada: 4 (≤20 anos),
+  3 (≤23), 2 (≤27), 1 (28+); mais o desenvolvimento natural da virada de temporada.
+- **Clubes de apoio** (sul-americanos sem liga): até existirem os continentais (marco 6), recebem a
+  bilheteria esperada em parcelas diárias. Rede de segurança: dívida da CPU limitada a 1 receita anual.
 - **Créditos de treino** (substituem a moeda premium): +1 por vitória, + por objetivo/título/nível, bônus
   diário grátis. Usos: treino instantâneo, destravar Universal, acelerar olheiro. Nada é comprado com dinheiro real.
 - **Nível do manager**: XP por vitórias, objetivos e títulos. Desbloqueios: slots de venda (2→4→6), slot extra no olheiro, desconto de infraestrutura.
@@ -231,9 +243,9 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
   longa de titular, titular velho) dentro de um orçamento = fração do caixa conforme personalidade; venda de
   excedentes/velhos/caixa negativo; aceita ofertas pelo valor. Pode comprar de mim e fazer ofertas pelos
   meus jogadores listados (ou não listados, raramente).
-- **Anti-concentração**: limite de elenco (≤ 30), teto de salários proporcional à receita, jogador recusa
-  clube muito abaixo do seu nível só se for craque, e clubes ricos têm "saturação" (não compram quem não
-  vira titular).
+- **Anti-concentração**: limite de elenco (≤ 30), teto de salários proporcional à receita, craque recusa
+  clube muito menor, e jogador 80+ recusa ir para onde seria reserva (o setor já tem titulares tão bons
+  quanto ele).
 - **Calibração** (`npm run calibrate:world`, 20 temporadas sem humano): campeões por liga/temporada, overall
   médio por liga, caixa médio/mín/máx por clube, nº de transferências, distribuição de idades, nº de 85+ por
   clube (alerta se um clube concentrar demais). Critérios: nenhum erro, nenhum clube com caixa < −X por > 1
@@ -269,7 +281,7 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 
 1. **Este documento** + repositório inicial. ✅
 2. Núcleo: modelos, dados + gerador, motor de partida, calendário, ligas; testes; `calibrate:matches`. ✅
-3. IA da CPU + economia; `calibrate:world` (20 temporadas) estável.
+3. IA da CPU + economia; `calibrate:world` (20 temporadas) estável. ✅
 4. UI base: home, elenco, escalação/táticas, tabelas, partida ao vivo, avançar dia.
 5. Treino e Mercado completos.
 6. Copas e continentais, Mundial, fim de temporada (idade, regens, prêmios, acesso/descenso).
@@ -296,3 +308,6 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D12 | Elencos da planilha do usuário (CSV) + preenchimento procedural | fonte editável no Excel |
 | D13 | Curva de escala em `data/escala.json` (topo 92: Mbappé, Haaland, Yamal) | pedido do usuário; reversível |
 | D14 | Variação de "dia" por time (±4%) e estado do jogo (quem vence recua) no motor | zebras e viradas realistas |
+| D15 | Mercado sempre aberto, sem janelas | pedido do usuário |
+| D16 | Receita ∝ reputação⁵ + comissão de 10% + gasto da diretoria sobre excedente | caixa estável em 20 temporadas |
+| D17 | Clubes de baixa confiança muito abaixo da mediana da liga ganham até +3 | elencos gerados não ficam fracos demais |

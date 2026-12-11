@@ -31,9 +31,9 @@ export function playerValue(p: Pick<Player, 'pos' | 'ata' | 'def' | 'med' | 'age
   return roundMoney(Math.max(0.05, v));
 }
 
-/** salário anual (M): ~9% do valor, com piso */
+/** salário anual (M): ~20% do valor, com piso */
 export function playerWage(value: number): number {
-  return roundMoney(Math.max(0.05, value * 0.09));
+  return roundMoney(Math.max(0.1, value * 0.2));
 }
 
 export function roundMoney(v: number): number {

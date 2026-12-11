@@ -1,5 +1,6 @@
 // Avanço do tempo: um "dia de jogo" por chamada.
 
+import { updateTalentPressure } from './season/talent';
 import { createRng, subRng } from './rng';
 import type { Club, Fixture, World } from './types';
 import { MatchSim, type MatchResult, type MatchSideInput } from './match/engine';
@@ -7,12 +8,19 @@ import { bestLineup } from './team/lineup';
 import { isAvailable } from './player/ratings';
 import { recordLeagueResult } from './competition/league';
 import { daysBetween } from './calendar/season';
+import { settleDay } from './economy/finance';
+import { runAI, type AiStats } from './ai/ai';
+import { runTrainingCycle, type TrainingOutcome } from './player/training';
+import { pruneOffers } from './market/market';
 
 export interface DayReport {
   day: number;
   date: string;
   results: { fixtureId: string; result: MatchResult }[];
   seasonOver: boolean;
+  ai: AiStats;
+  /** treinos do clube humano neste dia */
+  humanTraining: TrainingOutcome[];
 }
 
 export interface AdvanceOptions {
@@ -145,7 +153,7 @@ export function passDays(world: World, days: number): void {
 
 /** joga o próximo dia de jogo do calendário */
 export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
-  if (isSeasonOver(world)) return { day: world.day, date: '', results: [], seasonOver: true };
+  if (isSeasonOver(world)) return { day: world.day, date: '', results: [], seasonOver: true, ai: { transfers: 0, offersToHuman: 0 }, humanTraining: [] };
   const gd = world.calendar[world.day];
   if (world.day > 0) passDays(world, daysBetween(world.calendar[world.day - 1].date, gd.date));
   const results: DayReport['results'] = [];
@@ -157,12 +165,21 @@ export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
     const keep = opts.keepEventsFor?.some((c) => c === f.home || c === f.away);
     results.push({ fixtureId: fid, result: keep ? res : { ...res, events: [] } });
   }
-  world.day++;
-  // estado do RNG global avança (usado por IA/mercado nos próximos marcos)
+  // finanças do dia (bilheteria para quem jogou em casa)
+  const homes = new Set(gd.fixtureIds.map((id) => world.fixtures[id].home));
+  settleDay(world, homes);
+  // treino do humano + IA da CPU (treino, mercado, táticas)
   const rng = createRng(world.rng);
-  rng.next();
+  const cycles = world.settings.trainingPerDay;
+  const humanTraining: TrainingOutcome[] = [];
+  const human = world.humanClubId ? world.clubs[world.humanClubId] : null;
+  if (human) for (let c = 0; c < cycles; c++) humanTraining.push(...runTrainingCycle(world, human, rng));
+  if (world.day % 7 === 0) updateTalentPressure(world);
+  const ai = runAI(world, rng, gd.date, cycles);
+  pruneOffers(world);
   world.rng = rng.state();
-  return { day: gd.index, date: gd.date, results, seasonOver: isSeasonOver(world) };
+  world.day++;
+  return { day: gd.index, date: gd.date, results, seasonOver: isSeasonOver(world), ai, humanTraining };
 }
 
 /** avança até a condição ser verdadeira ou a temporada acabar */

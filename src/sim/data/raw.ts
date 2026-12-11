@@ -29,7 +29,7 @@ export interface RawData {
   clubes: Record<string, RawClubMeta | string>;
   paises: Record<string, { iso: string; nomes: string } | string>;
   nomes: Record<string, { nomes: string[]; sobrenomes: string[] } | string>;
-  escala: { pontos: [number, number][]; potencialMaximo: number };
+  escala: { pontos: [number, number][]; potencialMaximo: number; reforcoBaixaConfianca?: number };
 }
 
 export interface CsvPlayerRow {

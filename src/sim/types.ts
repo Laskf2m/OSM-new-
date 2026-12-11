@@ -83,6 +83,8 @@ export interface Player {
   /** jogador da planilha (true) ou gerado (false) */
   real: boolean;
   injuryProne: number;
+  /** pontos ganhos com treino nesta temporada (há um limite por idade) */
+  seasonGain: number;
   stats: SeasonStats;
   history: SeasonSummary[];
 }
@@ -113,8 +115,91 @@ export interface Club {
   /** escalação: ids dos 11 titulares na ordem dos slots da formação */
   lineup: number[];
   bench: number[];
+  /** caixa (M) */
   cash: number;
+  /** nível do centro de treino 0..5 */
   trainingLevel: number;
+  /** reputação de referência (a reputação atual oscila em torno dela) */
+  baseReputation: number;
+  trainers: Trainer[];
+  finance: ClubFinance;
+  /** dia em que a IA revisou a formação pela última vez */
+  lastTacticsReview: number;
+}
+
+export type TrainerKind = 'ATA' | 'MEI' | 'DEF' | 'GOL' | 'UNI';
+
+export interface Trainer {
+  kind: TrainerKind;
+  playerId: number | null;
+  /** ciclos já cumpridos do treino atual (termina em 1 ciclo) */
+  locked: boolean;
+}
+
+export interface MoneyBook {
+  tv: number;
+  gate: number;
+  sponsor: number;
+  prize: number;
+  sales: number;
+  wages: number;
+  upkeep: number;
+  purchases: number;
+}
+
+export interface ClubFinance {
+  season: MoneyBook;
+  lastSeason: MoneyBook | null;
+}
+
+export interface Listing {
+  playerId: number;
+  clubId: string;
+  price: number;
+  day: number;
+  sale: boolean;
+}
+
+export type OfferStatus = 'pendente' | 'aceita' | 'recusada' | 'contraproposta' | 'cancelada';
+
+export interface Offer {
+  id: number;
+  playerId: number;
+  from: string;
+  to: string;
+  amount: number;
+  counter?: number;
+  status: OfferStatus;
+  day: number;
+  /** dia em que a resposta sai */
+  answerDay: number;
+}
+
+export interface TransferRecord {
+  season: number;
+  date: string;
+  playerId: number;
+  name: string;
+  from: string | null;
+  to: string;
+  fee: number;
+  ovr: number;
+  age: number;
+}
+
+export interface MarketState {
+  listings: Listing[];
+  offers: Offer[];
+  history: TransferRecord[];
+  nextOfferId: number;
+  /** transferências por temporada (contagem) */
+  countBySeason: Record<number, number>;
+}
+
+export interface SeasonArchive {
+  season: number;
+  champions: Record<string, string>;
+  topScorers: Record<string, { playerId: number; name: string; clubId: string | null; goals: number }>;
 }
 
 export type Personality = 'formador' | 'gastador' | 'defensivo' | 'ofensivo' | 'equilibrado';
@@ -193,7 +278,6 @@ export interface SimSettings {
   scoutDays: number;
   noWait: boolean;
   injuries: boolean;
-  marketAlwaysOpen: boolean;
   difficulty: 1 | 2 | 3;
 }
 
@@ -213,8 +297,16 @@ export interface World {
   fixtures: Record<string, Fixture>;
   leagues: LeagueInfo[];
   news: NewsItem[];
+  market: MarketState;
+  archive: SeasonArchive[];
   humanClubId: string | null;
   settings: SimSettings;
+  /** teto de potencial (data/escala.json) */
+  potMax: number;
+  /** referência para o controle de distribuição dos regens: nº de jogadores 85+ e 80+ no início */
+  talentTarget: { over85: number; over80: number };
+  /** razão (atual / alvo) de jogadores 80+ e 85+; > 1 freia a evolução dos bons jogadores, < 1 acelera */
+  talentPressure: { p80: number; p85: number };
 }
 
 export interface LeagueInfo {
