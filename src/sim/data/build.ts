@@ -32,6 +32,18 @@ const strip = <T>(rec: Record<string, T | string>): Record<string, T> => {
   return out;
 };
 
+/** registra nomes e países (necessário ao carregar um save, antes de avançar dias) */
+export function registerRawData(raw: RawData): void {
+  registerNameData(strip<{ nomes: string[]; sobrenomes: string[] }>(raw.nomes) as NamePools, strip<{ iso: string; nomes: string }>(raw.paises) as CountryInfo);
+}
+
+/** código ISO da bandeira de cada nacionalidade */
+export function flagCodes(raw: RawData): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(strip<{ iso: string; nomes: string }>(raw.paises))) out[k] = v.iso;
+  return out;
+}
+
 export interface CreateWorldOptions {
   seed: number;
   humanClubId?: string | null;

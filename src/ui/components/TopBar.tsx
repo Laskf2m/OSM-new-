@@ -1,0 +1,40 @@
+import { useGame } from '../store';
+import { Avatar } from './Avatar';
+import { money, dateLabel, seasonLabel } from '../format';
+
+export function TopBar() {
+  useGame((s) => s.rev);
+  const world = useGame((s) => s.world);
+  const screen = useGame((s) => s.screen);
+  const go = useGame((s) => s.go);
+  const setMenu = useGame((s) => s.setMenu);
+  const live = useGame((s) => s.live);
+  if (!world || !world.humanClubId) return null;
+  const club = world.clubs[world.humanClubId];
+  const mgr = world.managers[club.managerId];
+  const gd = world.calendar[Math.min(world.day, world.calendar.length - 1)];
+  const over = world.day >= world.calendar.length;
+  return (
+    <header className="topbar">
+      {screen !== 'home' && screen !== 'live' && (
+        <button className="back" onClick={() => go('home')} aria-label="Voltar">‹</button>
+      )}
+      <Avatar seed={mgr.avatarSeed} size={42} level={1} />
+      <span className={`pill pill-cash ${club.cash < 0 ? 'neg' : ''}`} title="Caixa do clube">
+        <span className="coin">$</span>{money(club.cash)}
+      </span>
+      <span className="pill pill-date hide-sm">
+        {over ? `Fim da temporada ${seasonLabel(world.season)}` : `${dateLabel(gd.date, true)} · ${seasonLabel(world.season)}`}
+      </span>
+      <span className="spacer" />
+      {live && screen !== 'live' && (
+        <button className="btn green small" onClick={() => go('live')}>Voltar à partida</button>
+      )}
+      <button className="icon-btn" onClick={() => go('competitions')} aria-label="Competições" title="Competições">🏆</button>
+      <button className="icon-btn" onClick={() => go('squad')} aria-label="Elenco" title="Elenco">👕</button>
+      <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Menu">
+        <span className="burger"><i /><i /><i /></span>
+      </button>
+    </header>
+  );
+}

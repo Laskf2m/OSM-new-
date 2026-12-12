@@ -58,8 +58,8 @@ típica do gênero e uma paleta parecida (azul-marinho, dourado, ciano, botões 
     /season               fim de temporada: idade, evolução, aposentadoria, regens, prêmios, acesso/descenso
     /career               manager humano: XP/nível, créditos, diretoria, demissão
     /news                 geração de notícias
-  /worker                 sim.worker.ts (lotes: semana, até a próxima partida, temporada inteira)
-  /persist                saves (IndexedDB), export/import .json, migrações de schema
+  /worker                 (não usado: ver D18; lotes rodam na thread principal em fatias)
+  /persist                saves (IndexedDB), export/import .json, migrações de schema (hoje: src/ui/save.ts)
   /ui                     React: screens/, components/, i18n/, theme/, audio/
 /scripts                  calibrate-matches.ts, simulate-seasons.ts, check-data.ts
 /tests                    vitest
@@ -296,7 +296,7 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 |---|---|---|
 | D1 | Vite + React + TS + Zustand | stack pedida; Zustand evita boilerplate e funciona fora do React |
 | D2 | `World` é JSON puro, mutado in-place pela simulação | desempenho; UI re-renderiza por contador de versão |
-| D3 | Dia único na thread principal; lotes no Worker | simples e rápido; evita duplicar estado o tempo todo |
+| D3 | Dia único na thread principal; lotes no Worker (substituída pela D18) | simples e rápido; evita duplicar estado o tempo todo |
 | D4 | Resultado de partida determinístico por fixture | ao vivo = instantâneo, e reprodutível em testes |
 | D5 | Atributos ATA/DEF/MÉD independentes, overall = atributo da posição | igual à planilha e aos prints |
 | D6 | Valor por fórmula fechada | economia sem inflação em 20+ temporadas |
@@ -311,3 +311,8 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D15 | Mercado sempre aberto, sem janelas | pedido do usuário |
 | D16 | Receita ∝ reputação⁵ + comissão de 10% + gasto da diretoria sobre excedente | caixa estável em 20 temporadas |
 | D17 | Clubes de baixa confiança muito abaixo da mediana da liga ganham até +3 | elencos gerados não ficam fracos demais |
+| D18 | Lotes (semana, até minha partida, temporada) na thread principal, em fatias com `setTimeout` e overlay de progresso | uma temporada leva ~3 s; o Worker exigiria copiar o mundo (3–4 MB) a cada lote |
+| D19 | Até o marco 5, o auxiliar escolhe sozinho os treinados do clube humano a cada dia | o jogador evolui mesmo sem a tela de treino |
+| D20 | Recuperação de condição física no fim do `advanceDay` (e não no começo) | o estado do dia seguinte já é o do jogo: ao vivo e instantâneo partem do mesmo mundo (teste em `tests/ui-helpers.test.ts`) |
+| D21 | Bandeiras do pacote `flag-icons` (SVG, MIT) empacotadas no build | funciona offline, sem imagens externas |
+| D22 | Um único save automático no IndexedDB até o marco 7 (vários slots e exportação depois) | entrega enxuta |

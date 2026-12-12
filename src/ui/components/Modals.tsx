@@ -1,0 +1,131 @@
+import { useGame } from '../store';
+import { Crest } from './Crest';
+import type { World } from '../../sim/types';
+import type { MatchResult } from '../../sim/match/engine';
+import { money, seasonLabel } from '../format';
+
+export function BusyOverlay() {
+  const busy = useGame((s) => s.busy);
+  if (!busy) return null;
+  return (
+    <div className="busy">
+      <div className="box">
+        <h2>{busy.label}…</h2>
+        <div className="progress"><i style={{ width: `${Math.round((busy.done / busy.total) * 100)}%` }} /></div>
+        <p className="muted">{busy.done} de {busy.total} dias de jogo</p>
+      </div>
+    </div>
+  );
+}
+
+function scorers(world: World, res: MatchResult, side: 0 | 1): string {
+  const goals = res.events.filter((e) => (e.k === 'goal' || e.k === 'penalty') && e.s === side);
+  return goals.map((e) => `${world.players[e.p!]?.name.split(' ').slice(-1)[0] ?? '?'} ${e.m}'${e.k === 'penalty' ? ' (p)' : ''}`).join(', ');
+}
+
+export function ScoreLine({ world, fixtureId, res, big }: { world: World; fixtureId: string; res?: MatchResult; big?: boolean }) {
+  const f = world.fixtures[fixtureId];
+  const h = world.clubs[f.home], a = world.clubs[f.away];
+  const human = world.humanClubId;
+  return (
+    <div className={`score-line ${big ? 'big' : ''} ${f.home === human || f.away === human ? 'mine' : ''}`}>
+      <span className="team right ellipsis upper">{h.name}</span>
+      <Crest spec={h.crest} size={big ? 44 : 24} initials={false} />
+      <span className="score">{f.hg} – {f.ag}{f.hp !== undefined ? <small> ({f.hp}–{f.ap} pên.)</small> : null}</span>
+      <Crest spec={a.crest} size={big ? 44 : 24} initials={false} />
+      <span className="team ellipsis upper">{a.name}</span>
+      {big && res && (
+        <div className="scorers"><span>{scorers(world, res, 0)}</span><span>{scorers(world, res, 1)}</span></div>
+      )}
+    </div>
+  );
+}
+
+export function ReportModal() {
+  const report = useGame((s) => s.report);
+  const world = useGame((s) => s.world);
+  const close = useGame((s) => s.closeReport);
+  const openPlayer = useGame((s) => s.openPlayer);
+  if (!report || !world) return null;
+  const human = world.humanClubId;
+  const single = report.myResults.length === 1 && report.days === 1;
+  const motm = single ? world.players[report.myResults[0].result.motm] : null;
+  return (
+    <div className="modal-backdrop" onClick={close}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-head">
+          <h2>{report.myResults.length ? (single ? 'Resultado' : `Seus jogos (${report.myResults.length})`) : report.title}</h2>
+          <button className="close-x" onClick={close}>✕</button>
+        </div>
+        {report.myResults.length === 0 && <p className="muted">{report.days} dia(s) de jogo sem partida do seu time.</p>}
+        {report.myResults.map((r) => <ScoreLine key={r.fixtureId} world={world} fixtureId={r.fixtureId} res={r.result} big={single} />)}
+        {motm && (
+          <p className="motm">⭐ Craque da partida: <button className="link" onClick={() => openPlayer(motm.id)}>{motm.name}</button></p>
+        )}
+        {single && report.leagueToday.length > 1 && (
+          <>
+            <h3 className="sub">Outros jogos da rodada</h3>
+            <div className="results-grid">
+              {report.leagueToday.filter((id) => { const f = world.fixtures[id]; return f.home !== human && f.away !== human; })
+                .map((id) => <ScoreLine key={id} world={world} fixtureId={id} />)}
+            </div>
+          </>
+        )}
+        {report.transfers.length > 0 && (
+          <>
+            <h3 className="sub">Transferências do seu clube</h3>
+            {report.transfers.map((t, i) => <p key={i}>{t.name}: {t.from ? world.clubs[t.from]?.name : 'sem clube'} → {world.clubs[t.to]?.name} ({money(t.fee)})</p>)}
+          </>
+        )}
+        {report.news.length > 0 && (
+          <>
+            <h3 className="sub">Notícias</h3>
+            {report.news.slice(-8).map((n, i) => <p key={i}>{n.text}</p>)}
+          </>
+        )}
+        {report.seasonOver && <p className="gold">A temporada terminou! Veja o resumo na tela inicial.</p>}
+        <div className="modal-foot"><button className="btn green" onClick={close}>Continuar</button></div>
+      </div>
+    </div>
+  );
+}
+
+export function SeasonReportModal() {
+  const rep = useGame((s) => s.seasonReport);
+  const world = useGame((s) => s.world);
+  const close = useGame((s) => s.closeSeasonReport);
+  if (!rep || !world) return null;
+  const champs = Object.entries(rep.end.archive.champions);
+  const stars = rep.end.retired.filter((r) => r.ovr >= 82).slice(0, 8);
+  const ok = rep.position <= rep.objective;
+  return (
+    <div className="modal-backdrop" onClick={close}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-head">
+          <h2>Resumo da temporada {seasonLabel(rep.season)}</h2>
+          <button className="close-x" onClick={close}>✕</button>
+        </div>
+        <p className="big-line">Você terminou em <b className="gold">{rep.position}º</b> · objetivo {rep.objective}º — {ok ? <b className="ok">objetivo cumprido!</b> : <b className="bad">abaixo do objetivo</b>}</p>
+        <h3 className="sub">Campeões</h3>
+        <div className="champs">
+          {champs.map(([comp, clubId]) => {
+            const c = world.clubs[clubId];
+            const name = comp.split('-')[0];
+            const lg = world.leagues.find((l) => l.id === name);
+            return c ? (
+              <div key={comp} className="champ"><Crest spec={c.crest} size={30} initials={false} /><span><small className="muted">{lg?.name ?? comp}</small><br />{c.name}</span></div>
+            ) : null;
+          })}
+        </div>
+        {stars.length > 0 && (
+          <>
+            <h3 className="sub">Aposentadorias</h3>
+            <p>{stars.map((r) => `${r.name} (${r.age} anos)`).join(', ')}</p>
+          </>
+        )}
+        <p className="muted">{rep.end.youth} jovens subiram das categorias de base pelo mundo. O mercado continua aberto.</p>
+        <div className="modal-foot"><button className="btn green" onClick={close}>Vamos lá!</button></div>
+      </div>
+    </div>
+  );
+}

@@ -206,6 +206,11 @@ export class MatchSim {
     return this.sides[side].bench;
   }
 
+  /** tática atual de um lado (cópia) */
+  tacticsOf(side: 0 | 1): Tactics {
+    return { ...this.sides[side].tactics };
+  }
+
   subsLeft(side: 0 | 1): number {
     return this.sides[side].subsLeft;
   }

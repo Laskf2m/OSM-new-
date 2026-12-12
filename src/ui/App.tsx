@@ -1,0 +1,40 @@
+import { useGame } from './store';
+import { TopBar } from './components/TopBar';
+import { SideMenu } from './components/SideMenu';
+import { BusyOverlay, ReportModal, SeasonReportModal } from './components/Modals';
+import { PlayerSheet } from './components/PlayerSheet';
+import { Start } from './screens/Start';
+import { NewGame } from './screens/NewGame';
+import { Home } from './screens/Home';
+import { Squad } from './screens/Squad';
+import { Lineup } from './screens/Lineup';
+import { Competitions } from './screens/Competitions';
+import { LiveMatch } from './screens/LiveMatch';
+import { Soon } from './screens/Soon';
+import { ErrorBoundary } from './components/ErrorBoundary';
+
+export function App() {
+  const screen = useGame((s) => s.screen);
+  const hasWorld = useGame((s) => !!s.world);
+  const inGame = hasWorld && screen !== 'start' && screen !== 'newgame';
+  return (
+    <div className="app">
+      {inGame && <TopBar />}
+      <ErrorBoundary key={screen}>
+      {screen === 'start' && <Start />}
+      {screen === 'newgame' && <NewGame />}
+      {inGame && screen === 'home' && <Home />}
+      {inGame && screen === 'squad' && <Squad />}
+      {inGame && screen === 'lineup' && <Lineup />}
+      {inGame && screen === 'competitions' && <Competitions />}
+      {inGame && screen === 'live' && <LiveMatch />}
+      {inGame && screen === 'soon' && <Soon />}
+      </ErrorBoundary>
+      {inGame && <SideMenu />}
+      {inGame && <PlayerSheet />}
+      {inGame && <ReportModal />}
+      {inGame && <SeasonReportModal />}
+      <BusyOverlay />
+    </div>
+  );
+}

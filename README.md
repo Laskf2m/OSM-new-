@@ -10,9 +10,30 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 | 1 | Arquitetura | ✅ |
 | 2 | Núcleo: dados, motor de partida, calendário, ligas, testes, calibração | ✅ |
 | 3 | IA da CPU + economia (20 temporadas) | ✅ |
-| 4–8 | Interface, treino, mercado, copas, telas extras, polimento | a fazer |
+| 4 | Interface base: início, elenco, escalação/tática, tabela, partida ao vivo, avançar dia | ✅ |
+| 5–8 | Treino e mercado (telas), copas e continentais, diretoria/estádio/patrocínio/saves/PWA, polimento | a fazer |
 
-Ainda **não há tela**: por enquanto o jogo roda pelos scripts abaixo.
+## Como jogar
+
+```bash
+npm install
+npm run dev        # abre o endereço que aparecer (ex.: http://localhost:5173) no navegador
+```
+
+1. **Novo jogo** → escolha a liga e o clube, digite seu nome e toque em **Assumir**.
+2. Na tela inicial: **Avançar dia**, **Até minha partida**, **Avançar semana** ou **Simular até o fim da temporada**.
+   No dia do seu jogo: **Assistir ao vivo** ou **Resultado instantâneo** (os dois dão o mesmo resultado).
+3. **Escalação** (camisa no topo): arraste um jogador para trocar de lugar, ou toque em um e depois em outro.
+   Formação, estilo, pressão, linha, batedores e capitão ficam ao lado. **Escalação automática** monta o melhor time.
+4. **Ao vivo**: velocidade 1x a 8x, pausa automática no intervalo, até 5 substituições e mudança de tática.
+5. O jogo salva sozinho a cada dia (um único save, no próprio navegador). **Continuar** na tela inicial retoma.
+
+Feito para celular deitado (paisagem), também funciona no computador.
+
+**O que ainda não está na interface** (próximos marcos): telas de treino e de mercado (por enquanto o seu
+auxiliar escolhe sozinho quem treina; você ainda não compra nem vende), copas nacionais e continentais,
+diretoria, estádio, patrocínio, médico, imprensa, configurações, vários saves, exportar save e instalar como app.
+Os itens do menu marcados "em breve" são esses.
 
 ## Instalar e rodar
 
@@ -25,7 +46,8 @@ npm run sim:season            # cria o mundo e simula uma temporada inteira das 
 npm run calibrate:matches     # 10.000 partidas: distribuição de placares e vitórias por diferença de overall
 npm run calibrate:world       # 20 temporadas seguidas só com a CPU: campeões, caixa, talentos, transferências
 npm run data:check            # confere a planilha e os arquivos de /data
-npm run dev                   # (a partir do marco 4) abre o jogo no navegador
+npm run dev                   # abre o jogo no navegador
+npm run build                 # gera a versão final em dist/
 ```
 
 ## Editar os dados
@@ -73,7 +95,8 @@ renova o elenco com jovens; o mercado fica aberto o ano todo (sem janelas).
 
 ```
 data/          dados editáveis (ver acima)
-src/sim/       simulação pura em TypeScript (sem React): roda no navegador, no Web Worker e no Node
+src/sim/       simulação pura em TypeScript (sem React): roda no navegador e no Node
+src/ui/        interface React (telas, componentes, estado, save no IndexedDB)
 scripts/       calibração e utilitários (rodam com tsx)
 tests/         testes (Vitest)
 ```

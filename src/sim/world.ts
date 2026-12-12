@@ -58,16 +58,25 @@ function validLineup(world: World, club: Club): boolean {
   return club.lineup.every((id) => set.has(id) && world.players[id] && isAvailable(world.players[id]));
 }
 
-export function simulateFixture(world: World, f: Fixture): MatchResult {
+/** monta a partida de um jogo do calendário (a mesma para o modo ao vivo e o instantâneo) */
+export function createFixtureSim(world: World, f: Fixture): MatchSim {
   const home = world.clubs[f.home];
   const away = world.clubs[f.away];
   const rng = subRng(world.seed, f.id);
-  const sim = new MatchSim(prepareSide(world, home, true), prepareSide(world, away, true), rng, {
+  return new MatchSim(prepareSide(world, home, true), prepareSide(world, away, true), rng, {
     ko: f.ko,
-    referee: 1 + (rng.int(0, 4)),
+    referee: refereeOf(world, f),
     injuries: world.settings.injuries,
   });
-  return sim.run();
+}
+
+/** rigor do árbitro (1–5), fixo por jogo */
+export function refereeOf(world: World, f: Fixture): number {
+  return 1 + subRng(world.seed ^ 0x5eed, f.id).int(0, 4);
+}
+
+export function simulateFixture(world: World, f: Fixture): MatchResult {
+  return createFixtureSim(world, f).run();
 }
 
 /** aplica o resultado: placar, tabela, estatísticas, condição, lesões, suspensões, moral */
@@ -155,7 +164,6 @@ export function passDays(world: World, days: number): void {
 export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
   if (isSeasonOver(world)) return { day: world.day, date: '', results: [], seasonOver: true, ai: { transfers: 0, offersToHuman: 0 }, humanTraining: [] };
   const gd = world.calendar[world.day];
-  if (world.day > 0) passDays(world, daysBetween(world.calendar[world.day - 1].date, gd.date));
   const results: DayReport['results'] = [];
   for (const fid of gd.fixtureIds) {
     const f = world.fixtures[fid];
@@ -179,6 +187,9 @@ export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
   pruneOffers(world);
   world.rng = rng.state();
   world.day++;
+  // recuperação até o próximo dia de jogo (assim o próximo jogo, ao vivo ou não, parte do mesmo estado)
+  const next = world.calendar[world.day];
+  if (next) passDays(world, daysBetween(gd.date, next.date));
   return { day: gd.index, date: gd.date, results, seasonOver: isSeasonOver(world), ai, humanTraining };
 }
 
