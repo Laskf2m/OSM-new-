@@ -13,7 +13,8 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 | 4 | Interface base: início, elenco, escalação/tática, tabela, partida ao vivo, avançar dia | ✅ |
 | 5 | Treino (professores, créditos, universal, centro de treino) e mercado (lista, olheiro, vender, negociações, histórico) | ✅ |
 | 6 | Copas nacionais, Champions (fase de liga), Libertadores, Sul-Americana, Mundial de Clubes, prêmios da temporada | ✅ |
-| 7–8 | Diretoria/estádio/patrocínio/médico/imprensa/configurações/saves/PWA, polimento | a fazer |
+| 7 | Diretoria, estádio, patrocinadores, médico, advogado, analista, sala de imprensa, rivais, configurações, nível do manager, vários saves, exportar/importar, PWA offline | ✅ |
+| 8 | Polimento visual, sons, balanceamento, bugs | a fazer |
 
 ## Como jogar
 
@@ -46,13 +47,40 @@ npm run dev        # abre o endereço que aparecer (ex.: http://localhost:5173) 
    9º–24º playoffs); a Libertadores mostra os 8 grupos (3º colocado vai para a Sul-Americana).
    Jogos de copa caem no meio da semana; os sorteios de cada fase saem sozinhos quando a fase anterior termina.
    Prêmios em dinheiro por fase e título; título de copa dá +3 créditos e continental +5.
-8. O jogo salva sozinho a cada dia (um único save, no próprio navegador). **Continuar** na tela inicial retoma.
+8. **Diretoria** (👔 no menu ou toque no seu avatar): objetivo da temporada (fixado no começo dela), **confiança da
+   diretoria** (vitórias sobem, derrotas descem; no fim da temporada o objetivo e os títulos pesam muito), orçamento
+   para contratações e o balanço do ano. Se a confiança chegar a zero (com pelo menos 8 jogos da liga) ou ficar abaixo
+   de 20% no fim da temporada, você é **demitido** e escolhe entre 4 clubes um pouco menores: o save continua, com
+   seus créditos, nível e títulos. **Nível do manager**: XP por vitória (+10), empate (+4), objetivo (+60) e títulos
+   (+40 a +80); cada nível dá 2 créditos e a cada 4 níveis abre mais 1 vaga de venda (máximo 7).
+9. **Estádio**: capacidade, público e renda por jogo; **preço do ingresso** (−50% a +50%: mais caro rende mais por
+   torcedor, mas enche menos) e **ampliação** (+5.000 lugares por obra, até 6 obras; a manutenção sobe junto).
+10. **Patrocinadores**: 3 propostas por temporada (valor garantido, por vitória ou por objetivo, contratos de 1 a 3
+    temporadas). Sem contrato, entram só patrocínios pontuais (85% do normal).
+11. **Médico**: lesionados com tempo de volta, **tratamento intensivo** (2 créditos, corta a lesão pela metade, uma
+    vez por lesão), condição física e risco de lesão de cada um, **fisioterapia** no elenco (1 crédito, +15% de
+    condição, uma vez por dia). **Advogado**: uma vez por temporada, anula a suspensão de um jogador.
+12. **Analista de dados**: próximo adversário (setores comparados com o seu time, esquema, estilo, forma, jogadores-chave
+    e dicas) e os números do seu time. **Sala de imprensa**: notícias com filtros, Time da Rodada da sua liga, rumores
+    do mercado e as maiores transferências. **Rivais**: os managers da sua liga e seus confrontos com eles.
+13. **Configurações** (⚙️ no menu): treinos por dia (1x, 2x, 3x), duração do olheiro (0 a 3 dias), modo sem esperas,
+    dificuldade (quanto a diretoria cobra), lesões liga/desliga, velocidade inicial da partida ao vivo e pausa no
+    intervalo. O mercado fica sempre aberto (sem janelas) e o idioma é português.
+14. **Saves**: o jogo salva sozinho a cada dia, no próprio navegador. Dá para ter **até 3 jogos**; a tela inicial
+    mostra todos (continuar, carregar, exportar, apagar). **Exportar** baixa um arquivo `.json` (também nas
+    Configurações); **Importar save** na tela inicial abre um arquivo exportado.
+15. **Instalar como app** (PWA): abra o jogo no navegador do celular (Chrome: menu ⋮ → "Instalar app" ou "Adicionar à
+    tela inicial"; iPhone/Safari: compartilhar → "Adicionar à Tela de Início"). Depois da primeira visita o jogo abre
+    **sem internet**.
 
 Feito para celular deitado (paisagem), também funciona no computador.
 
-**O que ainda não está na interface** (próximos marcos): diretoria, estádio, patrocínio, médico, imprensa,
-configurações (treinos por dia, dias do olheiro, modo sem esperas), vários saves, exportar save e instalar como app.
-Os itens do menu marcados "em breve" são esses.
+Para jogar no celular, o jogo precisa estar publicado num endereço (por exemplo GitHub Pages, Netlify ou Vercel,
+com a pasta `dist/` gerada por `npm run build`); a versão final usa caminhos relativos e funciona em subpasta.
+
+**Ficou para depois (versão enxuta do marco 7):** só o humano pode ser demitido (técnicos da CPU não trocam de
+clube); propostas de emprego só aparecem quando você é demitido; o idioma é só português; a pausa do jogo enquanto
+você escolhe um novo clube vale para os botões de avançar (o jogo não avança até você escolher).
 
 **Ficou para depois (versão enxuta do marco 6):** não há acesso e descenso (as ligas são fixas, sem 2ª divisão);
 não há Europa League, Conference League nem Supercopas; os 3 convidados do Mundial (Al-Hilal, Monterrey e Al Ahly)

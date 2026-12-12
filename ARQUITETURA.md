@@ -255,18 +255,20 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 
 - **Novo jogo**: escolho liga → clube; nome do manager; seed (aleatória ou digitada); dificuldade (afeta
   dureza da CPU e expectativa da diretoria).
-- **Diretoria**: objetivo = posição esperada pela força do elenco na liga (±1) + objetivo de copa; confiança
-  0–100 atualizada por resultado vs expectativa; abaixo de 15 → demissão → escolho entre ofertas de clubes
-  (geralmente menores) ou qualquer clube vago; o save continua.
+- **Diretoria** (implementado no marco 7, ver D39–D41): objetivo = posição esperada pela força do elenco na liga,
+  fixado no início da temporada; confiança 0–100 por resultado, distância do objetivo e títulos; com 0 (após 8
+  jogos) ou abaixo de 20 no fim da temporada → demissão → escolho entre 4 clubes menores; o save continua.
+  A dificuldade das Configurações muda o quanto a confiança sobe e desce.
 - **Telas**: Home, Elenco, Ficha do jogador, Escalação/Táticas (arrastar e soltar com pointer events — funciona
   no toque), Treino, Mercado (5 abas), Competições (tabelas, artilharia, chaves, calendário), Partida ao vivo,
   Diretoria, Estádio, Patrocinadores, Médico, Analista, Sala de imprensa, Advogado (reduz 1 suspensão por
   temporada), Rivais (outros managers, histórico de confrontos), Configurações, Saves.
 - **Layout**: landscape-first (barra superior fixa, conteúdo em grid), responsivo de celular deitado a desktop;
   em retrato funciona, mas não é prioridade.
-- **i18n**: `t('chave')` com dicionário `pt-BR` (único idioma no início).
-- **Saves**: IndexedDB com vários slots `{id, meta (clube, temporada, dia, data real), world comprimido}`;
-  autosave após cada avanço; exportar/importar `.json`; `schemaVersion` + migrações.
+- **Idioma**: textos em português direto no código (único idioma; dicionário fica para quando houver outro).
+- **Saves**: IndexedDB com até 3 slots `{id, meta (clube, manager, temporada, dia, data), json do mundo}`;
+  autosave após cada avanço; exportar/importar `.json` validado; campos novos entram na hora em saves antigos
+  (`ensureCareer`, `ensureBoard`).
 
 ## 10. Testes
 
@@ -285,7 +287,7 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 4. UI base: home, elenco, escalação/táticas, tabelas, partida ao vivo, avançar dia. ✅
 5. Treino e Mercado completos. ✅
 6. Copas e continentais, Mundial, fim de temporada (idade, regens, prêmios). ✅ (acesso/descenso ficou para depois: D29)
-7. Diretoria, Estádio, Patrocinadores, Médico, Analista, Imprensa, Configurações, saves, PWA.
+7. Diretoria, Estádio, Patrocinadores, Médico, Analista, Imprensa, Configurações, saves, PWA. ✅
 8. Polimento visual, sons, balanceamento, bugs.
 
 Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o restante no README.
@@ -331,3 +333,13 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D35 | Mata-mata em ida e volta com agregado e pênaltis direto no jogo de volta (sem gol fora e sem prorrogação); finais em jogo único e campo neutro | simples e o motor já decide nos pênaltis |
 | D36 | Prêmios em dinheiro por fase em `src/sim/competition/prizes.ts` (copas proporcionais ao `dinheiro` da liga) | calibrado com `calibrate:world` (caixa continua estável) |
 | D37 | Prêmios individuais (Bola de Ouro, Chuteira de Ouro, Revelação, Time do Ano 4-3-3) calculados no fim da temporada e guardados em `SeasonArchive.awards` | histórico na tela de campeões |
+| D38 | Gestão do clube do humano em `src/sim/career/club.ts` (diretoria, demissão, estádio, patrocínio, médico, advogado, xp) e estado em `World.career` (`board`, `sponsor`, `xp`, `level`, `jobs`) | tudo puro e testável (`tests/clube.test.ts`); saves antigos ganham os campos na hora |
+| D39 | Objetivo da diretoria fixado no começo da temporada (`board.objective`); `boardObjective` devolve o fixo para o humano | contratar no meio do ano não muda a meta |
+| D40 | Confiança 0–100: ±3 por jogo (multiplicada pela dificuldade), penalidade extra se muito abaixo do objetivo, peso grande no fim da temporada; demissão com 0 (após 8 jogos) ou < 20 no fim da temporada | cobrança perceptível sem demitir por uma derrota |
+| D41 | Demitido: 4 propostas de clubes com liga e reputação 3 a 25 abaixo; o humano troca de lugar com o técnico do clube escolhido | o save continua e nenhum clube fica sem técnico |
+| D42 | Patrocínio do humano: contrato escolhido entre 3 (fixo, por vitória, por objetivo) ou 85% do valor padrão sem contrato; a CPU segue com o valor padrão | escolha com troca de risco sem mexer na economia da CPU (calibração igual) |
+| D43 | Preço do ingresso (−5..+5) muda receita por torcedor (±10% por passo) e ocupação (∓7% por passo); ampliação +5.000 lugares por obra | decisão simples com ponto ótimo que depende da reputação |
+| D44 | Até 3 saves no IndexedDB (cada jogo no seu slot), exportar/importar `.json` com validação; preferências da interface no localStorage | pedido da especificação |
+| D45 | PWA com manifest, ícones próprios e service worker gerado no build (plugin em `vite.config.ts`) que guarda todos os arquivos; `base: './'` | funciona offline e em qualquer subpasta, sem dependência nova |
+| D46 | `?debug` na URL expõe o estado em `window.__mse` (só para testes de navegador) | permite testar a demissão e outros estados raros |
+
