@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#15171c">
+<meta name="description" content="Garagem Tycoon: compre carros usados, reforme, venda com lucro e monte a coleção dos sonhos. Funciona sem internet.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Garagem Tycoon">
+<title>Garagem Tycoon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171c'/%3E%3Cpath d='M8 30 32 12l24 18v24H8z' fill='%23ff8a1f'/%3E%3Crect x='16' y='32' width='32' height='22' fill='%2315171c'/%3E%3Cpath d='M18 46l3-7h22l3 7v5H18z' fill='%23ffd29a'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#121418;--card:#1c1f26;--card2:#252a33;--line:#2f3540;--tx:#e9edf2;--mut:#8d97a5;--acc:#ff8a1f;--acc2:#ffb15c;--ok:#3ecf7a;--bad:#ff5c5c;--warn:#ffc531;--blue:#3b9eff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.35}
+body{overscroll-behavior-y:none;-webkit-user-select:none;user-select:none}
+body.noscroll{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-size:19px;margin:0}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:6px 0}
+#app{max-width:520px;margin:0 auto;min-height:100vh;position:relative}
+/* topo */
+#top{position:sticky;top:0;z-index:20;background:linear-gradient(#1b1e25,#16181d);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
+.tb1{display:flex;align-items:center;gap:8px}
+.money{font-size:19px;font-weight:800;flex:1;white-space:nowrap;transition:transform .2s}
+.money.neg{color:var(--bad)}
+.money.up{animation:pop .5s}.money.down{animation:shake .4s}
+@keyframes pop{40%{transform:scale(1.12);color:var(--ok)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.icon-btn{background:var(--card2);border:1px solid var(--line);border-radius:10px;width:36px;height:34px;font-size:17px;display:flex;align-items:center;justify-content:center}
+.tb2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.gname{flex:1;font-size:13px;color:var(--mut);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* navegação */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:#16191e;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:30}
+#nav button{flex:1;background:none;border:0;color:var(--mut);padding:7px 0 6px;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+#nav .ic{font-size:22px;filter:grayscale(1);opacity:.6;line-height:1.15}
+#nav button.on{color:var(--acc)}
+#nav button.on .ic{filter:none;opacity:1}
+#nav .bdg{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:999px;font-size:10px;min-width:17px;height:17px;line-height:17px;padding:0 4px;font-weight:800}
+#nav .bdg.ok{background:var(--ok);color:#06210f}
+#nav .bdg.gold{background:#ffb224;color:#2b1a00}
+main{padding:12px 12px calc(78px + env(safe-area-inset-bottom))}
+/* cartões e botões */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card.tap{cursor:pointer}
+.card.tap:active{transform:scale(.99)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+.mut{color:var(--mut)}
+.small{font-size:12.5px}
+.tiny{font-size:11px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.acc{color:var(--acc)}
+.row{display:flex;align-items:center;gap:8px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:40px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:active{filter:brightness(1.25)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1d1003}
+.btn.okb{background:#1f7a46;border-color:#2a9c5b;color:#fff}
+.btn.dng{background:#5a1f22;border-color:#83302f;color:#ffd5d5}
+.btn.sm{min-height:32px;padding:5px 10px;font-size:13px;border-radius:9px}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.42;filter:grayscale(.6)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns .btn{flex:1}
+.btn .sub{display:block;font-size:11px;font-weight:600;opacity:.8}
+.btn.col{flex-direction:column;gap:0;line-height:1.15}
+.rar{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:6px;padding:1px 5px;vertical-align:2px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--card2);border:1px solid var(--line)}
+.ttl{font-size:16px;font-weight:800}
+/* carro */
+.carbox{background:radial-gradient(ellipse at 50% 85%,#2b313b 0,#1a1d23 70%);border-radius:10px;padding:6px 6px 2px;margin:-2px 0 8px}
+svg.car{display:block;width:100%;height:auto}
+.carbox.big{padding:14px 10px 4px}
+/* peças */
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 2px}
+.pc{text-align:center;font-size:11px;color:var(--mut)}
+.pc .pi{font-size:15px;display:block}
+.pc b{display:block;font-size:13px;margin-top:2px}
+.bar{height:6px;background:#2a2f38;border-radius:4px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;border-radius:4px}
+.plist .prow{border-top:1px solid var(--line);padding:10px 0}
+.prow .pname{width:96px;font-weight:700}
+.prow .pv{width:34px;text-align:right;font-weight:800}
+.ropts{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.ropt{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;display:flex;align-items:center;gap:10px}
+.ropt .ri{font-size:22px}
+.ropt .why{color:var(--warn);font-size:11.5px}
+.jobbar{background:#2b2316;border:1px solid #5b4420;color:#ffd79a;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;margin:6px 0}
+/* ofertas */
+.offer.barn{border-color:#c9902c;box-shadow:0 0 0 1px #c9902c55,0 0 18px #ffb22433;background:linear-gradient(#262016,#1c1f26 50%)}
+.barnTag{display:inline-block;background:#ffb224;color:#2b1a00;font-weight:900;font-size:11.5px;letter-spacing:.5px;border-radius:7px;padding:3px 8px;margin-bottom:8px}
+.insp{font-size:12.5px;margin-top:8px;padding:7px 9px;border-radius:9px;background:var(--card2)}
+.insp.okc{background:#123222;color:#9be8bd}
+.insp.bdc{background:#3a1d1d;color:#ffc0c0}
+.price{font-size:20px;font-weight:900}
+.strike{text-decoration:line-through;color:var(--mut);font-size:13px;font-weight:600;margin-right:6px}
+.trends{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 -12px 10px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+.trends::-webkit-scrollbar{display:none}
+.trends .chip{font-size:12px}
+/* garagem */
+.slot-empty{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.stat{background:var(--card2);border-radius:10px;padding:8px 10px}
+.stat .l{font-size:11.5px;color:var(--mut)}
+.stat .v{font-size:16px;font-weight:800}
+.infobar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* compradores */
+.av{width:46px;height:46px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;border:2px solid var(--c,var(--line))}
+.wish{background:var(--card2);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13.5px}
+.mini{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.mini .msvg{width:92px;flex:none}
+/* coleção */
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.alb{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:11px;position:relative}
+.alb .st{position:absolute;top:4px;right:6px;font-size:12px}
+.alb.has{border-color:var(--c)}
+.dream{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.dream .alb{padding:4px}
+.meta{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.meta .mi{font-size:22px;width:30px;text-align:center}
+.meta.done{opacity:.6}
+/* melhorias */
+.upg .ui{font-size:30px;width:44px;text-align:center}
+.lvl{display:flex;gap:3px;margin-top:4px}
+.lvl i{height:6px;flex:1;border-radius:3px;background:#2e343e}
+.lvl i.f{background:var(--acc)}
+/* folha (modal) */
+#sheetWrap{position:fixed;inset:0;z-index:50}
+#sheetWrap.hidden{display:none}
+#sheetBg{position:absolute;inset:0;background:#000a;animation:fade .2s}
+#sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:#1a1d23;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:6px 14px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease-out;-webkit-overflow-scrolling:touch}
+@keyframes up{from{transform:translate(-50%,40px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+.grab{width:40px;height:5px;border-radius:3px;background:#3a414d;margin:4px auto 8px}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;position:sticky;top:-6px;background:#1a1d23;padding:4px 0;z-index:2}
+.shd h3{margin:0;font-size:17px}
+.xbtn{background:var(--card2);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px;flex:none}
+.rng{width:100%;margin:14px 0 6px;accent-color:var(--acc);height:28px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.cbtn{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.big-n{font-size:30px;font-weight:900;text-align:center;margin-top:6px}
+.quote{background:var(--card2);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.rep-line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rep-line:last-child{border-bottom:0}
+.center{text-align:center}
+.hero{font-size:46px;text-align:center;margin:4px 0}
+.list li{margin:6px 0}
+.list{padding-left:20px;margin:6px 0}
+/* toasts */
+#toasts{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 92px);width:calc(100% - 24px);max-width:496px;z-index:60;pointer-events:none;display:flex;flex-direction:column;gap:6px}
+.toast{background:#262b34;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;box-shadow:0 6px 20px #0008;animation:tin .25s}
+.toast.bad{border-left-color:var(--bad)}.toast.good{border-left-color:var(--ok)}
+.toast.out{opacity:0;transform:translateY(-6px);transition:.3s}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.empty .e{font-size:42px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.tgl{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+</div>
+<div id="sheetWrap" class="hidden"><div id="sheetBg" data-a="close"></div><div id="sheet"></div></div>
+<div id="toasts"></div>
+<input type="file" id="impFile" accept=".json,application/json,text/plain" style="display:none">
+<script>
+'use strict';
+/* =====================================================================
+   GARAGEM TYCOON — jogo completo em um único arquivo, sem bibliotecas.
+   Salva no próprio aparelho (localStorage) e funciona sem internet.
+   ===================================================================== */
+
+// ---------- utilidades ----------
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.random() * (b - a);
+const RI = (a, b) => Math.floor(R(a, b + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = n => (n < 0 ? '−R$ ' : 'R$ ') + Math.abs(Math.round(n)).toLocaleString('pt-BR');
+const fmtK = n => {
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (a >= 1e6) return s + 'R$ ' + (a / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' mi';
+  if (a >= 1e4) return s + 'R$ ' + (a / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil';
+  return fmt(n);
+};
+const num = n => Math.round(n).toLocaleString('pt-BR');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const roundP = v => { const st = v < 20000 ? 100 : v < 200000 ? 500 : 1000; return Math.max(st, Math.round(v / st) * st); };
+const rp10 = v => Math.max(10, Math.round(v / 10) * 10);
+const wpick = w => { const t = w.reduce((a, b) => a + b, 0); let r = Math.random() * t; for (let i = 0; i < w.length; i++) { if ((r -= w[i]) < 0) return i; } return w.length - 1; };
+const wkey = o => { const k = Object.keys(o); return k[wpick(k.map(x => o[x]))]; };
+const srand = seed => { let s = (seed * 9301 + 49297) % 233280 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+const YEAR = 2026;
+
+// ---------- dados do jogo ----------
+const PARTS = [
+  { k: 'motor', n: 'Motor', i: '⚙️', w: .30, rate: 36, d: [2, 3] },
+  { k: 'lataria', n: 'Lataria', i: '🚘', w: .25, rate: 30, d: [2, 3] },
+  { k: 'pintura', n: 'Pintura', i: '🎨', w: .17, rate: 21, d: [1, 2] },
+  { k: 'interior', n: 'Interior', i: '💺', w: .15, rate: 18, d: [1, 2] },
+  { k: 'pneus', n: 'Pneus', i: '🛞', w: .13, rate: 9, d: [1, 1] },
+];
+const PT = Object.fromEntries(PARTS.map(p => [p.k, p]));
+const RAR = [
+  { n: 'Comum', c: '#a3adba' }, { n: 'Incomum', c: '#4cc38a' }, { n: 'Raro', c: '#3b9eff' },
+  { n: 'Épico', c: '#b57bff' }, { n: 'Lendário', c: '#ffb224' },
+];
+const CATS = {
+  popular: { n: 'Popular', pl: 'Populares', i: '🚙' },
+  util: { n: 'Utilitário', pl: 'Utilitários', i: '🛻' },
+  classico: { n: 'Clássico', pl: 'Clássicos', i: '🏁' },
+  esportivo: { n: 'Esportivo', pl: 'Esportivos', i: '🏎️' },
+  luxo: { n: 'Luxo', pl: 'Luxo', i: '💎' },
+};
+// marcas e modelos fictícios
+const MODELS = [
+  ['pardal', 'Tupã', 'Pardal', 'hatch', 'popular', 0, 22000, [1990, 2012]],
+  ['sabia', 'Ipê', 'Sabiá', 'hatch', 'popular', 0, 26000, [1996, 2016]],
+  ['lida', 'Condor', 'Lida', 'sedan', 'popular', 0, 28000, [1988, 2008]],
+  ['grauna', 'Tupã', 'Graúna', 'sedan', 'popular', 0, 36000, [2001, 2018]],
+  ['boi', 'Marajó', 'Boi', 'pickup', 'util', 0, 34000, [1985, 2010]],
+  ['kombina', 'Aurora', 'Kombina', 'van', 'util', 0, 30000, [1975, 2005]],
+  ['brisa', 'Condor', 'Brisa GT', 'coupe', 'esportivo', 1, 55000, [1985, 2000]],
+  ['jacare', 'Ipê', 'Jacaré 4x4', 'suv', 'util', 1, 62000, [1990, 2012]],
+  ['lince', 'Vettore', 'Lince', 'hatch', 'esportivo', 1, 58000, [1992, 2006]],
+  ['touro', 'Marajó', 'Touro V8', 'pickup', 'util', 1, 72000, [1978, 1998]],
+  ['estrela', 'Aurora', 'Estrela', 'classic', 'classico', 1, 66000, [1968, 1982]],
+  ['barao', 'Kessler', 'Barão', 'sedan', 'luxo', 1, 60000, [1982, 1996]],
+  ['furia', 'Vettore', 'Fúria', 'sport', 'esportivo', 2, 140000, [1988, 2002]],
+  ['trovao', 'Condor', 'Trovão SS', 'coupe', 'classico', 2, 165000, [1971, 1980]],
+  ['falke', 'Kessler', 'Falke', 'coupe', 'classico', 2, 185000, [1965, 1979]],
+  ['spyder', 'Ruggi', 'Spyder', 'roadster', 'esportivo', 2, 210000, [1970, 1985]],
+  ['bandido', 'Halcón', 'Bandido', 'coupe', 'classico', 2, 190000, [1968, 1976]],
+  ['onca', 'Ipê', 'Onça Rally', 'hatch', 'esportivo', 2, 150000, [1987, 1995]],
+  ['tempesta', 'Ruggi', 'Tempesta', 'super', 'esportivo', 3, 480000, [1985, 1995]],
+  ['sturm', 'Kessler', 'Sturm RS', 'sport', 'esportivo', 3, 520000, [1973, 1989]],
+  ['orion', 'Stellar', 'Órion', 'super', 'luxo', 3, 600000, [1990, 1998]],
+  ['serpente', 'Halcón', 'Serpente', 'roadster', 'classico', 3, 650000, [1965, 1968]],
+  ['imperatriz', 'Aurora', 'Imperatriz', 'classic', 'luxo', 3, 420000, [1955, 1965]],
+  ['tupinamba', 'Condor', 'Tupinambá Protótipo', 'sport', 'esportivo', 4, 1500000, [1969, 1971]],
+  ['leggenda', 'Vettore', 'Leggenda', 'super', 'esportivo', 4, 1800000, [1987, 1992]],
+  ['nebula', 'Stellar', 'Nébula', 'super', 'luxo', 4, 2500000, [1992, 1994]],
+  ['veloce', 'Ruggi', 'Veloce 250', 'racer', 'classico', 4, 3200000, [1957, 1962]],
+  ['blitz', 'Kessler', 'Blitz W5', 'racer', 'classico', 4, 4000000, [1954, 1956]],
+].map(a => ({ id: a[0], brand: a[1], name: a[2], shape: a[3], cat: a[4], rar: a[5], base: a[6], years: a[7] }));
+const M = Object.fromEntries(MODELS.map(m => [m.id, m]));
+const mname = id => M[id].brand + ' ' + M[id].name;
+
+const DEFECTS = [
+  { k: 'cabecote', part: 'motor', amt: [20, 35], txt: 'Junta do cabeçote queimada' },
+  { k: 'cambio', part: 'motor', amt: [12, 22], txt: 'Câmbio patinando' },
+  { k: 'ferrugem', part: 'lataria', amt: [18, 32], txt: 'Ferrugem escondida debaixo da massa' },
+  { k: 'batida', part: 'lataria', amt: [12, 22], txt: 'Batida mal consertada no chassi' },
+  { k: 'massa', part: 'pintura', amt: [15, 28], txt: 'Repintura por cima de massa plástica' },
+  { k: 'mofo', part: 'interior', amt: [15, 28], txt: 'Infiltração e mofo no estofado' },
+  { k: 'bolha', part: 'pneus', amt: [15, 30], txt: 'Pneus ressecados, com bolha por dentro' },
+  { k: 'km', part: 'km', amt: [60000, 150000], txt: 'Hodômetro adulterado' },
+  { k: 'docs', part: 'docs', amt: [0, 0], txt: 'Multas e documentação atrasada' },
+];
+const COLORS = ['#c0392b', '#2e86de', '#27ae60', '#f1c40f', '#ecf0f1', '#34495e', '#8e44ad', '#e67e22', '#95a5a6', '#16a085', '#d35400', '#b33939', '#f8efba', '#1e272e', '#0a3d62', '#6ab04c'];
+const BARN_COLORS = ['#7d6b55', '#6b7b6b', '#8a5a44', '#5d6d7e', '#a39371', '#6e4f3a'];
+const SELLERS = ['Seu Zé', 'Dona Cida', 'Tio Juca', 'Marcão', 'Dona Lurdes', 'Seu Benedito', 'Rafa', 'Paulinho do Posto', 'Cléber', 'Dona Neusa', 'Jéssica', 'Tonhão', 'Seu Valdir', 'Fabinho', 'Dona Zuleide', 'Gringo'];
+const BARN_SELLERS = ['Viúva do Seu Arlindo', 'Sítio do Seu Olavo', 'Herdeiros da Dona Fia', 'Fazenda Boa Vista', 'Seu Nestor (92 anos)', 'Galpão abandonado em Itu'];
+const NAMES = ['Carlos', 'Ana', 'Bruno', 'Juliana', 'Rodrigo', 'Patrícia', 'Diego', 'Camila', 'Thiago', 'Fernanda', 'Gustavo', 'Larissa', 'Marcelo', 'Renata', 'Felipe', 'Bianca', 'Leandro', 'Aline', 'Vinícius', 'Priscila', 'Otávio', 'Sônia', 'Henrique', 'Beatriz'];
+const AVAS = ['👨', '👩', '🧔', '👴', '👵', '🧑‍💼', '👨‍🦰', '👩‍🦱', '👨‍🦳', '👩‍🦰', '🧑', '🤠', '🕵️', '👷'];
+const BTYPES = {
+  comum: { n: 'Comprador', c: '#a3adba', mult: [.96, 1.1], minC: [40, 62] },
+  entusiasta: { n: 'Entusiasta', c: '#3b9eff', mult: [1.06, 1.24], minC: [68, 84] },
+  colecionador: { n: 'Colecionador', c: '#ffb224', mult: [1.18, 1.42], minC: [82, 94] },
+  pechincheiro: { n: 'Pechincheiro', c: '#ff7a59', mult: [.72, .86], minC: [0, 0] },
+  lojista: { n: 'Lojista', c: '#4cc38a', mult: [.8, .93], minC: [25, 45] },
+};
+const SLOTS = [2, 3, 4, 5, 6, 8, 10], COLS = [1, 2, 4, 6, 9, 12], INSP = [200, 120, 60, 0];
+const UPG = [
+  { k: 'vagas', n: 'Vagas na garagem', i: '🅿️', cost: [15000, 35000, 70000, 130000, 250000, 450000], day: 40,
+    eff: l => `Vagas: ${SLOTS[l]} → <b>${SLOTS[l + 1]}</b>` },
+  { k: 'mec', n: 'Mecânicos', i: '👨‍🔧', cost: [20000, 60000, 150000], day: 120,
+    eff: l => `Serviços ao mesmo tempo: ${l + 1} → <b>${l + 2}</b>` },
+  { k: 'ferr', n: 'Ferramentas', i: '🧰', cost: [8000, 25000, 60000, 140000], day: 0,
+    eff: l => (l === 0 ? '<b>Libera a restauração completa (até 100)</b>. ' : '') + `Reparo até ${80 + 5 * l} → <b>${85 + 5 * l}</b>; serviços <b>${8 * (l + 1)}%</b> mais baratos; gambiarra melhor` },
+  { k: 'elev', n: 'Elevador hidráulico', i: '🏗️', cost: [30000, 90000], day: 0,
+    eff: l => `Serviços <b>${l + 1} dia${l ? 's' : ''}</b> mais rápidos (mínimo 1 dia)` },
+  { k: 'cabine', n: 'Cabine de pintura', i: '🖌️', cost: [18000, 70000], day: 0,
+    eff: l => l === 0 ? '<b>Libera a restauração completa da pintura</b>' : 'Pintura <b>30% mais barata</b>' },
+  { k: 'insp', n: 'Inspetor próprio', i: '🔍', cost: [5000, 15000, 40000], day: 0,
+    eff: l => `Inspeção: ${fmt(INSP[l])} → <b>${INSP[l + 1] ? fmt(INSP[l + 1]) : 'grátis'}</b>` },
+  { k: 'mkt', n: 'Marketing', i: '📣', cost: [6000, 18000, 45000, 100000], day: 30,
+    eff: () => 'Mais <b>1 comprador por dia</b>, mais colecionadores e <b>+3%</b> nas propostas' },
+  { k: 'rede', n: 'Rede de contatos', i: '📇', cost: [12000, 40000, 120000], day: 0,
+    eff: l => `Ofertas por dia: ${4 + l} → <b>${5 + l}</b>; mais carros raros e achados de celeiro` },
+  { k: 'salao', n: 'Salão de exposição', i: '🏛️', cost: [25000, 60000, 150000, 350000, 800000], day: 60,
+    eff: l => `Vagas na coleção: ${COLS[l]} → <b>${COLS[l + 1]}</b>; visitação <b>+20%</b>` },
+];
+const GNAMES = [[0, '🏚️ Garagem Velha'], [3, '🏠 Garagem do Bairro'], [8, '🔧 Oficina Respeitada'], [14, '🏢 Auto Center'], [21, '🏆 Restauradora de Elite'], [28, '👑 Império Automotivo']];
+const METAS = [
+  { k: 'first', i: '🥇', n: 'Primeira joia', d: 'Coloque 1 carro na coleção', chk: c => c.length >= 1, rw: 2000, rep: 2 },
+  { k: 'pop', i: '🇧🇷', n: 'Raiz', d: '3 populares diferentes na coleção', chk: c => distinct(c, m => m.cat === 'popular') >= 3, rw: 8000, rep: 3 },
+  { k: 'util', i: '🛻', n: 'Força bruta', d: '2 utilitários diferentes na coleção', chk: c => distinct(c, m => m.cat === 'util') >= 2, rw: 12000, rep: 3 },
+  { k: 'perf', i: '💯', n: 'Impecável', d: '1 carro com todas as peças em 100', chk: c => c.some(x => PARTS.every(p => x.p[p.k] >= 100)), rw: 15000, rep: 4 },
+  { k: 'cls', i: '🏁', n: 'Era de ouro', d: '3 clássicos diferentes na coleção', chk: c => distinct(c, m => m.cat === 'classico') >= 3, rw: 60000, rep: 5 },
+  { k: 'esp', i: '🏎️', n: 'Adrenalina', d: '3 esportivos diferentes na coleção', chk: c => distinct(c, m => m.cat === 'esportivo') >= 3, rw: 60000, rep: 5 },
+  { k: 'rare', i: '💎', n: 'Garimpeiro', d: '3 carros raros ou melhores na coleção', chk: c => distinct(c, m => m.rar >= 2) >= 3, rw: 80000, rep: 6 },
+  { k: 'epic', i: '🔮', n: 'Peças de museu', d: '2 carros épicos diferentes na coleção', chk: c => distinct(c, m => m.rar === 3) >= 2, rw: 200000, rep: 8 },
+  { k: 'leg', i: '🌟', n: 'Lenda viva', d: '1 carro lendário na coleção', chk: c => distinct(c, m => m.rar === 4) >= 1, rw: 300000, rep: 10 },
+  { k: 'dream', i: '👑', n: 'Coleção dos sonhos', d: 'Os 5 lendários na coleção', chk: c => distinct(c, m => m.rar === 4) >= 5, rw: 2000000, rep: 20 },
+];
+function distinct(col, f) { return new Set(col.filter(c => f(M[c.m])).map(c => c.m)).size; }
+
+// ---------- formas dos carros (vista lateral, frente à esquerda) ----------
+const SHAPES = {
+  sedan: { b: 'M10,58 L10,46 Q12,40 24,39 L52,37 L72,22 Q76,20 84,20 L124,20 Q130,20 136,26 L150,37 L180,39 Q190,40 190,48 L190,58 Z', w: 'M76,24 L102,24 L102,36 L58,37 Z M106,24 L124,24 Q128,24 132,28 L142,36 L106,36 Z', wh: [46, 154], fl: [11, 43], tl: [186, 43] },
+  hatch: { b: 'M12,58 L12,46 Q14,40 26,39 L50,37 L70,21 Q74,18 82,18 L156,18 Q164,18 168,26 L178,40 Q186,42 186,50 L186,58 Z', w: 'M74,22 L106,22 L106,36 L56,37 Z M110,22 L154,22 Q160,22 163,28 L170,36 L110,36 Z', wh: [46, 152], fl: [13, 44], tl: [182, 44] },
+  coupe: { b: 'M8,58 L8,48 Q10,42 22,41 L60,38 L84,24 Q90,22 98,22 L124,22 Q132,22 140,30 L150,38 L184,40 Q192,42 192,50 L192,58 Z', w: 'M88,26 L110,26 L110,37 L66,38 Z M114,26 L124,26 Q130,26 136,31 L142,37 L114,37 Z', wh: [46, 156], fl: [9, 45], tl: [188, 45] },
+  sport: { b: 'M8,58 L8,50 Q10,45 20,44 L66,41 L94,27 Q100,25 108,25 L132,26 Q142,27 152,35 L188,41 Q194,43 194,51 L194,58 Z', w: 'M98,29 L130,29 Q140,30 148,37 L76,41 Z', wh: [46, 158], fl: [9, 47], tl: [190, 46] },
+  super: { b: 'M6,58 L6,52 Q8,48 20,47 L72,43 L104,31 Q110,29 118,29 L138,30 Q150,31 160,39 L192,45 Q196,47 196,53 L196,58 Z', w: 'M108,33 L136,33 Q146,34 154,41 L84,43 Z', wh: [46, 160], r: 11, fl: [7, 50], tl: [192, 49] },
+  roadster: { b: 'M8,58 L8,46 Q10,40 24,39 L150,37 Q176,37 190,45 L192,58 Z', w: 'M90,29 L98,28 L94,37 L84,37 Z M118,37 Q118,31 125,31 Q131,31 131,37 Z', wh: [46, 156], fl: [9, 44], tl: [188, 47] },
+  classic: { b: 'M6,58 L6,48 Q8,40 26,38 Q40,30 58,35 L70,35 L84,21 Q90,17 100,17 L126,17 Q136,17 142,25 L152,35 L164,35 Q182,32 192,44 L194,58 Z', w: 'M88,22 L110,21 L110,34 L74,35 Z M114,21 L126,21 Q133,21 137,26 L144,34 L114,34 Z', wh: [42, 160], fl: [8, 45], tl: [190, 46] },
+  racer: { b: 'M6,58 L6,52 Q8,44 30,43 L82,41 Q88,31 100,31 Q112,31 116,41 L168,41 Q192,43 194,54 L194,58 Z', w: 'M90,38 Q98,30 110,35 L112,40 L88,41 Z', wh: [42, 160], r: 13, fl: [8, 50], tl: [190, 50], num: true },
+  pickup: { b: 'M8,58 L8,40 Q10,36 20,35 L40,34 L50,18 Q52,16 60,16 L92,16 Q96,16 98,20 L102,34 L192,34 L192,58 Z', w: 'M54,20 L74,20 L74,32 L46,33 Z M78,20 L92,20 Q95,20 96,24 L98,32 L78,32 Z', wh: [44, 156], fl: [9, 39], tl: [189, 38] },
+  suv: { b: 'M10,58 L10,38 Q12,32 22,31 L38,30 L52,14 Q54,12 62,12 L176,12 Q184,12 186,20 L190,34 L190,58 Z', w: 'M56,16 L92,16 L92,29 L44,30 Z M96,16 L136,16 L136,29 L96,29 Z M140,16 L176,16 Q181,16 182,22 L184,29 L140,29 Z', wh: [46, 156], fl: [11, 36], tl: [186, 36] },
+  van: { b: 'M10,58 L10,30 Q12,14 30,12 L182,12 Q190,12 190,22 L190,58 Z', w: 'M18,30 Q20,18 34,16 L54,16 L54,30 Z M60,16 L100,16 L100,30 L60,30 Z M106,16 L146,16 L146,30 L106,30 Z M152,16 L182,16 L182,30 L152,30 Z', wh: [44, 158], fl: [11, 40], tl: [187, 40] },
+};
+
+function carSVG(car, opt = {}) {
+  const m = M[car.m], sh = SHAPES[m.shape], r = sh.r || 12;
+  const p = opt.parts || shownParts(car);
+  const rnd = srand(car.id * 7 + 3);
+  let s = `<svg class="car" viewBox="0 0 200 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  s += `<ellipse cx="100" cy="71" rx="92" ry="4" fill="#000" opacity=".4"/>`;
+  s += `<path d="${sh.b}" fill="${car.color}"/>`;
+  s += `<path d="${sh.b}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"/>`;
+  s += `<path d="M14,50 L186,50" stroke="#000" stroke-opacity=".16" stroke-width="1.2"/>`;
+  s += `<path d="M14,40 L186,40" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>`;
+  if (p.pintura < 70) s += `<path d="${sh.b}" fill="#d6ccb8" opacity="${((70 - p.pintura) / 70 * .6).toFixed(2)}"/>`;
+  if (car.barn && avgCond(p) < 45) s += `<path d="${sh.b}" fill="#7a6a4c" opacity=".35"/>`;
+  s += `<path d="${sh.w}" fill="#17212d" opacity=".93"/>`;
+  s += `<path d="${sh.w}" fill="#9fc3e6" opacity=".10"/>`;
+  if (p.lataria < 65) {
+    const n = Math.ceil((65 - p.lataria) / 10);
+    for (let i = 0; i < n; i++) {
+      const x = 24 + rnd() * 150, y = 45 + rnd() * 11, rr = 1.6 + rnd() * 3;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#7a3f12" opacity=".85"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr * .45).toFixed(1)}" fill="#3d1f08"/>`;
+    }
+  }
+  s += `<rect x="${sh.fl[0] - 1}" y="${sh.fl[1] - 2}" width="6" height="4" rx="1.5" fill="#ffe7a3"/>`;
+  s += `<rect x="${sh.tl[0] - 3}" y="${sh.tl[1] - 2}" width="5" height="4" rx="1.5" fill="#e0342a"/>`;
+  if (sh.num) s += `<circle cx="140" cy="49" r="6" fill="#fff"/><text x="140" y="52" font-size="8" font-weight="900" text-anchor="middle" fill="#111">${(car.id % 89) + 1}</text>`;
+  const flat = p.pneus < 35;
+  for (const x of sh.wh) {
+    s += `<circle cx="${x}" cy="58" r="${r + 2.5}" fill="#0c0e11"/>`;
+    s += flat ? `<ellipse cx="${x}" cy="59.5" rx="${r}" ry="${r * .86}" fill="#2c2c2c"/>` : `<circle cx="${x}" cy="58" r="${r}" fill="#1c1c1c"/>`;
+    s += `<circle cx="${x}" cy="${flat ? 59.5 : 58}" r="${r * .55}" fill="${p.pneus < 50 ? '#7d8288' : '#c3c9d1'}"/>`;
+    s += `<circle cx="${x}" cy="${flat ? 59.5 : 58}" r="${r * .18}" fill="#555"/>`;
+  }
+  return s + '</svg>';
+}
+function silhouetteSVG(m, color) {
+  const sh = SHAPES[m.shape], r = sh.r || 12;
+  let s = `<svg class="car" viewBox="0 0 200 76" aria-hidden="true"><path d="${sh.b}" fill="${color}"/>`;
+  for (const x of sh.wh) s += `<circle cx="${x}" cy="58" r="${r}" fill="${color}"/>`;
+  return s + '</svg>';
+}
+
+// ---------- estado ----------
+const KEY = 'garagemTycoon.v1';
+let S;
+function newState() {
+  return {
+    v: 1, money: 10000, day: 1, rep: 10, cars: [], col: [], market: [], buyers: [],
+    up: { vagas: 0, mec: 0, ferr: 0, elev: 0, cabine: 0, insp: 0, mkt: 0, rede: 0, salao: 0 },
+    trend: { popular: 1, util: 1, classico: 1, esportivo: 1, luxo: 1 },
+    seen: {}, owned: {}, sets: {}, stats: { bought: 0, sold: 0, profit: 0, best: 0, barn: 0, repairs: 0 },
+    diyDay: 0, promo: 0, feira: 0, debt: 0, nid: 1, settings: { sound: true, vib: true }, tut: false, won: false, over: false,
+  };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* armazenamento cheio ou bloqueado */ } }
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (!d || typeof d.money !== 'number' || !Array.isArray(d.cars)) return false;
+    const base = newState();
+    S = Object.assign(base, d);
+    S.up = Object.assign(newState().up, d.up || {});
+    S.trend = Object.assign(newState().trend, d.trend || {});
+    S.stats = Object.assign(newState().stats, d.stats || {});
+    S.settings = Object.assign(newState().settings, d.settings || {});
+    return true;
+  } catch (e) { return false; }
+}
+function startNew() {
+  S = newState();
+  fillMarket(true);
+  for (let i = 0; i < 2; i++) S.buyers.push(genBuyer());
+  save();
+}
+
+// ---------- regras ----------
+const nSlots = () => SLOTS[S.up.vagas];
+const nMec = () => S.up.mec + 1;
+const nCol = () => COLS[S.up.salao];
+const inspCost = () => INSP[S.up.insp];
+const busyMec = () => S.cars.filter(c => c.job).length;
+const trendF = cat => S.trend[cat] * (cat === 'classico' && S.feira > 0 ? 1.2 : 1);
+const avgCond = p => PARTS.reduce((s, pt) => s + pt.w * p[pt.k], 0);
+const minPart = car => Math.min(...PARTS.map(pt => car.p[pt.k]));
+function shownParts(car) {
+  if (car.revealed) return car.p;
+  const p = Object.assign({}, car.p);
+  for (const d of car.def) if (p[d.part] !== undefined) p[d.part] = Math.min(100, p[d.part] + d.amt);
+  return p;
+}
+function shownKm(car) {
+  if (car.revealed) return car.km;
+  const d = car.def.find(x => x.part === 'km');
+  return d ? car.km - d.amt : car.km;
+}
+const condPct = (car, shown) => Math.round(avgCond(shown ? shownParts(car) : car.p));
+function carValue(car, shown, pot) {
+  const m = M[car.m];
+  const c = pot ? 1 : avgCond(shown ? shownParts(car) : car.p) / 100;
+  const f = .12 + .88 * Math.pow(c, 1.7);
+  const km = shown ? shownKm(car) : car.km;
+  const kmF = clamp(1 - km / 900000, .7, 1);
+  return Math.round(m.base * f * kmF * trendF(m.cat) / 10) * 10;
+}
+function netWorth() {
+  return S.money + S.cars.reduce((s, c) => s + carValue(c), 0) + S.col.reduce((s, c) => s + carValue(c), 0);
+}
+function dailyCost() { return 50 + 25 * nSlots() + 120 * S.up.mec + 60 * S.up.salao + 30 * S.up.mkt; }
+function colIncome() { return Math.round(S.col.reduce((s, c) => s + carValue(c) * .0005 * (1 + .2 * S.up.salao), 0)); }
+function garageName() { const t = Object.values(S.up).reduce((a, b) => a + b, 0); let n = GNAMES[0][1]; for (const [k, v] of GNAMES) if (t >= k) n = v; return n; }
+
+// ---------- mercado ----------
+function rarWeights(minRar) {
+  const w = [50, 30, 13 + S.rep * .08, 4 + S.rep * .05, .6 + S.rep * .02];
+  for (let i = 2; i < 5; i++) w[i] *= 1 + .3 * S.up.rede;
+  if (minRar) for (let i = 0; i < minRar; i++) w[i] = 0;
+  return w;
+}
+function genOffer(opt = {}) {
+  const worth = Math.max(10000, netWorth());
+  const barn = !!opt.barn || (!opt.cheap && !opt.minRar && Math.random() < .03 + .015 * S.up.rede + (S.rep > 50 ? .01 : 0));
+  let m;
+  for (let t = 0; t < 6; t++) {
+    let rar;
+    if (opt.cheap) rar = 0;
+    else if (barn) rar = wpick([0, 0, 55, 32, 13 * (1 + S.rep / 100)]);
+    else rar = wpick(rarWeights(opt.minRar));
+    m = pick(MODELS.filter(x => x.rar === rar));
+    const approx = m.base * (barn ? .14 : .45);
+    if (approx <= worth * 3 || Math.random() < .12 || opt.minRar) break;
+  }
+  const car = { id: S.nid++, m: m.id, year: RI(m.years[0], m.years[1]), color: pick(barn ? BARN_COLORS : COLORS), p: {}, def: [], revealed: false, barn };
+  const age = YEAR - car.year;
+  if (barn) {
+    PARTS.forEach(pt => car.p[pt.k] = RI(3, 30));
+    car.km = RI(150, 950) * 100;
+  } else {
+    const base = opt.cheap ? RI(18, 50) : RI(22, 92);
+    PARTS.forEach(pt => car.p[pt.k] = clamp(base + RI(-18, 18), 4, 100));
+    car.km = clamp(Math.round(age * R(5000, 15000) / 100) * 100, 3000, 420000);
+  }
+  // defeitos escondidos: car.p guarda o valor REAL, o vendedor mostra real + amt
+  if (Math.random() < (barn ? .7 : .33)) {
+    const n = Math.random() < .3 ? 2 : 1;
+    const pool = DEFECTS.slice();
+    for (let i = 0; i < n; i++) {
+      const d = pool.splice(RI(0, pool.length - 1), 1)[0];
+      const e = { k: d.k, part: d.part, txt: d.txt, amt: 0 };
+      if (d.part === 'km') { e.amt = RI(d.amt[0] / 1000, d.amt[1] / 1000) * 1000; car.km += e.amt; }
+      else if (d.part === 'docs') { e.fee = roundP(Math.max(600, m.base * .03)); }
+      else {
+        const shown = car.p[d.part];
+        const real = Math.max(1, shown - RI(d.amt[0], d.amt[1]));
+        e.amt = shown - real; car.p[d.part] = real;
+        if (!e.amt) continue;
+      }
+      car.def.push(e);
+    }
+  }
+  const v = carValue(car, true);
+  const ask = roundP(barn ? v * R(.55, .85) : v * R(.88, 1.18));
+  const min = Math.round(ask * (barn ? R(.68, .88) : R(.74, .93)) * (1 - S.rep * .0007));
+  S.seen[m.id] = 1;
+  return { id: S.nid++, car, ask, min, barn, seller: pick(barn ? BARN_SELLERS : SELLERS), haggled: false, deal: null, counter: null, inspected: false };
+}
+function fillMarket(first) {
+  S.market = [];
+  const n = 4 + S.up.rede;
+  for (let i = 0; i < n; i++) S.market.push(genOffer(first && i < 2 ? { cheap: true } : {}));
+}
+const offerById = id => S.market.find(o => o.id === id);
+
+// ---------- compradores ----------
+function genBuyer(vip) {
+  const w = { comum: 40, entusiasta: 20 + S.rep * .15, colecionador: 3 + S.rep * .15 + S.up.mkt * 2, pechincheiro: 18, lojista: 12 };
+  const type = vip ? 'colecionador' : wkey(w);
+  const T = BTYPES[type];
+  const b = { id: S.nid++, type, name: pick(NAMES), av: pick(AVAS), cat: null, rarMin: 0, minC: RI(T.minC[0], T.minC[1]), mult: R(T.mult[0], T.mult[1]), days: RI(2, 4) + (type === 'colecionador' ? 1 : 0), budget: 0, quotes: {}, asked: {} };
+  if (type === 'pechincheiro' || type === 'lojista') {
+    b.budget = Math.max(15000, netWorth() * R(.4, 1.2));
+  } else {
+    let m;
+    if (S.cars.length && Math.random() < .6) {
+      const c = pick(S.cars); m = M[c.m];
+      b.budget = Math.max(carValue(c), carValue(c, false, true) * R(.7, 1.05)) * R(1.05, 1.35);
+    } else {
+      const worth = Math.max(10000, netWorth());
+      for (let t = 0; t < 6; t++) { m = pick(MODELS.filter(x => x.rar === wpick(rarWeights()))); if (m.base * .6 <= worth * 4) break; }
+      b.budget = m.base * R(.7, 1.3);
+    }
+    b.cat = (type === 'colecionador' && Math.random() < .5) ? null : m.cat;
+    if (type === 'colecionador') {
+      b.rarMin = Math.max(2, m.rar);
+      if (m.rar < 2) b.budget = Math.max(b.budget, 150000 * R(1, 1.6));
+    }
+  }
+  b.budget = roundP(b.budget);
+  return b;
+}
+function wishText(b) {
+  const parts = [];
+  let what = b.cat ? `um <b>${CATS[b.cat].n.toLowerCase()}</b>` : 'qualquer carro';
+  if (b.rarMin) what += ` <span class="rar" style="--c:${RAR[b.rarMin].c}">${RAR[b.rarMin].n}${b.rarMin < 4 ? '+' : ''}</span>`;
+  parts.push('Procura ' + what);
+  parts.push(b.minC > 0 ? `condição <b>${b.minC}+</b>` : 'em qualquer estado');
+  parts.push(`orçamento até <b>${fmtK(b.budget)}</b>`);
+  return parts.join(' · ');
+}
+function compat(b, car) {
+  const m = M[car.m];
+  if (car.job) return { ok: false, r: 'Está na oficina' };
+  if (b.cat && m.cat !== b.cat) return { ok: false, r: `Quer ${CATS[b.cat].n.toLowerCase()}` };
+  if (m.rar < b.rarMin) return { ok: false, r: `Quer ${RAR[b.rarMin].n} ou melhor` };
+  const c = condPct(car);
+  if (c < b.minC) return { ok: false, r: `Condição ${c} (quer ${b.minC}+)` };
+  if (b.type !== 'pechincheiro' && minPart(car) < 15) return { ok: false, r: 'Tem peça em estado crítico (abaixo de 15)' };
+  const v = carValue(car);
+  if (!b.quotes[car.id]) b.quotes[car.id] = R(.97, 1.03);
+  const repF = 1 + (S.rep - 30) / 400, mktF = 1 + .03 * S.up.mkt;
+  const bonus = (c >= 95 && (b.type === 'entusiasta' || b.type === 'colecionador')) ? 1.05 : 1;
+  let price = roundP(v * b.mult * b.quotes[car.id] * repF * mktF * bonus);
+  let capped = false;
+  if (price > b.budget) {
+    if (b.budget >= v * .8) { price = b.budget; capped = true; }
+    else return { ok: false, r: 'Acima do orçamento dele' };
+  }
+  return { ok: true, price, capped };
+}
+const buyerById = id => S.buyers.find(b => b.id === id);
+const carById = id => S.cars.find(c => c.id === id);
+
+// ---------- oficina ----------
+function repairOpts(car, pk) {
+  const m = M[car.m], pt = PT[pk], cur = car.p[pk], f = S.up.ferr;
+  const mf = Math.pow(m.base / 30000, .6);
+  const disc = (1 - .08 * f) * (S.promo > 0 ? .8 : 1) * (pk === 'pintura' && S.up.cabine >= 2 ? .7 : 1);
+  const mecFree = busyMec() < nMec();
+  const busyWhy = car.job ? 'Este carro já está em serviço' : !mecFree ? 'Todos os mecânicos estão ocupados' : null;
+  const out = [];
+  { // faça você mesmo
+    const cost = rp10(pt.rate * mf * 25 * .35 * disc);
+    const lo = -6 + 3 * f, hi = 28 + 3 * f;
+    let why = null;
+    if (car.job) why = 'Este carro já está em serviço';
+    else if (S.diyDay === S.day) why = 'Você já fez uma gambiarra hoje (1 por dia)';
+    else if (cur >= 75) why = 'Em casa você só chega até 75';
+    out.push({ t: 'diy', i: '🪛', n: 'Faça você mesmo', cost, desc: `Na hora · resultado incerto (${lo >= 0 ? '+' : ''}${lo} a +${hi}, até 75)`, why });
+  }
+  { // reparo do mecânico
+    const cap = 80 + 5 * f, gain = Math.min(40, cap - cur);
+    const days = Math.max(1, pt.d[0] - S.up.elev);
+    const cost = gain > 0 ? rp10(pt.rate * mf * gain * disc) : 0;
+    let why = gain <= 0 ? `Já está no limite do reparo (${cap})` : busyWhy;
+    out.push({ t: 'rep', i: '👨‍🔧', n: 'Reparo do mecânico', cost, days, target: cur + Math.max(0, gain), desc: `${days} dia${days > 1 ? 's' : ''} · ${cur} → ${cur + Math.max(0, gain)}`, why });
+  }
+  { // restauração
+    const gain = 100 - cur, days = Math.max(1, pt.d[1] - S.up.elev);
+    const cost = gain > 0 ? rp10(pt.rate * mf * gain * 1.6 * disc) : 0;
+    let why = null;
+    if (f < 1) why = 'Precisa de Ferramentas nível 1 (Melhorias)';
+    else if (pk === 'pintura' && S.up.cabine < 1) why = 'Precisa da Cabine de pintura (Melhorias)';
+    else if (gain <= 0) why = 'Já está perfeito';
+    else why = busyWhy;
+    out.push({ t: 'res', i: '✨', n: 'Restauração completa', cost, days, target: 100, desc: `${days} dia${days > 1 ? 's' : ''} · ${cur} → 100`, why });
+  }
+  return out;
+}
+
+// ---------- som e vibração ----------
+let AC = null;
+function snd(type) {
+  if (!S || !S.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const seq = { cash: [[880, .06], [1320, .14]], click: [[620, .03]], bad: [[200, .18]], ok: [[660, .07], [880, .1]], win: [[523, .1], [659, .1], [784, .1], [1047, .3]], day: [[392, .06], [523, .06], [659, .12]], tool: [[180, .05], [240, .05], [180, .06]] }[type] || [[600, .04]];
+    let t = AC.currentTime;
+    for (const [f, d] of seq) {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type === 'tool' ? 'square' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.11, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02); t += d * .9;
+    }
+  } catch (e) { }
+}
+function vib(ms) { if (S && S.settings.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { } }
+
+// ---------- interface: base ----------
+let TAB = 'mercado', sheetFn = null, lastMoney = null;
+const UI = { openPart: null };
+function toast(msg, kind = '') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind; el.innerHTML = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 350); }, 2600);
+  if (kind === 'bad') { snd('bad'); vib(40); }
+}
+function refresh() {
+  renderTop(); renderMain(); renderNav();
+  if (sheetFn) { const sh = $('#sheet'), st = sh.scrollTop; sh.innerHTML = sheetFn(); sh.scrollTop = st; }
+}
+function openSheet(fn) {
+  sheetFn = fn;
+  const sh = $('#sheet'); sh.innerHTML = fn(); sh.scrollTop = 0;
+  $('#sheetWrap').classList.remove('hidden'); document.body.classList.add('noscroll');
+}
+function closeSheet() {
+  sheetFn = null; UI.openPart = null;
+  $('#sheetWrap').classList.add('hidden'); document.body.classList.remove('noscroll');
+  if (S.over) openSheet(sheetGameOver);
+}
+const sheetHead = t => `<div class="grab"></div><div class="shd"><h3>${t}</h3><button class="xbtn" data-a="close" aria-label="Fechar">✕</button></div>`;
+const rarBadge = r => `<span class="rar" style="--c:${RAR[r].c}">${RAR[r].n}</span>`;
+const barCol = v => v < 35 ? '#ff5c5c' : v < 65 ? '#ffc531' : '#3ecf7a';
+function partsGrid(p) {
+  return `<div class="pgrid">${PARTS.map(pt => `<div class="pc"><span class="pi">${pt.i}</span>${pt.n}<div class="bar"><i style="width:${p[pt.k]}%;background:${barCol(p[pt.k])}"></i></div><b style="color:${barCol(p[pt.k])}">${p[pt.k]}</b></div>`).join('')}</div>`;
+}
+
+function renderTop() {
+  const m = S.money;
+  const cls = lastMoney === null || lastMoney === m ? '' : m > lastMoney ? 'up' : 'down';
+  lastMoney = m;
+  const stars = '★'.repeat(Math.floor(S.rep / 20)) + '☆'.repeat(5 - Math.floor(S.rep / 20));
+  $('#top').innerHTML = `
+    <div class="tb1">
+      <div class="money ${m < 0 ? 'neg' : ''} ${cls}">💰 ${fmt(m)}</div>
+      <div class="chip">📅 Dia ${S.day}</div>
+      <div class="chip" title="Reputação">⭐ ${Math.floor(S.rep)}</div>
+      <button class="icon-btn" data-a="settings" aria-label="Configurações">⚙️</button>
+    </div>
+    <div class="tb2">
+      <div class="gname">${garageName()} · <span style="color:#ffb224;letter-spacing:1px">${stars}</span></div>
+      <button class="btn pri sm" data-a="nextDay">Próximo dia ▶</button>
+    </div>`;
+}
+const TABS = [
+  ['mercado', '🛒', 'Mercado'], ['garagem', '🔧', 'Garagem'], ['compradores', '🤝', 'Compradores'], ['colecao', '🏆', 'Coleção'], ['melhorias', '⬆️', 'Melhorias'],
+];
+function renderNav() {
+  const badges = {
+    mercado: S.market.some(o => o.barn) ? '<span class="bdg gold">!</span>' : '',
+    garagem: S.cars.length ? `<span class="bdg ${busyMec() < nMec() && S.cars.some(c => !c.job) ? 'ok' : ''}" style="${busyMec() < nMec() && S.cars.some(c => !c.job) ? '' : 'background:#555'}">${S.cars.length}</span>` : '',
+    compradores: (() => { const n = S.buyers.filter(b => S.cars.some(c => compat(b, c).ok)).length; return n ? `<span class="bdg ok">${n}</span>` : ''; })(),
+    colecao: '', melhorias: UPG.some(u => S.up[u.k] < u.cost.length && S.money >= u.cost[S.up[u.k]]) ? '<span class="bdg" style="background:var(--acc);color:#1d1003">↑</span>' : '',
+  };
+  $('#nav').innerHTML = TABS.map(([k, i, n]) => `<button class="${TAB === k ? 'on' : ''}" data-a="tab" data-t="${k}"><span class="ic">${i}</span>${n}${badges[k]}</button>`).join('');
+}
+function renderMain() { $('#main').innerHTML = SCREENS[TAB](); }
+
+// ---------- tela: mercado ----------
+function trendsHTML() {
+  let h = '<div class="trends">';
+  if (S.feira > 0) h += `<span class="chip" style="border-color:#ffb224;color:#ffd27a">🏁 Feira de antigos: clássicos +20%</span>`;
+  if (S.promo > 0) h += `<span class="chip" style="border-color:#3ecf7a;color:#9be8bd">🏷️ Peças 20% off</span>`;
+  for (const k in CATS) {
+    const pc = Math.round((S.trend[k] - 1) * 100);
+    h += `<span class="chip">${CATS[k].i} ${CATS[k].pl} <span class="${pc > 0 ? 'ok' : pc < 0 ? 'bad' : 'mut'}">${pc > 0 ? '▲' : pc < 0 ? '▼' : '•'}${Math.abs(pc)}%</span></span>`;
+  }
+  return h + '</div>';
+}
+function offerCard(o) {
+  const car = o.car, m = M[car.m], dp = shownParts(car);
+  const val = carValue(car, true), pot = carValue(car, true, true);
+  const price = o.deal ?? o.ask;
+  const full = S.cars.length >= nSlots();
+  let insp;
+  if (!o.inspected) insp = `<div class="insp">🔍 Não inspecionado: pode haver defeitos escondidos.</div>`;
+  else if (!car.def.length) insp = `<div class="insp okc">✅ Inspeção limpa: nenhum defeito escondido.</div>`;
+  else insp = `<div class="insp bdc">⚠️ A inspeção encontrou:<br>${car.def.map(d => '• ' + d.txt + (d.part === 'km' ? ` (+${num(d.amt)} km)` : d.part === 'docs' ? ` (${fmt(d.fee)} ao comprar)` : ` (${PT[d.part].n.toLowerCase()} −${d.amt})`)).join('<br>')}</div>`;
+  const ic = inspCost();
+  return `<div class="card offer ${o.barn ? 'barn' : ''}">
+    ${o.barn ? '<div class="barnTag">🏚️ ACHADO DE CELEIRO</div>' : ''}
+    <div class="carbox">${carSVG(car)}</div>
+    <div class="between"><div class="ttl">${mname(car.m)}</div>${rarBadge(m.rar)}</div>
+    <div class="mut small">${car.year} · ${num(shownKm(car))} km · ${CATS[m.cat].n} · vendedor: ${esc(o.seller)}</div>
+    ${partsGrid(dp)}
+    ${insp}
+    <div class="between" style="margin-top:10px;align-items:flex-end">
+      <div><div class="mut tiny">PREÇO${o.deal ? ' COMBINADO' : ''}</div><div class="price">${o.deal ? `<span class="strike">${fmtK(o.ask)}</span>` : ''}${fmt(price)}</div></div>
+      <div style="text-align:right" class="small"><div class="mut">Valor hoje: <b style="color:var(--tx)">${fmtK(val)}</b></div><div class="mut">Restaurado: <b class="ok">${fmtK(pot)}</b></div></div>
+    </div>
+    <div class="btns">
+      <button class="btn col sm" data-a="inspect" data-id="${o.id}" ${o.inspected ? 'disabled' : ''}>🔍 Inspecionar<span class="sub">${o.inspected ? 'feito' : ic ? fmt(ic) : 'grátis'}</span></button>
+      <button class="btn col sm" data-a="haggle" data-id="${o.id}" ${o.haggled ? 'disabled' : ''}>🤝 Pechinchar<span class="sub">${o.haggled ? 'já tentou' : '1 tentativa'}</span></button>
+      <button class="btn pri col sm" data-a="buy" data-id="${o.id}" ${full || S.money < price ? 'disabled' : ''}>Comprar<span class="sub">${full ? 'garagem cheia' : S.money < price ? 'sem dinheiro' : fmtK(price)}</span></button>
+    </div>
+  </div>`;
+}
+function scrMercado() {
+  let h = `<div class="sec-h"><h2>🛒 Mercado</h2><span class="mut small">${S.market.length} ofertas hoje · vagas ${S.cars.length}/${nSlots()}</span></div>`;
+  h += trendsHTML();
+  if (!S.market.length) h += `<div class="empty"><div class="e">🌙</div>Acabaram as ofertas de hoje.<br>Toque em <b>Próximo dia</b> para ver novos carros.</div>`;
+  for (const o of S.market) h += offerCard(o);
+  return h;
+}
+
+// ---------- tela: garagem / oficina ----------
+function garageCard(car) {
+  const m = M[car.m], val = carValue(car), cost = car.paid + car.inv, lucro = val - cost;
+  return `<div class="card tap" data-a="car" data-id="${car.id}">
+    <div class="carbox">${carSVG(car)}</div>
+    <div class="between"><div class="ttl">${mname(car.m)}</div>${rarBadge(m.rar)}</div>
+    <div class="mut small">${car.year} · ${num(car.km)} km · condição <b style="color:${barCol(condPct(car))}">${condPct(car)}%</b></div>
+    ${car.job ? `<div class="jobbar">🔧 ${car.job.t === 'res' ? 'Restaurando' : 'Consertando'} ${PT[car.job.part].n.toLowerCase()} → ${car.job.target} · ${car.job.days} dia${car.job.days > 1 ? 's' : ''}</div>` : ''}
+    ${partsGrid(car.p)}
+    <div class="between small" style="margin-top:8px"><span class="mut">Valor: <b style="color:var(--tx)">${fmtK(val)}</b> · custo ${fmtK(cost)}</span><b class="${lucro >= 0 ? 'ok' : 'bad'}">${lucro >= 0 ? '+' : ''}${fmtK(lucro)}</b></div>
+  </div>`;
+}
+function scrGaragem() {
+  const free = nMec() - busyMec();
+  let h = `<div class="sec-h"><h2>🔧 Garagem e oficina</h2></div>
+  <div class="infobar">
+    <span class="chip">🅿️ Vagas ${S.cars.length}/${nSlots()}</span>
+    <span class="chip">👨‍🔧 Mecânicos livres ${free}/${nMec()}</span>
+    <span class="chip">🪛 Gambiarra: ${S.diyDay === S.day ? '<span class="mut">amanhã</span>' : '<span class="ok">disponível</span>'}</span>
+  </div>`;
+  if (!S.cars.length) h += `<div class="empty"><div class="e">🚗</div>Sua garagem está vazia.<br>Compre um carro no <b>Mercado</b>, reforme aqui e venda para um <b>comprador</b>.</div>`;
+  for (const c of S.cars) h += garageCard(c);
+  for (let i = S.cars.length; i < nSlots(); i++) h += `<div class="slot-empty">Vaga livre · <a class="acc" data-a="tab" data-t="mercado" style="font-weight:700">ir ao Mercado</a></div>`;
+  h += `<p class="mut small center">Toque em um carro para consertar as peças, levar para a coleção ou vender rápido.</p>`;
+  return h;
+}
+function sheetCar(id) {
+  const car = carById(id);
+  if (!car) return sheetHead('Carro') + '<p class="mut">Esse carro não está mais na garagem.</p>';
+  const m = M[car.m], val = carValue(car), pot = carValue(car, false, true), cost = car.paid + car.inv;
+  let h = sheetHead(mname(car.m));
+  h += `<div class="carbox big">${carSVG(car)}</div>
+    <div class="between"><span class="mut small">${car.year} · ${num(car.km)} km · ${CATS[m.cat].n}</span>${rarBadge(m.rar)}</div>
+    <div class="stats">
+      <div class="stat"><div class="l">Valor hoje</div><div class="v">${fmtK(val)}</div></div>
+      <div class="stat"><div class="l">Valor restaurado</div><div class="v ok">${fmtK(pot)}</div></div>
+      <div class="stat"><div class="l">Pagou + oficina</div><div class="v">${fmtK(cost)}</div></div>
+      <div class="stat"><div class="l">Lucro se vender hoje</div><div class="v ${val - cost >= 0 ? 'ok' : 'bad'}">${val - cost >= 0 ? '+' : ''}${fmtK(val - cost)}</div></div>
+    </div>`;
+  if (car.job) h += `<div class="jobbar">🔧 ${car.job.t === 'res' ? 'Restauração' : 'Reparo'} de ${PT[car.job.part].n.toLowerCase()} → ${car.job.target} · fica pronto em ${car.job.days} dia${car.job.days > 1 ? 's' : ''}</div>`;
+  if (S.promo > 0) h += `<div class="insp okc">🏷️ Promoção de peças: serviços 20% mais baratos hoje.</div>`;
+  h += `<div class="plist" style="margin-top:8px">`;
+  for (const pt of PARTS) {
+    const v = car.p[pt.k], open = UI.openPart === pt.k;
+    h += `<div class="prow"><div class="row">
+      <span style="font-size:18px">${pt.i}</span><span class="pname">${pt.n}</span>
+      <div class="grow"><div class="bar" style="height:8px"><i style="width:${v}%;background:${barCol(v)}"></i></div></div>
+      <span class="pv" style="color:${barCol(v)}">${v}</span>
+      <button class="btn sm" data-a="part" data-p="${pt.k}" ${v >= 100 ? 'disabled' : ''}>${v >= 100 ? '✓' : open ? 'Fechar' : 'Consertar'}</button>
+    </div>`;
+    if (open) {
+      h += '<div class="ropts">';
+      for (const o of repairOpts(car, pt.k)) {
+        const cant = !!o.why || S.money < o.cost;
+        h += `<div class="ropt"><span class="ri">${o.i}</span><div class="grow"><b>${o.n}</b><div class="mut small">${o.desc}</div>${o.why ? `<div class="why">${o.why}</div>` : S.money < o.cost ? '<div class="why">Dinheiro insuficiente</div>' : ''}</div>
+          <button class="btn ${o.t === 'res' ? 'pri' : ''} sm col" data-a="repair" data-id="${car.id}" data-p="${pt.k}" data-t="${o.t}" ${cant ? 'disabled' : ''}>${o.t === 'diy' ? 'Fazer' : 'Contratar'}<span class="sub">${o.cost ? fmtK(o.cost) : '—'}</span></button></div>`;
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  if (car.def.length) h += `<div class="mut small" style="margin-top:6px">📋 Histórico: ${car.def.map(d => esc(d.txt)).join(' · ')}</div>`;
+  const qs = Math.round(val * .7 / 100) * 100;
+  const colFull = S.col.length >= nCol();
+  h += `<div class="btns" style="margin-top:14px">
+    <button class="btn col" data-a="toCol" data-id="${car.id}" ${car.job || colFull ? 'disabled' : ''}>🏆 Coleção<span class="sub">${car.job ? 'em serviço' : colFull ? `salão cheio (${S.col.length}/${nCol()})` : `${S.col.length}/${nCol()} vagas`}</span></button>
+    <button class="btn col dng" data-a="quickSell" data-id="${car.id}" ${car.job ? 'disabled' : ''}>💸 Venda rápida<span class="sub">${fmtK(qs)} (70%)</span></button>
+  </div>
+  <p class="mut small center">Para vender bem, ofereça o carro a um comprador na aba <b>🤝 Compradores</b>.</p>`;
+  return h;
+}
+
+// ---------- tela: compradores ----------
+function scrCompradores() {
+  let h = `<div class="sec-h"><h2>🤝 Compradores</h2><span class="mut small">${S.buyers.length} interessados</span></div>
+  <p class="mut small" style="margin:-4px 2px 10px">Cada um quer um tipo de carro, uma condição mínima e tem um orçamento. Reputação e marketing atraem mais gente e melhores propostas.</p>`;
+  if (!S.buyers.length) h += `<div class="empty"><div class="e">🦗</div>Ninguém procurando carro hoje.<br>Novos compradores chegam todo dia.</div>`;
+  for (const b of S.buyers) {
+    const T = BTYPES[b.type];
+    const nOk = S.cars.filter(c => compat(b, c).ok).length;
+    h += `<div class="card">
+      <div class="row"><div class="av" style="--c:${T.c}">${b.av}</div>
+        <div class="grow"><div class="ttl">${esc(b.name)}</div><span class="tag" style="color:${T.c};border-color:${T.c}">${T.n}</span> <span class="mut small">⏳ vai embora em ${b.days} dia${b.days > 1 ? 's' : ''}</span></div></div>
+      <div class="wish">${wishText(b)}</div>
+      <div class="between" style="margin-top:10px">
+        <span class="small ${nOk ? 'ok' : 'mut'}">${nOk ? `✅ ${nOk} carro${nOk > 1 ? 's' : ''} compatíve${nOk > 1 ? 'is' : 'l'}` : S.cars.length ? 'Nenhum carro seu serve' : 'Sua garagem está vazia'}</span>
+        <button class="btn ${nOk ? 'pri' : ''} sm" data-a="pickCar" data-id="${b.id}" ${S.cars.length ? '' : 'disabled'}>Oferecer carro</button>
+      </div>
+    </div>`;
+  }
+  return h;
+}
+function sheetPickCar(bid) {
+  const b = buyerById(bid);
+  if (!b) return sheetHead('Comprador') + '<p class="mut">Esse comprador foi embora.</p>';
+  let h = sheetHead(`${b.av} Oferecer para ${esc(b.name)}`) + `<div class="wish" style="margin-top:0">${wishText(b)}</div>`;
+  for (const c of S.cars) {
+    const r = compat(b, c);
+    h += `<div class="mini"><div class="msvg">${carSVG(c)}</div><div class="grow"><b>${mname(c.m)}</b><div class="mut small">cond. ${condPct(c)}% · ${fmtK(carValue(c))}</div><div class="small ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✅ Serve' : '❌ ' + r.r}</div></div>
+      <button class="btn ${r.ok ? 'pri' : ''} sm" data-a="propose" data-id="${b.id}" data-c="${c.id}" ${r.ok ? '' : 'disabled'}>Oferecer</button></div>`;
+  }
+  return h;
+}
+let PROP = null;
+function sheetProposal() {
+  const b = buyerById(PROP.b), car = carById(PROP.c);
+  if (PROP.done) return PROP.done;
+  if (!b || !car) return sheetHead('Proposta') + '<p class="mut">A negociação não está mais disponível.</p>';
+  const cost = car.paid + car.inv, lucro = PROP.price - cost, val = carValue(car);
+  let h = sheetHead(`${b.av} Proposta de ${esc(b.name)}`);
+  h += `<div class="carbox">${carSVG(car)}</div><div class="center"><b>${mname(car.m)}</b> · condição ${condPct(car)}%</div>`;
+  h += `<div class="quote">${PROP.msg}</div>`;
+  h += `<div class="big-n">${fmt(PROP.price)}</div>
+    <div class="center small mut">Valor de mercado ${fmtK(val)} · você gastou ${fmtK(cost)}</div>
+    <div class="center" style="margin:6px 0 4px;font-weight:800"><span class="${lucro >= 0 ? 'ok' : 'bad'}">Lucro: ${lucro >= 0 ? '+' : ''}${fmt(lucro)}</span></div>`;
+  h += `<button class="btn okb full" style="margin-top:10px" data-a="sellNow">✅ Vender por ${fmtK(PROP.price)}</button>`;
+  if (!b.asked[car.id]) h += `<div class="btns"><button class="btn" data-a="askMore" data-v="10">📈 Pedir +10%</button><button class="btn" data-a="askMore" data-v="20">📈 Pedir +20%</button></div><p class="mut tiny center">Pedir mais é arriscado: ele pode aceitar, manter a oferta ou desistir.</p>`;
+  h += `<button class="btn full" style="margin-top:8px" data-a="close">Agora não</button>`;
+  return h;
+}
+
+// ---------- tela: coleção ----------
+function scrColecao() {
+  const inc = colIncome();
+  const legs = MODELS.filter(m => m.rar === 4);
+  const haveLeg = new Set(S.col.filter(c => M[c.m].rar === 4).map(c => c.m));
+  let h = `<div class="sec-h"><h2>🏆 Coleção</h2><span class="mut small">salão ${S.col.length}/${nCol()}</span></div>`;
+  h += `<div class="card"><div class="between"><b>👑 Coleção dos sonhos</b><span class="small ${haveLeg.size === 5 ? 'ok' : 'mut'}">${haveLeg.size}/5 lendários</span></div>
+    <div class="dream">${legs.map(m => `<div class="alb ${haveLeg.has(m.id) ? 'has' : ''}" style="--c:${RAR[4].c}">${haveLeg.has(m.id) ? carSVG({ id: 1, m: m.id, color: '#ffb224', p: { pintura: 100, lataria: 100, pneus: 100, motor: 100, interior: 100 }, def: [], revealed: true }) : silhouetteSVG(m, S.seen[m.id] ? '#4a4030' : '#2a2e36')}<div class="tiny" style="margin-top:2px">${S.seen[m.id] ? esc(m.name) : '???'}</div></div>`).join('')}</div>
+    <p class="mut small" style="margin-bottom:0">Objetivo final: reunir os 5 carros lendários no seu salão. Eles aparecem raramente no mercado, às vezes como achados de celeiro.</p></div>`;
+  h += `<div class="stats"><div class="stat"><div class="l">Visitação por dia</div><div class="v ok">+${fmt(inc)}</div></div><div class="stat"><div class="l">Valor da coleção</div><div class="v">${fmtK(S.col.reduce((s, c) => s + carValue(c), 0))}</div></div></div>`;
+  if (!S.col.length) h += `<div class="empty" style="padding:16px"><div class="e">🏛️</div>Nenhum carro exposto ainda.<br>Na garagem, toque em um carro e escolha <b>🏆 Coleção</b>.</div>`;
+  for (const c of S.col) {
+    h += `<div class="card tap" data-a="colCar" data-id="${c.id}"><div class="row"><div style="width:120px;flex:none">${carSVG(c)}</div><div class="grow"><b>${mname(c.m)}</b> ${rarBadge(M[c.m].rar)}<div class="mut small">${c.year} · condição ${condPct(c)}% · ${fmtK(carValue(c))}</div></div></div></div>`;
+  }
+  h += `<div class="card"><h3>🎯 Metas da coleção</h3>${METAS.map(mt => `<div class="meta ${S.sets[mt.k] ? 'done' : ''}"><span class="mi">${S.sets[mt.k] ? '✅' : mt.i}</span><div class="grow"><b>${mt.n}</b><div class="mut small">${mt.d}</div></div><div class="small" style="text-align:right">${S.sets[mt.k] ? '<span class="ok">feito</span>' : `<b class="ok">+${fmtK(mt.rw)}</b><div class="mut tiny">+${mt.rep} rep.</div>`}</div></div>`).join('')}</div>`;
+  const seenN = MODELS.filter(m => S.seen[m.id]).length;
+  h += `<div class="card"><div class="between"><h3 style="margin:0">📖 Álbum</h3><span class="mut small">${seenN}/${MODELS.length} vistos</span></div><p class="mut small">🏆 na coleção · ✔ já foi seu · 👁 visto no mercado</p><div class="album">`;
+  for (const m of MODELS) {
+    const inCol = S.col.some(c => c.m === m.id), own = S.owned[m.id], seen = S.seen[m.id];
+    h += `<div class="alb ${inCol ? 'has' : ''}" style="--c:${RAR[m.rar].c}"><span class="st">${inCol ? '🏆' : own ? '✔' : seen ? '👁' : ''}</span>${seen ? silhouetteSVG(m, own ? RAR[m.rar].c : '#56606e') : silhouetteSVG(m, '#2a2e36')}<div style="font-weight:700;margin-top:2px">${seen ? esc(m.brand + ' ' + m.name) : '???'}</div><div class="tiny" style="color:${RAR[m.rar].c}">${RAR[m.rar].n}</div></div>`;
+  }
+  h += `</div></div>`;
+  const st = S.stats;
+  h += `<div class="card"><h3>📊 Seus números</h3>
+    <div class="rep-line"><span>Carros comprados</span><b>${st.bought}</b></div>
+    <div class="rep-line"><span>Carros vendidos</span><b>${st.sold}</b></div>
+    <div class="rep-line"><span>Lucro total em vendas</span><b class="${st.profit >= 0 ? 'ok' : 'bad'}">${fmt(st.profit)}</b></div>
+    <div class="rep-line"><span>Maior lucro numa venda</span><b>${fmt(st.best)}</b></div>
+    <div class="rep-line"><span>Achados de celeiro comprados</span><b>${st.barn}</b></div>
+    <div class="rep-line"><span>Serviços na oficina</span><b>${st.repairs}</b></div>
+    <div class="rep-line"><span>Patrimônio (dinheiro + carros)</span><b>${fmt(netWorth())}</b></div></div>`;
+  return h;
+}
+function sheetColCar(id) {
+  const c = S.col.find(x => x.id === id);
+  if (!c) return sheetHead('Coleção') + '<p class="mut">Carro não encontrado.</p>';
+  const full = S.cars.length >= nSlots();
+  return sheetHead(mname(c.m)) + `<div class="carbox big">${carSVG(c)}</div>
+    <div class="between"><span class="mut small">${c.year} · ${num(c.km)} km · condição ${condPct(c)}%</span>${rarBadge(M[c.m].rar)}</div>
+    ${partsGrid(c.p)}
+    <div class="stats"><div class="stat"><div class="l">Valor</div><div class="v">${fmtK(carValue(c))}</div></div><div class="stat"><div class="l">Visitação/dia</div><div class="v ok">+${fmt(Math.round(carValue(c) * .0005 * (1 + .2 * S.up.salao)))}</div></div></div>
+    <button class="btn full" data-a="toGarage" data-id="${c.id}" ${full ? 'disabled' : ''}>🔧 Voltar para a garagem${full ? ' (garagem cheia)' : ''}</button>
+    <p class="mut small center">Na garagem dá para consertar ou vender. Metas já ganhas não são perdidas.</p>`;
+}
+
+// ---------- tela: melhorias ----------
+function scrMelhorias() {
+  const total = Object.values(S.up).reduce((a, b) => a + b, 0);
+  const next = GNAMES.find(([k]) => k > total);
+  let h = `<div class="sec-h"><h2>⬆️ Melhorias</h2><span class="mut small">contas: ${fmt(dailyCost())}/dia</span></div>
+  <div class="card"><div class="between"><b>${garageName()}</b><span class="mut small">${total} melhorias</span></div>
+  ${next ? `<div class="mut small">Próximo nível: ${next[1]} com ${next[0]} melhorias</div><div class="bar" style="height:8px;margin-top:6px"><i style="width:${Math.min(100, total / next[0] * 100)}%;background:var(--acc)"></i></div>` : '<div class="ok small">Nível máximo da garagem!</div>'}</div>`;
+  for (const u of UPG) {
+    const l = S.up[u.k], max = u.cost.length, done = l >= max, cost = done ? 0 : u.cost[l];
+    h += `<div class="card upg"><div class="row"><span class="ui">${u.i}</span><div class="grow"><div class="between"><b>${u.n}</b><span class="mut small">nível ${l}/${max}</span></div>
+      <div class="lvl">${Array.from({ length: max }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('')}</div>
+      <div class="small" style="margin-top:6px">${done ? '<span class="ok">Completo!</span>' : u.eff(l)}</div>
+      ${!done && u.day ? `<div class="mut tiny">Custo diário +${fmt(u.day)}</div>` : ''}</div></div>
+      ${done ? '' : `<button class="btn ${S.money >= cost ? 'pri' : ''} full" style="margin-top:10px" data-a="upg" data-k="${u.k}" ${S.money >= cost ? '' : 'disabled'}>Comprar por ${fmt(cost)}</button>`}
+    </div>`;
+  }
+  return h;
+}
+const SCREENS = { mercado: scrMercado, garagem: scrGaragem, compradores: scrCompradores, colecao: scrColecao, melhorias: scrMelhorias };
+
+// ---------- ações ----------
+function inspect(id) {
+  const o = offerById(id); if (!o || o.inspected) return;
+  const c = inspCost();
+  if (S.money < c) return toast('Dinheiro insuficiente para a inspeção.', 'bad');
+  S.money -= c;
+  const before = carValue(o.car, true);
+  o.inspected = true; o.car.revealed = true;
+  const after = carValue(o.car);
+  snd('tool');
+  if (o.car.def.length) {
+    o.min = Math.round(o.min * Math.pow(after / before, .8));
+    const docs = o.car.def.find(d => d.part === 'docs');
+    if (docs) o.min = Math.max(Math.round(o.ask * .4), o.min - docs.fee * .5);
+    toast(`⚠️ O inspetor achou ${o.car.def.length} problema${o.car.def.length > 1 ? 's' : ''}. Com o laudo, o vendedor fica mais flexível na pechincha.`, 'bad');
+  } else toast('✅ Inspeção limpa! O carro é o que parece.', 'good');
+  save(); refresh();
+}
+let HAG = null;
+const SAY = {
+  ok: ['"Fechado! Pode levar."', '"Tá bom, você venceu. É seu."', '"Negócio feito, aperta aqui."'],
+  counter: ['"Por esse valor não dá... mas por {p} eu fecho."', '"Vamos fazer assim: {p} e não se fala mais nisso."', '"Meu último preço é {p}."'],
+  no: ['"Nem pensar! O preço é esse."', '"Tá doido? Não vendo por isso."', '"Desse jeito eu fico com ele."'],
+  left: ['"Isso é uma ofensa! Passar bem."', '"Vai procurar carro de graça em outro lugar!"'],
+};
+function openHaggle(id) { const o = offerById(id); if (!o || o.haggled) return; HAG = { id, pct: 88, res: null }; openSheet(sheetHaggle); }
+function sheetHaggle() {
+  const o = offerById(HAG.id);
+  if (HAG.res && HAG.res.t === 'left') return sheetHead('🤝 Pechincha') + `<div class="hero">😤</div><div class="quote">${HAG.res.say}</div><p class="center mut">${esc(HAG.res.seller)} foi embora com o carro.</p><button class="btn full" data-a="close">Ok</button>`;
+  if (!o) return sheetHead('🤝 Pechincha') + '<p class="mut">Essa oferta não está mais disponível.</p>';
+  let h = sheetHead('🤝 Pechinchar com ' + esc(o.seller));
+  if (HAG.res) {
+    const r = HAG.res;
+    if (r.t === 'ok') h += `<div class="hero">🤝</div><div class="quote">${r.say}</div><div class="big-n ok">${fmt(o.deal)}</div><p class="center mut small">O preço fica combinado até o fim do dia.</p>
+      <button class="btn pri full" data-a="buy" data-id="${o.id}" ${S.cars.length >= nSlots() || S.money < o.deal ? 'disabled' : ''}>Comprar agora por ${fmtK(o.deal)}</button><button class="btn full" style="margin-top:8px" data-a="close">Depois</button>`;
+    else if (r.t === 'counter') h += `<div class="hero">🤔</div><div class="quote">${r.say}</div><div class="big-n warn">${fmt(o.counter)}</div><p class="center mut small">Pedia ${fmt(o.ask)}.</p>
+      <div class="btns"><button class="btn pri" data-a="hagAccept" ${S.cars.length >= nSlots() || S.money < o.counter ? 'disabled' : ''}>Aceitar e comprar</button><button class="btn" data-a="hagRefuse">Recusar</button></div>
+      ${S.cars.length >= nSlots() ? '<p class="warn small center">Garagem cheia.</p>' : S.money < o.counter ? '<p class="warn small center">Dinheiro insuficiente.</p>' : ''}`;
+    else h += `<div class="hero">🙅</div><div class="quote">${r.say}</div><p class="center mut">O preço continua ${fmt(o.ask)}.</p><button class="btn full" data-a="close">Ok</button>`;
+    return h;
+  }
+  const val = roundP(o.ask * HAG.pct / 100);
+  h += `<div class="carbox">${carSVG(o.car)}</div><p class="center">${esc(o.seller)} pede <b>${fmt(o.ask)}</b> no ${mname(o.car.m)}.</p>
+    <div class="big-n" id="hagV">${fmt(val)}</div><div class="center mut" id="hagP">−${100 - HAG.pct}% do preço pedido</div>
+    <input type="range" class="rng" min="50" max="99" step="1" value="${HAG.pct}" data-in="hag" aria-label="Sua proposta">
+    <div class="chips" style="justify-content:center">${[5, 10, 15, 20, 30].map(d => `<button class="cbtn" data-a="hagSet" data-v="${100 - d}">−${d}%</button>`).join('')}</div>
+    <p class="mut small center">Só dá para pechinchar <b>uma vez</b> com cada vendedor. Proposta baixa demais pode ofender. ${o.inspected && o.car.def.length ? 'Com o laudo da inspeção ele tende a ceder mais.' : ''}</p>
+    <button class="btn pri full" data-a="hagGo">Fazer proposta</button>`;
+  return h;
+}
+function hagGo() {
+  const o = offerById(HAG.id); if (!o || o.haggled) return;
+  const price = roundP(o.ask * HAG.pct / 100);
+  o.haggled = true;
+  if (price >= o.min) { o.deal = price; HAG.res = { t: 'ok', say: pick(SAY.ok) }; snd('ok'); }
+  else if (price >= o.min - o.ask * .12) {
+    o.counter = Math.min(o.ask - 100, roundP(o.min + (o.ask - o.min) * R(.1, .45)));
+    if (o.counter <= price) o.counter = roundP(o.min);
+    HAG.res = { t: 'counter', say: pick(SAY.counter).replace('{p}', fmt(o.counter)) }; snd('click');
+  } else if (price < o.ask * .62 && Math.random() < .5) {
+    S.market = S.market.filter(x => x !== o);
+    HAG.res = { t: 'left', say: pick(SAY.left), seller: o.seller }; snd('bad');
+  } else { HAG.res = { t: 'no', say: pick(SAY.no) }; snd('bad'); }
+  save(); refresh();
+}
+function buy(id) {
+  const o = offerById(id); if (!o) return;
+  const price = o.deal ?? o.ask;
+  if (S.cars.length >= nSlots()) return toast('Garagem cheia! Venda um carro ou compre mais vagas.', 'bad');
+  if (S.money < price) return toast('Dinheiro insuficiente.', 'bad');
+  S.money -= price;
+  const car = o.car;
+  const wasRevealed = car.revealed;
+  car.paid = price; car.inv = 0; car.bday = S.day; car.job = null;
+  const hidden = wasRevealed ? [] : car.def.filter(d => d.part !== 'docs');
+  const docs = car.def.find(d => d.part === 'docs');
+  if (docs) { S.money -= docs.fee; car.inv += docs.fee; }
+  car.revealed = true;
+  S.cars.push(car);
+  S.market = S.market.filter(x => x !== o);
+  S.stats.bought++; if (o.barn) S.stats.barn++;
+  S.owned[car.m] = 1;
+  snd('cash'); vib(30);
+  save();
+  openSheet(() => {
+    let h = sheetHead('🔑 Carro comprado!') + `<div class="carbox big">${carSVG(car)}</div><div class="center"><b>${mname(car.m)}</b> ${rarBadge(M[car.m].rar)}<div class="mut small">por ${fmt(price)}</div></div>`;
+    if (hidden.length) h += `<div class="insp bdc" style="margin-top:12px">😬 <b>Surpresa na oficina!</b> O mecânico achou o que o vendedor escondeu:<br>${hidden.map(d => '• ' + d.txt + (d.part === 'km' ? ` (+${num(d.amt)} km)` : ` (${PT[d.part].n.toLowerCase()} −${d.amt})`)).join('<br>')}<br><span class="tiny">Dica: inspecione antes de comprar.</span></div>`;
+    else if (!wasRevealed) h += `<div class="insp okc" style="margin-top:12px">😮‍💨 Sorte: o carro não tinha nenhum defeito escondido.</div>`;
+    if (docs) h += `<div class="insp bdc" style="margin-top:8px">📄 Multas e documentação atrasada: −${fmt(docs.fee)}</div>`;
+    h += `<div class="btns"><button class="btn pri" data-a="goGarage">Ver na garagem</button><button class="btn" data-a="close">Continuar comprando</button></div>`;
+    return h;
+  });
+  refresh();
+}
+function doRepair(id, pk, t) {
+  const car = carById(id); if (!car) return;
+  const o = repairOpts(car, pk).find(x => x.t === t);
+  if (!o || o.why) return toast(o ? o.why : 'Indisponível', 'bad');
+  if (S.money < o.cost) return toast('Dinheiro insuficiente.', 'bad');
+  S.money -= o.cost; car.inv += o.cost; S.stats.repairs++;
+  if (t === 'diy') {
+    S.diyDay = S.day;
+    const f = S.up.ferr, cur = car.p[pk];
+    const delta = RI(-6 + 3 * f, 28 + 3 * f);
+    const nv = clamp(cur + delta, 1, Math.max(cur, 75));
+    car.p[pk] = nv;
+    snd(nv >= cur ? 'tool' : 'bad');
+    toast(nv > cur ? `🪛 Ficou bom! ${PT[pk].n}: ${cur} → <b>${nv}</b>` : nv === cur ? `🪛 Não adiantou nada. ${PT[pk].n} continua ${cur}.` : `🪛 Deu ruim! ${PT[pk].n}: ${cur} → <b>${nv}</b>`, nv > cur ? 'good' : 'bad');
+  } else {
+    car.job = { part: pk, t, days: o.days, target: o.target };
+    snd('tool'); vib(20);
+    toast(`👨‍🔧 Serviço iniciado: ${PT[pk].n.toLowerCase()} fica pronto em ${o.days} dia${o.days > 1 ? 's' : ''}.`, 'good');
+  }
+  UI.openPart = null;
+  save(); refresh();
+}
+let CONF = null;
+function confirmSheet(title, html, okLabel, fn, danger) {
+  CONF = fn;
+  openSheet(() => sheetHead(title) + html + `<div class="btns"><button class="btn ${danger ? 'dng' : 'pri'}" data-a="confOk">${okLabel}</button><button class="btn" data-a="close">Cancelar</button></div>`);
+}
+function quickSell(id) {
+  const car = carById(id); if (!car || car.job) return;
+  const price = Math.round(carValue(car) * .7 / 100) * 100, lucro = price - car.paid - car.inv;
+  confirmSheet('💸 Venda rápida', `<p>Uma revendedora compra o <b>${mname(car.m)}</b> na hora por <b>${fmt(price)}</b> (70% do valor).</p><p class="${lucro >= 0 ? 'ok' : 'bad'}">Resultado: ${lucro >= 0 ? '+' : ''}${fmt(lucro)}</p><p class="mut small">Compradores na aba 🤝 costumam pagar bem mais.</p>`, 'Vender agora', () => {
+    S.money += price; S.stats.sold++; S.stats.profit += lucro; S.stats.best = Math.max(S.stats.best, lucro);
+    S.cars = S.cars.filter(c => c !== car);
+    snd('cash'); toast(`💸 Vendido por ${fmt(price)}.`, 'good');
+    closeSheet(); save(); refresh();
+  }, true);
+}
+function toCol(id) {
+  const car = carById(id); if (!car || car.job) return;
+  if (S.col.length >= nCol()) return toast('Salão de exposição cheio. Amplie em Melhorias.', 'bad');
+  S.cars = S.cars.filter(c => c !== car); S.col.push(car); S.owned[car.m] = 1;
+  snd('ok'); toast(`🏆 ${mname(car.m)} agora está em exposição!`, 'good');
+  closeSheet(); checkMetas(); save(); refresh();
+}
+function toGarage(id) {
+  const c = S.col.find(x => x.id === id); if (!c) return;
+  if (S.cars.length >= nSlots()) return toast('Garagem cheia.', 'bad');
+  S.col = S.col.filter(x => x !== c); S.cars.push(c);
+  toast(`🔧 ${mname(c.m)} voltou para a garagem.`);
+  closeSheet(); save(); refresh();
+}
+function checkMetas() {
+  for (const mt of METAS) {
+    if (S.sets[mt.k] || !mt.chk(S.col)) continue;
+    S.sets[mt.k] = true; S.money += mt.rw; S.rep = clamp(S.rep + mt.rep, 0, 100);
+    snd('win'); vib([30, 50, 30]);
+    if (mt.k === 'dream' && !S.won) {
+      S.won = true;
+      openSheet(() => sheetHead('👑 Coleção dos sonhos!') + `<div class="hero">🏆🚗✨</div><p class="center"><b>Você reuniu os 5 lendários!</b><br>Da garagem velha com 2 vagas ao maior salão do país em ${S.day} dias.</p><div class="big-n ok">+${fmt(mt.rw)}</div><p class="center mut small">Pode continuar jogando à vontade.</p><button class="btn pri full" data-a="close">Continuar</button>`);
+    } else toast(`🎯 Meta cumprida: <b>${mt.n}</b>! +${fmt(mt.rw)} e +${mt.rep} de reputação.`, 'good');
+  }
+}
+function sellTo(b, car, price) {
+  const m = M[car.m], c = condPct(car), lucro = price - car.paid - car.inv;
+  let dr = 0;
+  if (b.type !== 'pechincheiro') {
+    if (c >= 90) dr += 1 + m.rar; else if (c >= 75) dr += .5 + m.rar * .5;
+    if (minPart(car) < 30) dr -= 2;
+  }
+  if (m.rar === 4) dr += 3;
+  S.rep = clamp(S.rep + dr, 0, 100);
+  S.money += price; S.stats.sold++; S.stats.profit += lucro; S.stats.best = Math.max(S.stats.best, lucro);
+  S.cars = S.cars.filter(x => x !== car);
+  S.buyers = S.buyers.filter(x => x !== b);
+  snd('cash'); vib([20, 40, 20]);
+  PROP.done = sheetHead('💰 Vendido!') + `<div class="carbox">${carSVG(car)}</div><p class="center"><b>${mname(car.m)}</b> foi para ${esc(b.name)}.</p><div class="big-n ok">${fmt(price)}</div>
+    <p class="center ${lucro >= 0 ? 'ok' : 'bad'}" style="font-weight:800">Lucro: ${lucro >= 0 ? '+' : ''}${fmt(lucro)}</p>
+    ${dr ? `<p class="center small ${dr > 0 ? 'ok' : 'bad'}">${dr > 0 ? `⭐ Cliente satisfeito: +${dr.toFixed(1).replace('.0', '')} de reputação` : `😠 Cliente reclamou de peça ruim: ${dr.toFixed(1).replace('.0', '')} de reputação`}</p>` : ''}
+    <button class="btn pri full" data-a="close">Show!</button>`;
+  save(); refresh();
+}
+const BSAY = {
+  offer: ['"Gostei! Te pago {p}."', '"Esse aqui me interessa. Ofereço {p}."', '"Faço {p} à vista, que tal?"'],
+  capped: ['"Meu orçamento é {p}, não passo disso."'],
+  yes: ['"Tá bom, você me convenceu! Fechado em {p}."', '"Caro... mas eu quero. {p}, fechado."'],
+  keep: ['"Não, minha oferta continua {p}."', '"Mais que isso não dá. {p}."'],
+  leave: ['"Aí não, amigo. Vou procurar em outro lugar."', '"Muito caro. Desisto, obrigado."'],
+};
+function propose(bid, cid) {
+  const b = buyerById(bid), car = carById(cid); if (!b || !car) return;
+  const r = compat(b, car); if (!r.ok) return toast(r.r, 'bad');
+  PROP = { b: bid, c: cid, price: r.price, msg: pick(r.capped ? BSAY.capped : BSAY.offer).replace('{p}', fmt(r.price)), done: null };
+  snd('click');
+  openSheet(sheetProposal);
+}
+function askMore(pct) {
+  const b = buyerById(PROP.b), car = carById(PROP.c); if (!b || !car || b.asked[car.id]) return;
+  b.asked[car.id] = true;
+  const np = roundP(PROP.price * (1 + pct / 100));
+  let ch = pct === 10 ? .6 : .3;
+  ch += { colecionador: .15, entusiasta: .08, pechincheiro: -.2, lojista: -.1, comum: 0 }[b.type];
+  if (np > b.budget) ch *= .35;
+  if (Math.random() < ch) {
+    PROP.msg = pick(BSAY.yes).replace('{p}', fmt(np));
+    sellTo(b, car, np);
+    return;
+  }
+  if (Math.random() < .5) {
+    S.buyers = S.buyers.filter(x => x !== b);
+    snd('bad');
+    PROP.done = sheetHead(`${b.av} ${esc(b.name)}`) + `<div class="hero">🚶</div><div class="quote">${pick(BSAY.leave)}</div><p class="center mut">O comprador foi embora.</p><button class="btn full" data-a="close">Ok</button>`;
+  } else { PROP.msg = pick(BSAY.keep).replace('{p}', fmt(PROP.price)); snd('click'); }
+  save(); refresh();
+}
+
+// ---------- passagem do dia ----------
+const EVENTS = [
+  { w: 3, f: () => { S.feira = 3; return '🏁 Feira de carros antigos na cidade! Clássicos valem 20% a mais por 3 dias.'; } },
+  { w: 3, f: () => { if (S.rep < 15) return null; S.rep = clamp(S.rep + 3, 0, 100); return '📰 Uma revista fez matéria sobre sua garagem: +3 de reputação.'; } },
+  { w: 3, f: () => { const v = RI(2, 6) * 100; S.money -= v; return `💧 Goteira no telhado! Conserto: −${fmt(v)}.`; } },
+  { w: 3, f: () => { S.promo = 2; return '🏷️ Promoção na loja de peças: serviços 20% mais baratos hoje e amanhã.'; } },
+  { w: 2, f: () => { S.market.push(genOffer({ minRar: 2 })); return '🔨 Leilão relâmpago: uma oferta especial de carro raro apareceu no Mercado!'; } },
+  { w: 2, f: () => { S.buyers.push(genBuyer(true)); return '🎩 Um colecionador VIP chegou procurando carros raros.'; } },
+  { w: 2, f: () => { const cs = S.cars.filter(c => !c.job); if (!cs.length) return null; const c = pick(cs), d = RI(4, 10); c.p.pintura = Math.max(1, c.p.pintura - d); return `🌩️ Granizo! A pintura do ${mname(c.m)} perdeu ${d} pontos.`; } },
+  { w: 1, f: () => { const v = RI(3, 12) * 100; S.money += v; return `🎁 Um cliente antigo indicou sua garagem e deixou ${fmt(v)} de agrado.`; } },
+  { w: 1, f: () => { if (S.rep < 25) return null; S.market.push(genOffer({ barn: true })); return '📞 Um contato ligou: tem um achado de celeiro esperando no Mercado!'; } },
+];
+function nextDay() {
+  if (S.over) return;
+  const L = [];
+  S.day++;
+  if (S.promo > 0) S.promo--;
+  if (S.feira > 0) S.feira--;
+  const cost = dailyCost();
+  S.money -= cost;
+  L.push(['🧾 Contas do dia (aluguel, luz, salários)', -cost]);
+  const inc = colIncome();
+  if (inc > 0) { S.money += inc; L.push(['🏛️ Visitação da coleção', inc]); }
+  const rareCol = S.col.filter(c => M[c.m].rar >= 2).length;
+  if (rareCol) S.rep = clamp(S.rep + .1 * rareCol, 0, 100);
+  for (const c of S.cars) if (c.job) {
+    c.job.days--;
+    if (c.job.days <= 0) { const j = c.job; c.p[j.part] = Math.max(c.p[j.part], j.target); c.job = null; L.push([`✅ ${mname(c.m)}: ${PT[j.part].n.toLowerCase()} pronto (${j.target})`]); }
+  }
+  S.buyers.forEach(b => b.days--);
+  const gone = S.buyers.filter(b => b.days <= 0);
+  if (gone.length) L.push([`🚶 ${gone.map(b => esc(b.name)).join(', ')} desisti${gone.length > 1 ? 'ram' : 'u'} de esperar`]);
+  S.buyers = S.buyers.filter(b => b.days > 0);
+  let nb = 1 + (S.rep >= 30) + (S.rep >= 60) + S.up.mkt * .7 + R(-.5, .8);
+  nb = Math.max(1, Math.round(nb));
+  const cap = 3 + S.up.mkt + Math.floor(S.rep / 40);
+  let added = 0;
+  for (let i = 0; i < nb && S.buyers.length < cap; i++) { S.buyers.push(genBuyer()); added++; }
+  if (added) L.push([`🤝 ${added} novo${added > 1 ? 's' : ''} comprador${added > 1 ? 'es' : ''} interessado${added > 1 ? 's' : ''}`]);
+  for (const k in S.trend) S.trend[k] = clamp(S.trend[k] * R(.965, 1.04) + (1 - S.trend[k]) * .05, .8, 1.3);
+  fillMarket();
+  if (S.market.some(o => o.barn)) L.push(['🏚️ <b>Achado de celeiro no Mercado!</b>']);
+  else L.push([`🛒 ${S.market.length} carros novos no Mercado`]);
+  if (Math.random() < .35) {
+    for (let t = 0; t < 4; t++) { const ev = EVENTS[wpick(EVENTS.map(e => e.w))]; const msg = ev.f(); if (msg) { L.push([msg]); break; } }
+  }
+  if (S.money < 0) {
+    S.debt++;
+    L.push([`🚨 <b class="bad">Você está no vermelho há ${S.debt} dia${S.debt > 1 ? 's' : ''}.</b> Venda algo! Com 7 dias o banco toma seus carros.`]);
+  } else S.debt = 0;
+  if (S.debt >= 7) {
+    // o banco toma carros (garagem primeiro, depois coleção) e vende a 60% até cobrir a dívida
+    const pool = S.cars.slice().sort((a, z) => carValue(a) - carValue(z)).concat(S.col.slice().sort((a, z) => carValue(a) - carValue(z)));
+    for (const c of pool) {
+      if (S.money >= 0) break;
+      const v = Math.round(carValue(c) * .6 / 100) * 100;
+      S.money += v; S.stats.profit += v - (c.paid || 0) - (c.inv || 0);
+      S.cars = S.cars.filter(x => x !== c); S.col = S.col.filter(x => x !== c);
+      L.push([`🏦 O banco tomou o ${mname(c.m)} para cobrir a dívida`, v]);
+    }
+    if (S.money >= 0) { S.debt = 0; S.rep = clamp(S.rep - 5, 0, 100); L.push(['😓 Dívida quitada pelo banco, mas sua reputação caiu 5 pontos.']); }
+    else S.over = true;
+  }
+  save();
+  snd('day');
+  UI.openPart = null;
+  if (S.over) { refresh(); openSheet(sheetGameOver); return; }
+  openSheet(() => sheetHead(`☀️ Bom dia! Dia ${S.day}`) + L.map(([t, v]) => `<div class="rep-line"><span>${t}</span>${v !== undefined ? `<b class="${v >= 0 ? 'ok' : 'bad'}">${v >= 0 ? '+' : ''}${fmt(v)}</b>` : ''}</div>`).join('') + `<div class="rep-line" style="margin-top:6px"><b>Saldo</b><b class="${S.money >= 0 ? '' : 'bad'}">${fmt(S.money)}</b></div><button class="btn pri full" style="margin-top:12px" data-a="close">Bora trabalhar! 🔧</button>`);
+  refresh();
+}
+function sheetGameOver() {
+  return `<div class="grab"></div><h3 class="center">💸 Falência</h3><div class="hero">🏚️</div><p class="center">Foram 7 dias seguidos no vermelho, o banco tomou tudo o que tinha e fechou a garagem no dia ${S.day}.</p>
+    <div class="rep-line"><span>Carros vendidos</span><b>${S.stats.sold}</b></div><div class="rep-line"><span>Lucro em vendas</span><b>${fmt(S.stats.profit)}</b></div>
+    <button class="btn pri full" style="margin-top:12px" data-a="newGameNow">Começar de novo</button>`;
+}
+
+// ---------- configurações ----------
+function sheetHelp() {
+  return sheetHead('📖 Como jogar') + `<p>Você começa com uma garagem velha, <b>2 vagas</b> e <b>R$ 10.000</b>. Compre carros usados, reforme, venda com lucro e monte a coleção dos sonhos.</p>
+  <ul class="list">
+    <li><b>🛒 Mercado</b>: novas ofertas todo dia, com ano, km, raridade e nota de cada peça (0 a 100). A <b>inspeção</b> revela defeitos escondidos. Você pode <b>pechinchar uma vez</b>: o vendedor aceita, faz contraproposta ou recusa (e pode se ofender). Às vezes aparece um <b>achado de celeiro</b>: raro, barato e destruído.</li>
+    <li><b>🔧 Garagem</b>: toque no carro e conserte cada peça. <b>Faça você mesmo</b>: barato, na hora, mas o resultado varia (1 por dia). <b>Reparo do mecânico</b>: +40 garantido, leva dias, vai até 80. <b>Restauração completa</b>: até 100, mais cara (precisa de ferramentas; a pintura precisa da cabine).</li>
+    <li><b>🤝 Compradores</b>: cada um quer um tipo de carro, uma condição mínima e tem um orçamento. Ofereça o carro certo e, se tiver coragem, peça mais. Carros bem restaurados aumentam sua reputação.</li>
+    <li><b>🏆 Coleção</b>: exponha carros no salão: rendem visitação todo dia, reputação e prêmios por metas. O objetivo final é ter os <b>5 lendários</b>.</li>
+    <li><b>⬆️ Melhorias</b>: vagas, mecânicos, ferramentas, elevador, cabine de pintura, inspetor, marketing, contatos e salão.</li>
+    <li><b>Próximo dia ▶</b>: os serviços andam, chegam ofertas e compradores, e as contas do dia são pagas. Ficar 7 dias no vermelho faz o banco tomar seus carros; sem carros para cobrir a dívida, é falência.</li>
+  </ul>
+  <p class="mut small">O jogo salva sozinho no aparelho e funciona sem internet.</p>
+  <button class="btn pri full" data-a="close">Entendi!</button>`;
+}
+function sheetSettings() {
+  const sa = location.protocol.startsWith('http');
+  return sheetHead('⚙️ Configurações') + `
+  <div class="tgl"><span>🔊 Efeitos sonoros</span><button class="btn sm ${S.settings.sound ? 'okb' : ''}" data-a="tglSound">${S.settings.sound ? 'Ligado' : 'Desligado'}</button></div>
+  <div class="tgl"><span>📳 Vibração</span><button class="btn sm ${S.settings.vib ? 'okb' : ''}" data-a="tglVib">${S.settings.vib ? 'Ligada' : 'Desligada'}</button></div>
+  <div class="tgl"><span>📖 Como jogar</span><button class="btn sm" data-a="help">Abrir</button></div>
+  <div class="tgl"><span>📤 Exportar save</span><button class="btn sm" data-a="export">Baixar arquivo</button></div>
+  <div class="tgl"><span>📥 Importar save</span><button class="btn sm" data-a="import">Abrir arquivo</button></div>
+  <div class="card" style="margin-top:12px"><b>📶 Jogar sem internet</b>
+    <p class="small mut">O jogo inteiro está neste arquivo e salva no próprio aparelho. ${sa ? 'Para virar app: no Chrome, menu ⋮ → <b>Instalar app</b> (ou "Adicionar à tela inicial"); no iPhone, Compartilhar → <b>Adicionar à Tela de Início</b>. Depois da primeira visita ele abre sem Wi-Fi.' : 'Você abriu o arquivo direto do aparelho, então ele já funciona sem internet.'}</p></div>
+  <button class="btn dng full" style="margin-top:6px" data-a="newGame">🗑️ Começar um jogo novo</button>
+  <p class="mut tiny center" style="margin-top:10px">Garagem Tycoon · marcas e modelos fictícios</p>`;
+}
+function exportSave() {
+  const data = JSON.stringify(S);
+  try {
+    const blob = new Blob([data], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `garagem-tycoon-dia-${S.day}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('📤 Save exportado.', 'good');
+  } catch (e) {
+    if (navigator.clipboard) navigator.clipboard.writeText(data).then(() => toast('📋 Save copiado para a área de transferência.', 'good'));
+  }
+}
+$('#impFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (typeof d.money !== 'number' || !Array.isArray(d.cars) || !Array.isArray(d.market)) throw 0;
+      localStorage.setItem(KEY, JSON.stringify(d));
+      load(); closeSheet(); TAB = 'mercado'; refresh(); toast('📥 Save carregado!', 'good');
+    } catch (err) { toast('Arquivo de save inválido.', 'bad'); }
+    e.target.value = '';
+  };
+  rd.readAsText(f);
+});
+
+// ---------- eventos de toque ----------
+const A = {
+  tab: el => { TAB = el.dataset.t; window.scrollTo(0, 0); snd('click'); refresh(); },
+  nextDay: () => nextDay(),
+  settings: () => openSheet(sheetSettings),
+  help: () => openSheet(sheetHelp),
+  close: () => closeSheet(),
+  inspect: el => inspect(+el.dataset.id),
+  haggle: el => openHaggle(+el.dataset.id),
+  hagSet: el => { HAG.pct = +el.dataset.v; refresh(); },
+  hagGo: () => hagGo(),
+  hagAccept: () => { const o = offerById(HAG.id); if (!o) return; o.deal = o.counter; buy(o.id); },
+  hagRefuse: () => { const o = offerById(HAG.id); if (o) o.counter = null; closeSheet(); save(); refresh(); },
+  buy: el => buy(+el.dataset.id),
+  goGarage: () => { closeSheet(); TAB = 'garagem'; window.scrollTo(0, 0); refresh(); },
+  car: el => { UI.openPart = null; const id = +el.dataset.id; openSheet(() => sheetCar(id)); },
+  part: el => { UI.openPart = UI.openPart === el.dataset.p ? null : el.dataset.p; snd('click'); refresh(); },
+  repair: el => doRepair(+el.dataset.id, el.dataset.p, el.dataset.t),
+  toCol: el => toCol(+el.dataset.id),
+  quickSell: el => quickSell(+el.dataset.id),
+  confOk: () => { const f = CONF; CONF = null; if (f) f(); },
+  pickCar: el => { const id = +el.dataset.id; openSheet(() => sheetPickCar(id)); },
+  propose: el => propose(+el.dataset.id, +el.dataset.c),
+  sellNow: () => { const b = buyerById(PROP.b), c = carById(PROP.c); if (b && c) sellTo(b, c, PROP.price); },
+  askMore: el => askMore(+el.dataset.v),
+  colCar: el => { const id = +el.dataset.id; openSheet(() => sheetColCar(id)); },
+  toGarage: el => toGarage(+el.dataset.id),
+  upg: el => {
+    const u = UPG.find(x => x.k === el.dataset.k), l = S.up[u.k];
+    if (l >= u.cost.length) return;
+    if (S.money < u.cost[l]) return toast('Dinheiro insuficiente.', 'bad');
+    S.money -= u.cost[l]; S.up[u.k]++;
+    snd('win'); vib(30); toast(`${u.i} ${u.n}: nível ${S.up[u.k]}!`, 'good');
+    save(); refresh();
+  },
+  tglSound: () => { S.settings.sound = !S.settings.sound; save(); snd('click'); refresh(); },
+  tglVib: () => { S.settings.vib = !S.settings.vib; save(); vib(30); refresh(); },
+  export: () => exportSave(),
+  import: () => $('#impFile').click(),
+  newGame: () => confirmSheet('🗑️ Jogo novo', '<p>Isso apaga o jogo atual e começa do zero, na garagem velha com R$ 10.000.</p><p class="mut small">Dica: exporte o save antes, se quiser guardar.</p>', 'Apagar e recomeçar', () => { startNew(); S.tut = true; save(); closeSheet(); TAB = 'mercado'; refresh(); openSheet(sheetHelp); }, true),
+  newGameNow: () => { startNew(); S.tut = true; save(); sheetFn = null; closeSheet(); TAB = 'mercado'; refresh(); openSheet(sheetHelp); },
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || el.disabled) return;
+  const f = A[el.dataset.a];
+  if (f) { e.preventDefault(); f(el); }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.in === 'hag' && HAG) {
+    HAG.pct = +e.target.value;
+    const o = offerById(HAG.id); if (!o) return;
+    $('#hagV').textContent = fmt(roundP(o.ask * HAG.pct / 100));
+    $('#hagP').textContent = `−${100 - HAG.pct}% do preço pedido`;
+  }
+});
+
+// ---------- início ----------
+if (!load()) startNew();
+refresh();
+if (S.over) openSheet(sheetGameOver);
+else if (!S.tut) { S.tut = true; save(); openSheet(sheetHelp); }
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+}
+</script>
+</body>
+</html>

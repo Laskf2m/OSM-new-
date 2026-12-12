@@ -16,6 +16,23 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 | 7 | Diretoria, estádio, patrocinadores, médico, advogado, analista, sala de imprensa, rivais, configurações, nível do manager, vários saves, exportar/importar, PWA offline | ✅ |
 | 8 | Polimento: sons, animação de gol, calendário, melhores notas, balanceamento (bola parada, limite de craques), publicação | ✅ |
 
+## Garagem Tycoon (jogo extra)
+
+Jogo de carros para celular em pé, em **um único arquivo**: [`public/garagem/index.html`](./public/garagem/index.html)
+(sem bibliotecas, sem build). Começa com uma garagem velha, 2 vagas e R$ 10.000: compre carros usados no
+**Mercado** (inspeção revela defeitos escondidos, pechincha de uma tentativa, achados de celeiro), conserte peça
+por peça na **Garagem** (faça você mesmo, reparo do mecânico ou restauração completa), venda para
+**Compradores** com gostos e orçamentos diferentes, monte a **Coleção** (metas e os 5 lendários) e compre
+**Melhorias**. Salva sozinho no aparelho.
+
+- **Jogar:** depois de publicado, `https://laskf2m.github.io/OSM-new-/garagem/`. O deploy do OSM já leva a pasta
+  junto (tudo em `public/` vai para o site).
+- **Sem internet:** igual ao OSM. Abra o endereço uma vez e instale como app (Chrome: ⋮ → "Instalar app";
+  iPhone: Compartilhar → "Adicionar à Tela de Início"). O `sw.js` guarda o jogo no aparelho. O `index.html`
+  também funciona aberto direto do arquivo, sem servidor.
+- **Atualizar:** depois de mudar o `index.html`, troque a versão em `CACHE` no `public/garagem/sw.js` para os
+  aparelhos baixarem a nova.
+
 ## Como jogar
 
 ```bash
