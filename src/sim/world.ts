@@ -101,7 +101,12 @@ export function applyResult(world: World, f: Fixture, res: MatchResult): void {
   if (res.hp !== undefined) { f.hp = res.hp; f.ap = res.ap; }
   f.played = true;
   const comp = world.competitions[f.comp];
-  if (comp?.kind === 'league') recordLeagueResult(comp, f);
+  if (comp?.kind === 'league') {
+    recordLeagueResult(comp, f);
+    // notas da rodada (Time da Rodada na sala de imprensa)
+    if (comp.roundRatings?.round !== f.round) comp.roundRatings = { round: f.round, list: [] };
+    for (const l of res.players) if (l.minutes >= 30) comp.roundRatings.list.push([l.id, Math.round(l.rating * 10) / 10]);
+  }
   else if (comp && f.group !== undefined && comp.groups?.[f.group]) recordToTable(comp.groups[f.group].table, f);
   else if (comp?.kind === 'swiss' && f.stage === 0) recordToTable(comp.table, f);
 

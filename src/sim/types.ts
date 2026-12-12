@@ -68,7 +68,7 @@ export interface Player {
   morale: number;
   /** últimas notas (mais recente por último), no máximo 5 */
   form: number[];
-  injury: { days: number; kind: string } | null;
+  injury: { days: number; kind: string; treated?: boolean } | null;
   /** jogos de suspensão restantes */
   suspension: number;
   /** amarelos acumulados (por competição) */
@@ -330,6 +330,8 @@ export interface Competition {
   stages?: Stage[];
   ties?: Tie[];
   groups?: Group[];
+  /** notas da última rodada da liga (playerId, nota) para o Time da Rodada */
+  roundRatings?: { round: number; list: [number, number][] };
 }
 
 export interface GameDay {
@@ -426,6 +428,38 @@ export interface CareerState {
   scoutCount: number;
   /** títulos conquistados pelo humano */
   trophies?: { season: number; compId: string; name: string }[];
+  /** experiência e nível do manager (marco 7) */
+  xp?: number;
+  level?: number;
+  board?: BoardState;
+  sponsor?: SponsorDeal | null;
+  /** clubes que o humano já treinou */
+  jobs?: { clubId: string; season: number }[];
+  /** temporada em que o advogado já foi usado */
+  lawyerSeason?: number;
+  /** dia de jogo em que a fisioterapia já foi usada */
+  physioDay?: number;
+}
+
+export interface BoardState {
+  /** confiança da diretoria 0..100 */
+  confidence: number;
+  /** objetivo da temporada, fixado no início dela */
+  objective: { season: number; clubId: string; pos: number } | null;
+  /** demitido: propostas de outros clubes esperando a escolha */
+  fired: { fromClub: string; offers: string[]; day: number } | null;
+}
+
+export interface SponsorDeal {
+  name: string;
+  kind: 'pontual' | 'fixo' | 'vitoria' | 'objetivo';
+  /** valor fixo por temporada (M) */
+  fixed: number;
+  perWin: number;
+  objectiveBonus: number;
+  titleBonus: number;
+  /** última temporada do contrato */
+  untilSeason: number;
 }
 
 export interface LeagueInfo {

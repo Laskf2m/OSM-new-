@@ -1,13 +1,14 @@
 // Ações do humano no mercado: comprar, propor, responder contrapropostas, vender e
 // responder às propostas da CPU. Mercado aberto o ano todo.
 
+import { sellSlots } from './club';
 import type { Club, Offer, Player, World } from '../types';
 import { ovr } from '../player/ratings';
 import { roundMoney } from '../player/value';
 import { SECTOR_OF } from '../team/formations';
 import { clubLevel } from '../team/level';
 import {
-  askingPrice, createOffer, evaluateOffer, executeTransfer, HUMAN_SELL_SLOTS, listingOf, listPlayer,
+  askingPrice, createOffer, evaluateOffer, executeTransfer, listingOf, listPlayer,
   MAX_SQUAD, TRANSFER_TAX, unlistPlayer,
 } from '../market/market';
 import { answerOffer, transferBudget } from '../ai/ai';
@@ -130,7 +131,8 @@ export function sellBlock(world: World, p: Player): string | null {
 }
 
 export function listForSale(world: World, p: Player, price: number): string | null {
-  if (!listingOf(world, p.id) && myListings(world).length >= HUMAN_SELL_SLOTS) return `Você já tem ${HUMAN_SELL_SLOTS} jogadores à venda`;
+  const slots = sellSlots(world);
+  if (!listingOf(world, p.id) && myListings(world).length >= slots) return `Você já tem ${slots} jogadores à venda`;
   const block = sellBlock(world, p);
   if (block) return block;
   if (price <= 0) return 'Preço inválido';

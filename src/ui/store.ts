@@ -6,7 +6,8 @@ import { MatchSim } from '../sim/match/engine';
 import type { NewsItem, TransferRecord, World } from '../sim/types';
 import { advanceDay, createFixtureSim, isSeasonOver } from '../sim/world';
 import { fixtureToday, leaguePosition, boardObjective } from '../sim/career/career';
-import { careerSeasonEnd, ensureCareer } from '../sim/career/progress';
+import { careerSeasonEnd, ensureCareer, type CareerSeasonEnd } from '../sim/career/progress';
+import { acceptJob, fixObjective } from '../sim/career/club';
 import { startNextSeason, type SeasonEndReport } from '../sim/season/endOfSeason';
 import { daysBetween } from '../sim/calendar/season';
 import { saveWorld } from './save';
@@ -42,6 +43,8 @@ export interface SeasonReport {
   end: SeasonEndReport;
   /** créditos de treino ganhos no fim da temporada */
   credits: number;
+  /** avaliação da diretoria, xp e bônus do patrocinador */
+  career: CareerSeasonEnd;
 }
 
 interface Busy {
@@ -86,6 +89,7 @@ interface GameState {
   startLive: () => void;
   finishLive: () => void;
   nextSeason: () => void;
+  takeJob: (clubId: string) => void;
   save: () => Promise<void>;
 }
 
@@ -105,7 +109,7 @@ export const useGame = create<GameState>((set, get) => {
     set({ busy: { label: title, done: 0, total } });
     await nextFrame();
     let lastFrame = performance.now();
-    while (!isSeasonOver(w) && report.days < maxDays && !stop(w, report.days)) {
+    while (!isSeasonOver(w) && report.days < maxDays && !stop(w, report.days) && !w.career?.board?.fired) {
       const gdIndex = w.day;
       const r = advanceDay(w, { keepEventsFor: human ? [human] : [] });
       report.days++;
@@ -237,9 +241,18 @@ export const useGame = create<GameState>((set, get) => {
       const position = human ? leaguePosition(w, human) : 0;
       const objective = human ? boardObjective(w, human) : 0;
       const season = w.season;
-      const credits = careerSeasonEnd(w, position, objective);
+      const career = careerSeasonEnd(w, position, objective);
       const end = startNextSeason(w);
-      set((s) => ({ rev: s.rev + 1, report: null, seasonReport: { season, position, objective, end, credits }, screen: 'home' }));
+      fixObjective(w);
+      set((s) => ({ rev: s.rev + 1, report: null, seasonReport: { season, position, objective, end, credits: career.credits, career }, screen: 'home' }));
+      void get().save();
+    },
+
+    takeJob: (clubId) => {
+      const w = get().world;
+      if (!w) return;
+      acceptJob(w, clubId);
+      set((s) => ({ rev: s.rev + 1, screen: 'home', compId: null }));
       void get().save();
     },
 

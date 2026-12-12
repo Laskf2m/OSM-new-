@@ -7,6 +7,7 @@ import type { TrainingOutcome } from '../player/training';
 import { bestTrainee, trainerAccepts } from '../player/training';
 import { ovr } from '../player/ratings';
 import { runScout } from './scout';
+import { addXp, boardAfterMatch, boardSeasonEnd, ensureBoard, fixObjective, sponsorAfterWin, sponsorSeasonEnd, XP } from './club';
 
 export const START_CREDITS = 10;
 /** créditos por vitória, por objetivo cumprido e por título */
@@ -64,29 +65,55 @@ export function careerAfterMatches(world: World, results: { fixtureId: string; r
     const theirs = f.home === human ? r.result.ag : r.result.hg;
     const { hp, ap } = r.result;
     const pens = hp !== undefined && ap !== undefined ? (f.home === human ? hp - ap : ap - hp) : 0;
-    if (mine > theirs || (mine === theirs && pens > 0)) career.credits += CREDITS.win;
+    const won = mine > theirs || (mine === theirs && pens > 0);
+    const lost = mine < theirs || (mine === theirs && pens < 0);
+    if (won) { career.credits += CREDITS.win; sponsorAfterWin(world); }
+    addXp(world, won ? XP.win : lost ? 0 : XP.draw);
+    const league = world.competitions[f.comp]?.kind === 'league';
+    if (!ensureBoard(world).fired) boardAfterMatch(world, won ? 'V' : lost ? 'D' : 'E', league);
   }
 }
 
 /** a busca do olheiro termina quando o dia chega */
 export function careerAfterDay(world: World): void {
+  fixObjective(world);
   const career = world.career;
   if (!career?.scout || career.scout.results) return;
   if (world.day >= career.scout.readyDay) career.scout.results = runScout(world, career.scout.filters);
 }
 
-/** fim de temporada: créditos pelo objetivo e pelo título; devolve quantos ganhou */
-export function careerSeasonEnd(world: World, position: number, objective: number): number {
-  if (!world.humanClubId || position <= 0) return 0;
+export interface CareerSeasonEnd {
+  credits: number;
+  sponsorBonus: number;
+  xp: number;
+  fired: boolean;
+  confidence: number;
+}
+
+/** fim de temporada: créditos, xp, bônus do patrocinador e avaliação da diretoria */
+export function careerSeasonEnd(world: World, position: number, objective: number): CareerSeasonEnd {
+  const out: CareerSeasonEnd = { credits: 0, sponsorBonus: 0, xp: 0, fired: false, confidence: 0 };
+  if (!world.humanClubId || position <= 0) return out;
   const career = ensureCareer(world);
-  let gain = 0;
-  if (position <= objective) gain += CREDITS.objective;
+  const met = position <= objective;
+  if (met) out.credits += CREDITS.objective;
   if (position === 1) {
-    gain += CREDITS.title;
+    out.credits += CREDITS.title;
     const club = world.clubs[world.humanClubId];
     const comp = club.leagueId ? world.competitions[club.leagueId] : undefined;
     career.trophies = [...(career.trophies ?? []), { season: world.season, compId: club.leagueId ?? '', name: comp?.name ?? 'Liga' }];
   }
-  career.credits += gain;
-  return gain;
+  career.credits += out.credits;
+  // xp pelos títulos da temporada (liga, copas e continentais)
+  const won = (career.trophies ?? []).filter((t) => t.season === world.season);
+  const xpTitles = won.reduce((s, t) => {
+    const fmt = world.competitions[t.compId]?.format;
+    return s + (fmt === 'copa' ? XP.cup : fmt ? XP.continental : XP.title);
+  }, 0);
+  out.xp = (met ? XP.objective : 0) + xpTitles;
+  addXp(world, out.xp);
+  out.sponsorBonus = sponsorSeasonEnd(world, met, won.length);
+  out.fired = boardSeasonEnd(world, position, objective, won.length);
+  out.confidence = ensureBoard(world).confidence;
+  return out;
 }

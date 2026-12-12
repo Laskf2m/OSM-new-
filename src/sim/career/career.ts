@@ -1,10 +1,10 @@
 // Funções da carreira do jogador humano que a interface usa (sem React).
 
 import type { Club, Fixture, World } from '../types';
-import { clubLevel } from '../team/level';
 import { sortTable } from '../competition/league';
 import { ensureCareer, prepareHumanTraining } from './progress';
 import { manageListings } from '../ai/ai';
+import { computeObjective, ensureBoard, fixObjective } from './club';
 import { subRng } from '../rng';
 
 /** assume o comando de um clube: o manager do clube passa a ser o humano */
@@ -24,6 +24,9 @@ export function startCareer(world: World, clubId: string, managerName: string): 
   // o auxiliar escolhe quem treina até o humano mudar na tela de treino
   for (const t of club.trainers) t.playerId = null;
   ensureCareer(world);
+  const b = ensureBoard(world);
+  b.objective = null;
+  fixObjective(world);
   prepareHumanTraining(world);
   // mercado já movimentado no 1º dia (a CPU só lista jogadores conforme os dias passam)
   if (world.day === 0 && world.market.listings.length < 100) {
@@ -90,13 +93,10 @@ export function leaguePosition(world: World, clubId: string): number {
 
 /** objetivo da diretoria: posição esperada pela força do elenco na liga */
 export function boardObjective(world: World, clubId: string): number {
-  const club = world.clubs[clubId];
-  const lg = world.leagues.find((l) => l.id === club.leagueId);
-  if (!lg) return 0;
-  const ranked = lg.clubIds
-    .map((id) => ({ id, lv: clubLevel(world, world.clubs[id]) + world.clubs[id].reputation * 0.05 }))
-    .sort((a, b) => b.lv - a.lv);
-  return ranked.findIndex((x) => x.id === clubId) + 1;
+  // o do humano fica fixo durante a temporada
+  const o = world.career?.board?.objective;
+  if (o && o.clubId === clubId && o.season === world.season) return o.pos;
+  return computeObjective(world, clubId);
 }
 
 /** competição da liga do clube nesta temporada */

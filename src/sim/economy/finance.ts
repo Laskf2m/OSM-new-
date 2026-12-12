@@ -45,13 +45,22 @@ export function sponsorPerSeason(_world: World, c: Club): number {
   return baseIncome(c) / 3;
 }
 
+/** ocupação do estádio: reputação e preço do ingresso (−5 barato … +5 caro) */
+/** patrocínio fixo do humano: contrato assinado ou patrocínios pontuais (85%) */
+export function humanSponsorPerSeason(world: World, c: Club): number {
+  const s = world.career?.sponsor;
+  if (s && s.untilSeason >= world.season) return s.fixed;
+  return sponsorPerSeason(world, c) * 0.85;
+}
+
 export function occupancy(c: Club): number {
-  return Math.min(1, 0.5 + c.reputation / 200);
+  const price = c.stadium.ticketPrice ?? 0;
+  return Math.max(0.2, Math.min(1, (0.5 + c.reputation / 200) * (1 - price * 0.07)));
 }
 
 export function gatePerHomeGame(c: Club): number {
   const leagueF = LEAGUE_GATE[c.leagueId ?? c.group] ?? 0.3;
-  const priceF = 1 + (c.stadium.ticketPrice ?? 0) * 0.1; // ajuste de preço (−5..+5) — usado pela UI no marco 7
+  const priceF = 1 + (c.stadium.ticketPrice ?? 0) * 0.1; // ajuste de preço (−5..+5), escolhido na tela do estádio
   return (c.stadium.capacity / 1000) * ECON.gateBase * leagueF * occupancy(c) * priceF;
 }
 
@@ -77,7 +86,7 @@ export function settleDay(world: World, homeClubsToday: Set<string>): void {
   for (const c of Object.values(world.clubs)) {
     const b = c.finance.season;
     const tv = tvPerSeason(world, c) / n;
-    const sp = sponsorPerSeason(world, c) / n;
+    const sp = (c.id === world.humanClubId ? humanSponsorPerSeason(world, c) : sponsorPerSeason(world, c)) / n;
     const wages = wageBill(world, c) / n;
     const up = upkeepPerSeason(c) / n;
     b.tv += tv; b.sponsor += sp; b.wages += wages; b.upkeep += up;
