@@ -61,6 +61,8 @@ export function runSeasons(n: number, seed: number, log = true): { world: World;
     while (!isSeasonOver(w)) advanceDay(w);
     const champions: Record<string, string> = {};
     for (const c of Object.values(w.competitions)) if (c.kind === 'league') champions[c.id] = sortTable(c, w.fixtures)[0].club;
+    const cups: Record<string, string> = {};
+    for (const id of ['UCL', 'LIB', 'SULA', 'MUNDIAL']) if (w.competitions[id]?.champion) cups[id] = w.competitions[id].champion!;
     const season = w.season;
     const hist = w.market.history.filter((h) => h.season === season);
     const transfers = w.market.countBySeason[season] ?? 0;
@@ -72,6 +74,7 @@ export function runSeasons(n: number, seed: number, log = true): { world: World;
     if (log) {
       console.log(`\n=== ${season}/${String(season + 1).slice(2)}  (${(row.ms / 1000).toFixed(1)} s)`);
       console.log('Campeões: ' + Object.entries(champions).map(([k, v]) => `${k} ${short(v)}`).join(' | '));
+      console.log('Continentais: ' + Object.entries(cups).map(([k, v]) => `${k} ${short(v)}`).join(' | '));
       console.log('Overall médio por liga: ' + Object.entries(row.leagueOvr).map(([k, v]) => `${k} ${v.avg.toFixed(1)} (${v.bottom}–${v.top})`).join(' | '));
       console.log(`Caixa por clube: médio ${row.cash.avg.toFixed(1)}M, mín ${row.cash.min.toFixed(1)}M, máx ${row.cash.max.toFixed(1)}M, negativos ${row.cash.negative}`);
       console.log(`Transferências: ${transfers} (${fees.toFixed(0)}M em taxas) | jogadores ${row.players} | 85+: ${row.over85} | 80+: ${row.over80} | mais 85+ num clube: ${row.maxOver85Club.club} (${row.maxOver85Club.n})`);

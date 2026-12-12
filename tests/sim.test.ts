@@ -100,9 +100,9 @@ describe('dados', () => {
 
 describe('mundo', () => {
   const w = createWorld(raw, { seed: 42 });
-  it('cria 7 ligas, 160 clubes e elencos completos', () => {
+  it('cria 7 ligas, 163 clubes (com 3 convidados do Mundial) e elencos completos', () => {
     expect(w.leagues.length).toBe(7);
-    expect(Object.keys(w.clubs).length).toBe(160);
+    expect(Object.keys(w.clubs).length).toBe(163);
     for (const c of Object.values(w.clubs)) {
       expect(c.squad.length).toBeGreaterThanOrEqual(24);
       expect(c.squad.filter((id) => w.players[id].pos === 'GL').length).toBeGreaterThanOrEqual(2);
@@ -132,7 +132,7 @@ describe('mundo', () => {
     const dates = w.calendar.map((d) => d.date);
     expect([...dates].sort()).toEqual(dates);
     expect(dates[0] >= '2026-08-01').toBe(true);
-    expect(dates[dates.length - 1] <= '2027-05-31').toBe(true);
+    expect(dates[dates.length - 1] <= '2027-06-30').toBe(true); // Mundial em junho
   });
   it('formações têm 11 slots e 1 goleiro', () => {
     for (const f of FORMATION_IDS) {
@@ -181,6 +181,7 @@ describe('simulação', () => {
     expect(performance.now() - t0).toBeLessThan(15000);
     expect(maxDay).toBeLessThan(1000);
     for (const comp of Object.values(w.competitions)) {
+      if (comp.kind !== 'league') continue; // copas e continentais: tests/competicoes.test.ts
       const n = comp.clubs.length;
       for (const row of comp.table) {
         expect(row.p).toBe(2 * (n - 1));

@@ -81,7 +81,12 @@ export function careerSeasonEnd(world: World, position: number, objective: numbe
   const career = ensureCareer(world);
   let gain = 0;
   if (position <= objective) gain += CREDITS.objective;
-  if (position === 1) gain += CREDITS.title;
+  if (position === 1) {
+    gain += CREDITS.title;
+    const club = world.clubs[world.humanClubId];
+    const comp = club.leagueId ? world.competitions[club.leagueId] : undefined;
+    career.trophies = [...(career.trophies ?? []), { season: world.season, compId: club.leagueId ?? '', name: comp?.name ?? 'Liga' }];
+  }
   career.credits += gain;
   return gain;
 }

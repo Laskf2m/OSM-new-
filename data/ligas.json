@@ -1,15 +1,16 @@
 {
-  "_ajuda": "Ligas do jogo. 'nomeNaPlanilha' é o valor da coluna Liga em fonte/elencos.csv. 'desempate' é a ordem dos critérios: pts, v (vitórias), sg (saldo), gp (gols pró), cd (confronto direto). 'tv' = receita de TV por temporada (milhões) para o clube médio da liga.",
+  "_ajuda": "Ligas do jogo. 'nomeNaPlanilha' é o valor da coluna Liga em fonte/elencos.csv. 'desempate' é a ordem dos critérios: pts, v (vitórias), sg (saldo), gp (gols pró), cd (confronto direto). 'tv' = receita de TV por temporada (milhões) para o clube médio da liga. 'copa' e 'copaDaLiga' = nomes das copas nacionais (mata-mata). 'vagasChampions', 'vagasLibertadores' e 'vagasSulamericana' = quantos clubes da liga vão a cada continental pela posição na tabela (o campeão da Copa do Brasil também vai à Libertadores). Em 'apoio', 'libertadores': true = esses clubes jogam a Libertadores; 'clubes' = clubes sem planilha (elenco gerado), como os convidados do Mundial.",
   "ligas": [
-    { "id": "ENG", "nome": "Premier League", "nomeNaPlanilha": "Premier League", "pais": "Inglaterra", "desempate": ["pts", "sg", "gp", "cd"], "tv": 60, "nivel": 1 },
-    { "id": "ESP", "nome": "La Liga", "nomeNaPlanilha": "La Liga", "pais": "Espanha", "desempate": ["pts", "cd", "sg", "gp"], "tv": 35, "nivel": 1 },
-    { "id": "ITA", "nome": "Serie A", "nomeNaPlanilha": "Serie A", "pais": "Itália", "desempate": ["pts", "cd", "sg", "gp"], "tv": 30, "nivel": 1 },
-    { "id": "GER", "nome": "Bundesliga", "nomeNaPlanilha": "Bundesliga", "pais": "Alemanha", "desempate": ["pts", "sg", "gp", "cd"], "tv": 30, "nivel": 1 },
-    { "id": "FRA", "nome": "Ligue 1", "nomeNaPlanilha": "Ligue 1", "pais": "França", "desempate": ["pts", "sg", "gp", "cd"], "tv": 18, "nivel": 1 },
-    { "id": "POR", "nome": "Liga Portugal", "nomeNaPlanilha": "Liga Portugal", "pais": "Portugal", "desempate": ["pts", "cd", "sg", "gp"], "tv": 10, "nivel": 2 },
-    { "id": "BRA", "nome": "Brasileirão Série A", "nomeNaPlanilha": "Brasileirão", "pais": "Brasil", "desempate": ["pts", "v", "sg", "gp", "cd"], "tv": 14, "nivel": 2 }
+    { "id": "ENG", "nome": "Premier League", "nomeNaPlanilha": "Premier League", "pais": "Inglaterra", "desempate": ["pts", "sg", "gp", "cd"], "tv": 60, "nivel": 1, "copa": "FA Cup", "copaDaLiga": "Copa da Liga", "vagasChampions": 7 },
+    { "id": "ESP", "nome": "La Liga", "nomeNaPlanilha": "La Liga", "pais": "Espanha", "desempate": ["pts", "cd", "sg", "gp"], "tv": 35, "nivel": 1, "copa": "Copa del Rey", "vagasChampions": 7 },
+    { "id": "ITA", "nome": "Serie A", "nomeNaPlanilha": "Serie A", "pais": "Itália", "desempate": ["pts", "cd", "sg", "gp"], "tv": 30, "nivel": 1, "copa": "Coppa Italia", "vagasChampions": 7 },
+    { "id": "GER", "nome": "Bundesliga", "nomeNaPlanilha": "Bundesliga", "pais": "Alemanha", "desempate": ["pts", "sg", "gp", "cd"], "tv": 30, "nivel": 1, "copa": "DFB-Pokal", "vagasChampions": 6 },
+    { "id": "FRA", "nome": "Ligue 1", "nomeNaPlanilha": "Ligue 1", "pais": "França", "desempate": ["pts", "sg", "gp", "cd"], "tv": 18, "nivel": 1, "copa": "Coupe de France", "vagasChampions": 5 },
+    { "id": "POR", "nome": "Liga Portugal", "nomeNaPlanilha": "Liga Portugal", "pais": "Portugal", "desempate": ["pts", "cd", "sg", "gp"], "tv": 10, "nivel": 2, "copa": "Taça de Portugal", "vagasChampions": 4 },
+    { "id": "BRA", "nome": "Brasileirão Série A", "nomeNaPlanilha": "Brasileirão", "pais": "Brasil", "desempate": ["pts", "v", "sg", "gp", "cd"], "tv": 14, "nivel": 2, "copa": "Copa do Brasil", "vagasLibertadores": 6, "vagasSulamericana": 8 }
   ],
   "apoio": [
-    { "id": "CONMEBOL", "nome": "Clubes sul-americanos (Libertadores)", "nomeNaPlanilha": "Libertadores", "tv": 6, "nivel": 3 }
+    { "id": "CONMEBOL", "nome": "Clubes sul-americanos (Libertadores)", "nomeNaPlanilha": "Libertadores", "tv": 6, "nivel": 3, "libertadores": true },
+    { "id": "MUNDIAL", "nome": "Convidados do Mundial (outros continentes)", "nomeNaPlanilha": "", "tv": 6, "nivel": 3, "clubes": ["Al-Hilal", "Monterrey", "Al Ahly"] }
   ]
 }

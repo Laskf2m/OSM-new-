@@ -80,7 +80,9 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
     leagues: raw.ligas.ligas.map<LeagueInfo>((l) => ({
       id: l.id, name: l.nome, country: l.pais ?? '', tiebreak: (l.desempate ?? ['pts', 'sg', 'gp']) as TiebreakKey[],
       tv: l.tv, tier: l.nivel, clubIds: [],
+      cup: l.copa, leagueCup: l.copaDaLiga, uclSlots: l.vagasChampions, libSlots: l.vagasLibertadores, sulaSlots: l.vagasSulamericana,
     })),
+    supportGroups: raw.ligas.apoio.map((l) => ({ id: l.id, name: l.nome, libertadores: !!l.libertadores, clubIds: [] })),
     news: [],
     humanClubId: opts.humanClubId ?? null,
     potMax,
@@ -103,33 +105,10 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
     const sheetLeague = teamRows[0].liga;
     const lg = leagueBySheet.get(sheetLeague);
     if (!lg) throw new Error(`Liga "${sheetLeague}" (time ${teamName}) não está em data/ligas.json`);
-    const meta = metas[teamName];
-    if (!meta) throw new Error(`Clube "${teamName}" não está em data/clubes.json`);
-    const country = meta.pais ?? lg.def.pais ?? 'Brasil';
-    const id = `${lg.def.id.toLowerCase()}-${slug(teamName.replace(/\s*\([A-Z]{3}\)$/, ''))}`;
-    const displayName = teamName.replace(/\s*\([A-Z]{3}\)$/, '');
-    const crest: CrestSpec = {
-      shape: (['escudo', 'redondo', 'classico'] as const)[hashString(teamName) % 3],
-      pattern: meta.padrao as CrestSpec['pattern'],
-      colors: meta.cores,
-      initials: meta.sigla,
-      image: meta.imagemEscudo,
-    };
-    const club: Club = {
-      id, name: displayName, short: meta.sigla, country,
-      leagueId: lg.support ? null : lg.def.id, group: lg.def.id,
-      reputation: meta.rep, crest,
-      stadium: { name: meta.estadio, capacity: meta.cap * 1000, level: 0, ticketPrice: 0 },
-      managerId: '', squad: [], tactics: { formation: '4-3-3', style: 'equilibrado', pressing: 2, line: 2 },
-      lineup: [], bench: [], cash: 0,
-      trainingLevel: meta.rep >= 88 ? 2 : meta.rep >= 78 ? 1 : 0,
-      baseReputation: meta.rep, trainers: newTrainers(),
-      finance: { season: emptyBook(), lastSeason: null }, lastTacticsReview: 0,
-    };
-    world.clubs[id] = club;
+    const club = addClub(world, teamName, lg.def, lg.support, metas);
+    const id = club.id;
+    const country = club.country;
     if (teamRows[0].confianca?.toLowerCase().startsWith('baixa')) lowConfidence.add(id);
-    if (!lg.support) world.leagues.find((l) => l.id === lg.def.id)!.clubIds.push(id);
-
     for (const r of teamRows) {
       const pos = (POSITIONS.includes(r.pos as Pos) ? r.pos : normalizePos(r.pos)) as Pos;
       const attrs = {
@@ -144,6 +123,9 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
       club.squad.push(p.id);
     }
   }
+
+  // --- clubes de apoio sem planilha (convidados do Mundial): elenco todo gerado
+  for (const l of raw.ligas.apoio) for (const name of l.clubes ?? []) if (!world.clubs[clubIdOf(l.id, name)]) addClub(world, name, l, true, metas);
 
   // --- completa elencos com jogadores gerados
   for (const club of Object.values(world.clubs)) {
@@ -205,6 +187,40 @@ export function createWorld(raw: RawData, opts: CreateWorldOptions): World {
   setupSeason(world, rng);
   world.rng = rng.state();
   return world;
+}
+
+function clubIdOf(groupId: string, teamName: string): string {
+  return `${groupId.toLowerCase()}-${slug(teamName.replace(/\s*\([A-Z]{3}\)$/, ''))}`;
+}
+
+function addClub(world: World, teamName: string, lg: RawLeague, support: boolean, metas: Record<string, RawClubMeta>): Club {
+  const meta = metas[teamName];
+  if (!meta) throw new Error(`Clube "${teamName}" não está em data/clubes.json`);
+  const country = meta.pais ?? lg.pais ?? 'Brasil';
+  const id = clubIdOf(lg.id, teamName);
+  const displayName = teamName.replace(/\s*\([A-Z]{3}\)$/, '');
+  const crest: CrestSpec = {
+    shape: (['escudo', 'redondo', 'classico'] as const)[hashString(teamName) % 3],
+    pattern: meta.padrao as CrestSpec['pattern'],
+    colors: meta.cores,
+    initials: meta.sigla,
+    image: meta.imagemEscudo,
+  };
+  const club: Club = {
+    id, name: displayName, short: meta.sigla, country,
+    leagueId: support ? null : lg.id, group: lg.id,
+    reputation: meta.rep, crest,
+    stadium: { name: meta.estadio, capacity: meta.cap * 1000, level: 0, ticketPrice: 0 },
+    managerId: '', squad: [], tactics: { formation: '4-3-3', style: 'equilibrado', pressing: 2, line: 2 },
+    lineup: [], bench: [], cash: 0,
+    trainingLevel: meta.rep >= 88 ? 2 : meta.rep >= 78 ? 1 : 0,
+    baseReputation: meta.rep, trainers: newTrainers(),
+    finance: { season: emptyBook(), lastSeason: null }, lastTacticsReview: 0,
+  };
+  world.clubs[id] = club;
+  if (support) world.supportGroups?.find((g) => g.id === lg.id)?.clubIds.push(id);
+  else world.leagues.find((l) => l.id === lg.id)!.clubIds.push(id);
+  return club;
 }
 
 function normalizePos(p: string): Pos {

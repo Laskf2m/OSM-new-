@@ -166,5 +166,8 @@
   "Universidad Católica (CHI)": { "sigla": "UC", "cores": ["#FFFFFF", "#003DA5"], "padrao": "faixa-h", "rep": 66, "cap": 15, "estadio": "Claro Arena", "pais": "Chile" },
   "Coquimbo Unido (CHI)": { "sigla": "CQU", "cores": ["#FFD700", "#111111"], "padrao": "listras-v", "rep": 60, "cap": 18, "estadio": "Francisco Sánchez Rumoroso", "pais": "Chile" },
   "Deportivo La Guaira (VEN)": { "sigla": "DLG", "cores": ["#F58220", "#003DA5"], "padrao": "liso", "rep": 56, "cap": 25, "estadio": "Olímpico de la UCV", "pais": "Venezuela" },
-  "Universidad Central (VEN)": { "sigla": "UCV", "cores": ["#8B0000", "#FFD700"], "padrao": "liso", "rep": 54, "cap": 20, "estadio": "Olímpico de la UCV", "pais": "Venezuela" }
+  "Universidad Central (VEN)": { "sigla": "UCV", "cores": ["#8B0000", "#FFD700"], "padrao": "liso", "rep": 54, "cap": 20, "estadio": "Olímpico de la UCV", "pais": "Venezuela" },
+  "Al-Hilal": { "sigla": "HIL", "cores": ["#1E4DA1", "#FFFFFF"], "padrao": "liso", "rep": 78, "cap": 60, "estadio": "Kingdom Arena", "pais": "Arábia Saudita" },
+  "Monterrey": { "sigla": "MTY", "cores": ["#0B2A5B", "#FFFFFF"], "padrao": "listras-h", "rep": 74, "cap": 53, "estadio": "Estadio BBVA", "pais": "México" },
+  "Al Ahly": { "sigla": "AHL", "cores": ["#C8102E", "#FFFFFF"], "padrao": "liso", "rep": 74, "cap": 75, "estadio": "Cairo International Stadium", "pais": "Egito" }
 }

@@ -15,6 +15,8 @@ import { emptyStats } from '../data/generate';
 import { setupSeason } from './setup';
 import { giveShirt, unlistPlayer } from '../market/market';
 import { talentFactor, updateTalentPressure } from './talent';
+import { computeAwards } from './awards';
+import { computeQualification } from '../competition/cups';
 
 export interface SeasonEndReport {
   archive: SeasonArchive;
@@ -23,8 +25,9 @@ export interface SeasonEndReport {
 }
 
 function archiveSeason(world: World): SeasonArchive {
-  const a: SeasonArchive = { season: world.season, champions: {}, topScorers: {} };
+  const a: SeasonArchive = { season: world.season, champions: {}, topScorers: {}, names: {}, awards: computeAwards(world) };
   for (const comp of Object.values(world.competitions)) {
+    a.names![comp.id] = comp.name;
     if (comp.kind === 'league') {
       const t = sortTable(comp, world.fixtures);
       a.champions[comp.id] = t[0]?.club ?? '';
@@ -112,11 +115,24 @@ function removePlayer(world: World, p: Player): void {
   delete world.players[p.id];
 }
 
+function awardNews(world: World, a: SeasonArchive): void {
+  const aw = a.awards;
+  if (!aw) return;
+  const club = (id: string | null) => (id ? world.clubs[id]?.name ?? '' : 'sem clube');
+  const gold = aw.ballonDor[0];
+  if (gold) world.news.push({ day: world.day, kind: 'premio', text: `🏅 Bola de Ouro: ${gold.name} (${club(gold.clubId)}).`, clubIds: gold.clubId ? [gold.clubId] : [] });
+  if (aw.goldenBoot) world.news.push({ day: world.day, kind: 'premio', text: `👟 Chuteira de Ouro: ${aw.goldenBoot.name} (${club(aw.goldenBoot.clubId)}), ${aw.goldenBoot.value} gols.`, clubIds: aw.goldenBoot.clubId ? [aw.goldenBoot.clubId] : [] });
+  if (aw.revelation) world.news.push({ day: world.day, kind: 'premio', text: `🌟 Revelação: ${aw.revelation.name} (${club(aw.revelation.clubId)}).`, clubIds: aw.revelation.clubId ? [aw.revelation.clubId] : [] });
+}
+
 /** encerra a temporada atual e prepara a próxima */
 export function startNextSeason(world: World): SeasonEndReport {
   const rng = createRng(world.rng);
   const archive = archiveSeason(world);
   world.archive.push(archive);
+  // vagas nas continentais da próxima temporada (pela tabela final e pela copa)
+  world.qualification = computeQualification(world);
+  awardNews(world, archive);
   prizesAndReputation(world);
 
   // distribuição de talento: compara com o início do mundo

@@ -12,6 +12,8 @@ import { settleDay } from './economy/finance';
 import { runAI, type AiStats } from './ai/ai';
 import { runTrainingCycle, type TrainingOutcome } from './player/training';
 import { pruneOffers } from './market/market';
+import { progressCompetitions } from './competition/cups';
+import { recordToTable } from './competition/format';
 import { careerAfterDay, careerAfterMatches, logTraining, prepareHumanTraining } from './career/progress';
 
 export interface DayReport {
@@ -66,9 +68,21 @@ export function createFixtureSim(world: World, f: Fixture): MatchSim {
   const rng = subRng(world.seed, f.id);
   return new MatchSim(prepareSide(world, home, true), prepareSide(world, away, true), rng, {
     ko: f.ko,
+    neutral: f.neutral,
+    aggregate: firstLegAggregate(world, f),
     referee: refereeOf(world, f),
     injuries: world.settings.injuries,
   });
+}
+
+/** jogo de volta: gols do mandante e do visitante de hoje no jogo de ida */
+export function firstLegAggregate(world: World, f: Fixture): [number, number] | undefined {
+  if (f.leg !== 2 || f.tie === undefined) return undefined;
+  const tie = world.competitions[f.comp]?.ties?.[f.tie];
+  const first = tie ? world.fixtures[tie.fixtureIds[0]] : undefined;
+  if (!first?.played) return undefined;
+  // na ida o mandante de hoje jogou fora
+  return [first.ag!, first.hg!];
 }
 
 /** rigor do árbitro (1–5), fixo por jogo */
@@ -88,6 +102,8 @@ export function applyResult(world: World, f: Fixture, res: MatchResult): void {
   f.played = true;
   const comp = world.competitions[f.comp];
   if (comp?.kind === 'league') recordLeagueResult(comp, f);
+  else if (comp && f.group !== undefined && comp.groups?.[f.group]) recordToTable(comp.groups[f.group].table, f);
+  else if (comp?.kind === 'swiss' && f.stage === 0) recordToTable(comp.table, f);
 
   const sideClub = [f.home, f.away];
   const used = new Set<number>();
@@ -179,6 +195,8 @@ export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
   settleDay(world, homes);
   // treino do humano + IA da CPU (treino, mercado, táticas)
   const rng = createRng(world.rng);
+  // copas e continentais: fecha fases completas e sorteia as próximas
+  progressCompetitions(world, rng);
   const cycles = world.settings.trainingPerDay;
   const humanTraining: TrainingOutcome[] = [];
   const human = world.humanClubId ? world.clubs[world.humanClubId] : null;

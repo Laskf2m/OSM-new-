@@ -9,6 +9,17 @@ export interface RawLeague {
   desempate?: string[];
   tv: number;
   nivel: number;
+  /** nome da copa nacional (mata-mata) */
+  copa?: string;
+  /** segunda copa nacional (ex.: Copa da Liga inglesa) */
+  copaDaLiga?: string;
+  vagasChampions?: number;
+  vagasLibertadores?: number;
+  vagasSulamericana?: number;
+  /** grupo de apoio que joga a Libertadores */
+  libertadores?: boolean;
+  /** grupo de apoio: clubes sem planilha (elenco gerado) */
+  clubes?: string[];
 }
 
 export interface RawClubMeta {

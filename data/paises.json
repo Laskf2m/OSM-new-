@@ -91,5 +91,6 @@
   "Madagascar": { "iso": "mg", "nomes": "afr" },
   "Comores": { "iso": "km", "nomes": "afr" },
   "Palestina": { "iso": "ps", "nomes": "arab" },
-  "Cabo Verde": { "iso": "cv", "nomes": "pt" }
+  "Cabo Verde": { "iso": "cv", "nomes": "pt" },
+  "Arábia Saudita": { "iso": "sa", "nomes": "arab" }
 }

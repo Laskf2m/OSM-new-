@@ -200,6 +200,27 @@ export interface SeasonArchive {
   season: number;
   champions: Record<string, string>;
   topScorers: Record<string, { playerId: number; name: string; clubId: string | null; goals: number }>;
+  /** nome de cada competição da temporada */
+  names?: Record<string, string>;
+  awards?: SeasonAwards;
+}
+
+export interface AwardEntry {
+  playerId: number;
+  name: string;
+  clubId: string | null;
+  pos: Pos;
+  /** gols, nota média ou pontuação, conforme o prêmio */
+  value: number;
+}
+
+export interface SeasonAwards {
+  /** Bola de Ouro: os 3 primeiros */
+  ballonDor: AwardEntry[];
+  goldenBoot: AwardEntry | null;
+  revelation: AwardEntry | null;
+  /** Time do Ano (4-3-3) */
+  teamOfYear: AwardEntry[];
 }
 
 export type Personality = 'formador' | 'gastador' | 'defensivo' | 'ofensivo' | 'equilibrado';
@@ -219,9 +240,8 @@ export interface Manager {
 export interface Fixture {
   id: string;
   comp: string;
-  /** rodada / fase (texto curto) */
+  /** rodada (ligas, fase de liga e grupos) ou número da fase + 1 (mata-mata) */
   round: number;
-  stage?: string;
   day: number;
   home: string;
   away: string;
@@ -233,6 +253,48 @@ export interface Fixture {
   hp?: number;
   ap?: number;
   played: boolean;
+  /** copas/continentais: índice da fase em Competition.stages */
+  stage?: number;
+  /** jogo de ida (1) ou volta (2) */
+  leg?: 1 | 2;
+  /** índice do confronto em Competition.ties */
+  tie?: number;
+  /** índice do grupo em Competition.groups */
+  group?: number;
+  /** campo neutro (finais) */
+  neutral?: boolean;
+}
+
+export type StageKind = 'liga' | 'grupos' | 'mata';
+export type CompFormat = 'copa' | 'ucl' | 'lib' | 'sula' | 'mundial';
+
+export interface Stage {
+  key: string;
+  name: string;
+  kind: StageKind;
+  legs: 1 | 2;
+  /** datas (ISO) reservadas para a fase */
+  dates: string[];
+  /** os mesmos dias como índices do calendário */
+  days: number[];
+  neutral?: boolean;
+  drawn: boolean;
+  done: boolean;
+}
+
+/** confronto de mata-mata; `a` é o cabeça de chave (manda o jogo de volta / o jogo único) */
+export interface Tie {
+  stage: number;
+  a: string;
+  b: string;
+  fixtureIds: string[];
+  winner?: string;
+}
+
+export interface Group {
+  name: string;
+  clubs: string[];
+  table: StandingRow[];
 }
 
 export type TiebreakKey = 'pts' | 'v' | 'sg' | 'gp' | 'cd';
@@ -257,6 +319,17 @@ export interface Competition {
   scorers: Record<number, number>;
   assists: Record<number, number>;
   champion?: string;
+  /** vice (finais de copas/continentais) */
+  runnerUp?: string;
+  /** 'nacional' (liga e copas), 'continental' ou 'mundial' */
+  scope?: 'nacional' | 'continental' | 'mundial';
+  /** país (competições nacionais) */
+  country?: string;
+  /** formato (define fases, sorteios, vagas e prêmios) */
+  format?: CompFormat;
+  stages?: Stage[];
+  ties?: Tie[];
+  groups?: Group[];
 }
 
 export interface GameDay {
@@ -309,6 +382,9 @@ export interface World {
   talentPressure: { p80: number; p85: number };
   /** carreira do humano (créditos, treino, olheiro); ausente em saves antigos até ensureCareer */
   career?: CareerState;
+  /** grupos de clubes sem liga (sul-americanos, convidados do Mundial) */
+  supportGroups?: SupportGroup[];
+  qualification?: Qualification;
 }
 
 export interface ScoutFilters {
@@ -348,6 +424,8 @@ export interface CareerState {
   trainingLog: TrainingLogEntry[];
   /** contagem de buscas (deixa cada busca do olheiro diferente) */
   scoutCount: number;
+  /** títulos conquistados pelo humano */
+  trophies?: { season: number; compId: string; name: string }[];
 }
 
 export interface LeagueInfo {
@@ -358,4 +436,25 @@ export interface LeagueInfo {
   tv: number;
   tier: number;
   clubIds: string[];
+  cup?: string;
+  leagueCup?: string;
+  uclSlots?: number;
+  libSlots?: number;
+  sulaSlots?: number;
+}
+
+export interface SupportGroup {
+  id: string;
+  name: string;
+  /** joga a Libertadores */
+  libertadores: boolean;
+  clubIds: string[];
+}
+
+/** vagas para as continentais da próxima temporada (definidas no fim da anterior) */
+export interface Qualification {
+  ucl: string[];
+  lib: string[];
+  /** clubes brasileiros na Sul-Americana (os outros 8 vêm da Libertadores) */
+  sula: string[];
 }

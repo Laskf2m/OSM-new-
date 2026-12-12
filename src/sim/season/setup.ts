@@ -4,6 +4,7 @@ import type { Rng } from '../rng';
 import type { Competition, Fixture, GameDay, World } from '../types';
 import { emptyRow, roundRobin } from '../competition/league';
 import { seasonWeekends, spreadRounds } from '../calendar/season';
+import { createCups, drawOpening } from '../competition/cups';
 
 export function setupSeason(world: World, rng: Rng): void {
   const season = world.season;
@@ -40,8 +41,15 @@ export function setupSeason(world: World, rng: Rng): void {
     world.competitions[comp.id] = comp;
   }
 
+  // copas e continentais: as datas das fases entram no calendário; os jogos saem nos sorteios
+  const cups = createCups(world);
+  for (const c of cups) for (const st of c.stages!) for (const d of st.dates) if (!byDate.has(d)) byDate.set(d, []);
+
   const dates = [...byDate.keys()].sort();
   world.calendar = dates.map<GameDay>((date, index) => ({ index, date, fixtureIds: byDate.get(date)! }));
   for (const gd of world.calendar) for (const fid of gd.fixtureIds) world.fixtures[fid].day = gd.index;
+  const indexOf = new Map(dates.map((d, i) => [d, i]));
+  for (const c of cups) for (const st of c.stages!) st.days = st.dates.map((d) => indexOf.get(d)!);
   world.day = 0;
+  drawOpening(world, rng);
 }
