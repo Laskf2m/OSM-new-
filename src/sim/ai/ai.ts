@@ -1,7 +1,7 @@
 // IA dos clubes controlados pela CPU. Roda uma vez por dia de jogo.
 
 import type { Rng } from '../rng';
-import type { Club, FormationId, Player, Pos, World } from '../types';
+import type { Club, FormationId, Offer, Player, Pos, World } from '../types';
 import { FORMATIONS, SECTOR_OF } from '../team/formations';
 import { bestFormation } from '../team/lineup';
 import { ovr, slotRating } from '../player/ratings';
@@ -9,7 +9,7 @@ import { bestTrainee, runTrainingCycle, TRAINER_KINDS } from '../player/training
 import { ECON, expectedRevenue, leagueMoney, round1, wageBill } from '../economy/finance';
 import {
   askingPrice, createOffer, evaluateOffer, executeTransfer, importance, listingOf, listPlayer,
-  MAX_SQUAD, refreshLineup, unlistPlayer,
+  MAX_SQUAD, refreshLineup, unlistPlayer, TRANSFER_TAX,
 } from '../market/market';
 import { playerWage, roundMoney } from '../player/value';
 import { makeFreeAgent } from '../season/youth';
@@ -188,7 +188,7 @@ function tryBuy(world: World, club: Club, rng: Rng, idx: Record<string, Player[]
   }
 }
 
-function manageListings(world: World, club: Club, rng: Rng): void {
+export function manageListings(world: World, club: Club, rng: Rng): void {
   // tira da lista o que está parado há muito tempo (ou baixa o preço)
   for (const l of world.market.listings.filter((x) => x.clubId === club.id)) {
     const age = world.day - l.day;
@@ -301,32 +301,89 @@ export function fillThinSquad(world: World, club: Club, rng: Rng, date: string):
 export function answerOffers(world: World): void {
   for (const o of world.market.offers) {
     if (o.status !== 'pendente' || o.answerDay > world.day) continue;
-    const seller = world.clubs[o.to];
-    if (!seller || seller.id === world.humanClubId) {
-      // proposta da CPU para o humano sem resposta em 7 dias: expira
-      if (world.day - o.day > 7) o.status = 'recusada';
-      continue;
+    answerOffer(world, o);
+  }
+}
+
+/** resposta de um clube da CPU a uma proposta (executa a transferência se aceitar) */
+export function answerOffer(world: World, o: Offer): void {
+  const seller = world.clubs[o.to];
+  if (!seller || seller.id === world.humanClubId) {
+    // proposta da CPU para o humano sem resposta em 7 dias: expira
+    if (world.day - o.day > 7) o.status = 'recusada';
+    return;
+  }
+  const p = world.players[o.playerId];
+  if (!p || p.clubId !== seller.id) { o.status = 'cancelada'; return; }
+  const buyer = world.clubs[o.from];
+  const fromHuman = buyer.id === world.humanClubId;
+  const ans = evaluateOffer(world, seller, p, o.amount);
+  if (ans.kind === 'aceita') o.status = 'aceita';
+  else if (ans.kind === 'recusada') o.status = 'recusada';
+  else { o.status = 'contraproposta'; o.counter = ans.amount; }
+  if (o.status === 'aceita') {
+    const canPay = !fromHuman || (buyer.cash >= o.amount * (1 + TRANSFER_TAX) && buyer.squad.length < MAX_SQUAD);
+    if (canPay) executeTransfer(world, p, buyer, o.amount, { date: world.calendar[Math.min(world.day, world.calendar.length - 1)]?.date ?? '' });
+    else o.status = 'recusada';
+  }
+  if (fromHuman) {
+    const amount = `${o.amount.toFixed(1).replace('.', ',')}M`;
+    const text = o.status === 'aceita'
+      ? `${seller.name} aceitou ${amount} por ${p.name}. Ele já é seu jogador!`
+      : o.status === 'contraproposta'
+        ? `${seller.name} pede ${(o.counter ?? 0).toFixed(1).replace('.', ',')}M por ${p.name} (você ofereceu ${amount}).`
+        : `${seller.name} recusou ${amount} por ${p.name}.`;
+    world.news.push({ day: world.day, kind: 'transferencia', clubIds: [buyer.id], text });
+  }
+}
+
+/** a CPU faz propostas pelos jogadores do humano (os da lista de venda e, raramente, outros) */
+export function bidsForHuman(world: World, rng: Rng): number {
+  const human = world.humanClubId ? world.clubs[world.humanClubId] : null;
+  if (!human) return 0;
+  const pending = new Set(world.market.offers.filter((o) => o.status === 'pendente' && o.to === human.id).map((o) => o.playerId));
+  const cpu = Object.values(world.clubs).filter((c) => c.id !== human.id && c.squad.length < MAX_SQUAD - 1);
+  const findBuyer = (p: Player, amount: number): Club | null => {
+    for (let i = 0; i < 40; i++) {
+      const b = cpu[rng.int(0, cpu.length - 1)];
+      const bud = transferBudget(world, b);
+      if (bud.cash / (1 + TRANSFER_TAX) < amount || bud.wageRoom < playerWage(p.value)) continue;
+      const lvl = clubLevel(world, b);
+      if (lvl > ovr(p) + 3) continue; // não serviria nem como reserva útil
+      if (ovr(p) > lvl + 8 && b.reputation < human.reputation - 6) continue; // o jogador não aceitaria
+      return b;
     }
-    const p = world.players[o.playerId];
-    if (!p || p.clubId !== seller.id) { o.status = 'cancelada'; continue; }
-    const ans = evaluateOffer(world, seller, p, o.amount);
-    if (ans.kind === 'aceita') o.status = 'aceita';
-    else if (ans.kind === 'recusada') o.status = 'recusada';
-    else { o.status = 'contraproposta'; o.counter = ans.amount; }
-    // aceita entre CPUs já executa; a do humano é executada quando ele confirmar (ou aqui, se aceita)
-    if (o.status === 'aceita') {
-      const buyer = world.clubs[o.from];
-      if (buyer.cash >= o.amount || buyer.id !== world.humanClubId) {
-        executeTransfer(world, p, buyer, o.amount, { date: world.calendar[Math.min(world.day, world.calendar.length - 1)]?.date ?? '' });
-      } else o.status = 'recusada';
+    return null;
+  };
+  let made = 0;
+  for (const l of world.market.listings) {
+    if (l.clubId !== human.id || pending.has(l.playerId)) continue;
+    const p = world.players[l.playerId];
+    if (!p) continue;
+    const ratio = p.value / Math.max(0.05, l.price);
+    if (!rng.chance(Math.max(0.04, Math.min(0.6, 0.3 * ratio * ratio)))) continue;
+    const amount = roundMoney(l.price * rng.range(0.85, 1.02));
+    const b = findBuyer(p, amount);
+    if (b) { createOffer(world, p, b, amount, 0); made++; }
+  }
+  // de vez em quando, alguém quer um jogador que não está à venda
+  if (rng.chance(0.04)) {
+    const options = human.squad.map((id) => world.players[id]).filter((p) => p && !pending.has(p.id) && !listingOf(world, p.id) && ovr(p) >= 68);
+    if (options.length) {
+      const p = rng.pick(options);
+      const amount = roundMoney(p.value * rng.range(1.1, 1.45));
+      const b = findBuyer(p, amount);
+      if (b) { createOffer(world, p, b, amount, 0); made++; }
     }
   }
+  return made;
 }
 
 /** rotina diária da IA para todos os clubes da CPU */
 export function runAI(world: World, rng: Rng, date: string, trainingCycles: number): AiStats {
   const stats: AiStats = { transfers: 0, offersToHuman: 0 };
   answerOffers(world);
+  stats.offersToHuman += bidsForHuman(world, rng);
   const idx = indexBySector(world);
   const clubs = Object.values(world.clubs);
   rng.shuffle(clubs);

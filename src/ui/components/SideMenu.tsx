@@ -7,8 +7,8 @@ const MAIN: Item[] = [
   { icon: '👕', label: 'Elenco', screen: 'squad' },
   { icon: '📋', label: 'Escalação e táticas', screen: 'lineup' },
   { icon: '🏆', label: 'Competições', screen: 'competitions' },
-  { icon: '🔺', label: 'Treino do time', soon: 'marco 5' },
-  { icon: '💱', label: 'Mercado', soon: 'marco 5' },
+  { icon: '🔺', label: 'Treino do time', screen: 'training' },
+  { icon: '💱', label: 'Mercado', screen: 'market' },
 ];
 const CLUB: Item[] = [
   { icon: '🏟️', label: 'Estádio', soon: 'marco 7' },

@@ -79,23 +79,34 @@ export interface TrainingOutcome {
   chance: number;
 }
 
+/** um ciclo de um professor (null se ele não tem um jogador válido) */
+export function trainOne(world: World, club: Club, t: Trainer, rng: Rng): TrainingOutcome | null {
+  if (t.playerId === null) return null;
+  const p = world.players[t.playerId];
+  if (!p || p.clubId !== club.id || !trainerAccepts(t.kind, p.pos)) {
+    t.playerId = null;
+    return null;
+  }
+  const chance = trainingChance(p, club, t.kind, talentFactor(world, p[ATTR_OF[p.pos]]));
+  const success = chance > 0 && rng.chance(chance);
+  if (success) applyTrainingGain(p, rng);
+  p.fitness = Math.max(40, p.fitness - 2);
+  return { clubId: club.id, playerId: p.id, kind: t.kind, success, chance };
+}
+
 /** executa um ciclo de treino de um clube */
 export function runTrainingCycle(world: World, club: Club, rng: Rng): TrainingOutcome[] {
   const out: TrainingOutcome[] = [];
   for (const t of club.trainers) {
-    if (t.playerId === null) continue;
-    const p = world.players[t.playerId];
-    if (!p || p.clubId !== club.id || !trainerAccepts(t.kind, p.pos)) {
-      t.playerId = null;
-      continue;
-    }
-    const chance = trainingChance(p, club, t.kind, talentFactor(world, p[ATTR_OF[p.pos]]));
-    const success = chance > 0 && rng.chance(chance);
-    if (success) applyTrainingGain(p, rng);
-    p.fitness = Math.max(40, p.fitness - 2);
-    out.push({ clubId: club.id, playerId: p.id, kind: t.kind, success, chance });
+    const o = trainOne(world, club, t, rng);
+    if (o) out.push(o);
   }
   return out;
+}
+
+/** chance atual de evolução de um jogador com um professor */
+export function chanceFor(world: World, club: Club, p: Player, kind: TrainerKind): number {
+  return trainingChance(p, club, kind, talentFactor(world, p[ATTR_OF[p.pos]]));
 }
 
 /** sugestão de melhor candidato para um professor (usada pela IA e pelo botão "Melhor candidato") */

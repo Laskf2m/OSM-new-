@@ -222,11 +222,84 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
 .sub-row:disabled { opacity: 0.5; cursor: default; }
 .sub-pos { width: 38px; font-weight: 700; color: var(--cyan); }
 
+
+/* ---------- treino ---------- */
+.home-card { position: relative; }
+.training-head { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+.training-head .title { font-size: 26px; margin: 0 0 4px; }
+.training-head p { margin: 0; font-size: 17px; }
+.training-side { display: grid; gap: 8px; justify-items: start; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 18px; cursor: pointer; }
+.toggle input { width: 22px; height: 22px; accent-color: #36c42e; }
+.trainers { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.trainer { display: grid; gap: 8px; align-content: start; }
+.trainer.locked { border: 2px dashed rgba(246, 211, 107, 0.5); }
+.trainer-head { font-size: 18px; font-weight: 700; color: var(--gold-2); text-transform: uppercase; }
+.trainee { display: flex; align-items: center; gap: 10px; border: 0; background: rgba(0, 0, 0, 0.25); border-radius: 12px; padding: 8px; color: #fff; text-align: left; cursor: pointer; width: 100%; font-size: 18px; }
+.trainee .grow { display: grid; min-width: 0; }
+.trainee .bubble { width: 50px; height: 50px; font-size: 22px; flex: none; }
+.chance { display: flex; align-items: center; gap: 8px; }
+.chance-bar { flex: 1; height: 12px; border-radius: 6px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.chance-bar i { display: block; height: 100%; border-radius: 6px; }
+.chance b { font-size: 20px; min-width: 48px; text-align: right; }
+.small-line { font-size: 15px; }
+.trainer-actions { flex-wrap: wrap; }
+.log-line { display: flex; gap: 10px; font-size: 17px; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.credits { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+.cred-ico { color: #f6d36b; font-size: 0.9em; }
+.pill-credits { border: 0; cursor: pointer; color: #fff; background: rgba(246, 211, 107, 0.18); padding: 0 12px; font-size: 18px; }
+
+/* ---------- mercado ---------- */
+.tab-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 6px; padding: 0 5px; border-radius: 11px; background: radial-gradient(circle at 35% 30%, #7df06f, #22a51a); color: #08300a; font-size: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 10px; }
+.filters label { display: grid; gap: 2px; font-size: 15px; color: var(--muted); }
+.filters select, .filters .search {
+  height: 38px; border-radius: 10px; border: 2px solid rgba(47, 208, 240, 0.4); background: #0a1f3d; color: #fff; font-size: 17px; padding: 0 8px;
+}
+.filters .search { min-width: 180px; }
+.ttable th.sortable { cursor: pointer; user-select: none; }
+.club-cell { display: inline-flex; align-items: center; gap: 6px; text-align: left; }
+.club-cell span { display: grid; line-height: 1.05; }
+.club-cell small { color: #6b7a90; font-size: 13px; }
+.center { text-align: center; justify-content: center; }
+.scout-form { display: grid; gap: 10px; margin-bottom: 12px; }
+.scout-form .filters { margin: 0; }
+.scout-wait { display: grid; gap: 10px; justify-items: center; padding: 24px; }
+.sell-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.sell-slot { display: grid; gap: 6px; align-content: start; font-size: 17px; }
+.sell-slot.empty-slot { place-items: center; min-height: 120px; color: var(--muted); border: 2px dashed rgba(255, 255, 255, 0.15); background: none; }
+.click-cell { cursor: pointer; }
+.deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.deal { display: grid; gap: 6px; font-size: 18px; }
+.deal-amount { font-size: 30px; font-weight: 700; color: var(--gold-2); }
+.tag.st-pendente { background: #5a6b85; }
+.tag.st-aceita { background: #26a61e; }
+.tag.st-recusada, .tag.st-cancelada { background: #b9232c; }
+.tag.st-contraproposta { background: #d9a12c; color: #3a2604; }
+.nowrap { flex-wrap: nowrap; white-space: nowrap; }
+.small-modal { max-width: 520px; }
+.money-stepper { display: grid; gap: 6px; justify-items: center; }
+.money-value { min-width: 110px; text-align: center; font-size: 28px; color: var(--gold-2); }
+.wrap-chips { flex-wrap: wrap; justify-content: center; }
+.chip-btn { border: 0; border-radius: 14px; padding: 4px 12px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.market-box { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); font-size: 18px; }
+.market-box .grow { display: grid; gap: 4px; min-width: 220px; }
+.buy-actions { display: grid; gap: 8px; justify-items: center; }
+.toast {
+  position: fixed; left: 50%; top: 62px; transform: translateX(-50%); z-index: 90; max-width: min(92vw, 640px);
+  padding: 12px 20px; border-radius: 14px; font-size: 19px; font-weight: 700; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  animation: toast-in 0.2s ease-out; cursor: pointer;
+}
+.toast.ok { background: linear-gradient(180deg, #2f9e2a, #1d7a19); }
+.toast.bad { background: linear-gradient(180deg, #c8414a, #9b1f28); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 /* ---------- responsivo ---------- */
 @media (max-width: 900px) {
   .home-cards { grid-template-columns: repeat(2, 1fr); }
   .lineup-main, .live-grid, .squad-head, .two-cols { grid-template-columns: 1fr; }
   .sheet-grid { grid-template-columns: 1fr; }
+  .sell-slots { grid-template-columns: repeat(2, 1fr); }
+  .training-head { flex-direction: column; align-items: start; }
 }
 @media (max-height: 480px) {
   .vs-big { font-size: 48px; }
@@ -248,9 +321,14 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
   .seg { flex-wrap: nowrap; }
   .seg button { font-size: 14px; padding: 0 4px; min-height: 32px; }
   .big-seg button { font-size: 17px; min-height: 36px; }
+  .training-head .title { font-size: 21px; }
+  .trainee .bubble { width: 42px; height: 42px; font-size: 19px; }
+  .sell-slot.empty-slot { min-height: 70px; }
+  .deal-amount { font-size: 24px; }
 }
 @media (max-height: 480px) and (min-width: 700px) {
   .lineup-main { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); }
   .live-grid { grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); }
   .squad-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 }
+.ttable td.name .tag { margin-left: 6px; }

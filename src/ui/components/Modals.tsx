@@ -3,6 +3,7 @@ import { Crest } from './Crest';
 import type { World } from '../../sim/types';
 import type { MatchResult } from '../../sim/match/engine';
 import { money, seasonLabel } from '../format';
+import { ovr } from '../../sim/player/ratings';
 
 export function BusyOverlay() {
   const busy = useGame((s) => s.busy);
@@ -50,6 +51,8 @@ export function ReportModal() {
   const human = world.humanClubId;
   const single = report.myResults.length === 1 && report.days === 1;
   const motm = single ? world.players[report.myResults[0].result.motm] : null;
+  // notícias de transferência já aparecem na lista de transferências
+  const news = report.news.filter((n) => !(n.kind === 'transferencia' && report.transfers.some((t) => n.text.startsWith(`${t.name} (`))));
   return (
     <div className="modal-backdrop" onClick={close}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -71,16 +74,17 @@ export function ReportModal() {
             </div>
           </>
         )}
+        <TrainingAndOffers world={world} gains={report.trainingGains} offers={report.newOffers} />
         {report.transfers.length > 0 && (
           <>
             <h3 className="sub">Transferências do seu clube</h3>
             {report.transfers.map((t, i) => <p key={i}>{t.name}: {t.from ? world.clubs[t.from]?.name : 'sem clube'} → {world.clubs[t.to]?.name} ({money(t.fee)})</p>)}
           </>
         )}
-        {report.news.length > 0 && (
+        {news.length > 0 && (
           <>
             <h3 className="sub">Notícias</h3>
-            {report.news.slice(-8).map((n, i) => <p key={i}>{n.text}</p>)}
+            {news.slice(-8).map((n, i) => <p key={i}>{n.text}</p>)}
           </>
         )}
         {report.seasonOver && <p className="gold">A temporada terminou! Veja o resumo na tela inicial.</p>}
@@ -123,9 +127,30 @@ export function SeasonReportModal() {
             <p>{stars.map((r) => `${r.name} (${r.age} anos)`).join(', ')}</p>
           </>
         )}
+        {rep.credits > 0 && <p className="ok">Você ganhou {rep.credits} créditos de treino pela temporada!</p>}
         <p className="muted">{rep.end.youth} jovens subiram das categorias de base pelo mundo. O mercado continua aberto.</p>
         <div className="modal-foot"><button className="btn green" onClick={close}>Vamos lá!</button></div>
       </div>
     </div>
+  );
+}
+
+function TrainingAndOffers({ world, gains, offers }: { world: World; gains: Record<number, number>; offers: number }) {
+  const openMarket = useGame((s) => s.openMarket);
+  const closeReport = useGame((s) => s.closeReport);
+  const list = Object.entries(gains).map(([id, n]) => ({ p: world.players[+id], n })).filter((x) => x.p);
+  if (list.length === 0 && offers === 0) return null;
+  return (
+    <>
+      {list.length > 0 && (
+        <>
+          <h3 className="sub">Treino</h3>
+          <p>{list.map(({ p, n }) => `${p.name} +${n} (agora ${ovr(p)})`).join(' · ')}</p>
+        </>
+      )}
+      {offers > 0 && (
+        <p className="cyan">💱 {offers} nova(s) proposta(s) pelos seus jogadores. <button className="link" onClick={() => { closeReport(); openMarket('negociacoes'); }}>Ver negociações</button></p>
+      )}
+    </>
   );
 }

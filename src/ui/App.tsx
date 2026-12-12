@@ -11,6 +11,9 @@ import { Lineup } from './screens/Lineup';
 import { Competitions } from './screens/Competitions';
 import { LiveMatch } from './screens/LiveMatch';
 import { Soon } from './screens/Soon';
+import { Training } from './screens/Training';
+import { Market } from './screens/Market';
+import { ToastView } from './components/MarketBits';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 export function App() {
@@ -28,12 +31,15 @@ export function App() {
       {inGame && screen === 'lineup' && <Lineup />}
       {inGame && screen === 'competitions' && <Competitions />}
       {inGame && screen === 'live' && <LiveMatch />}
+      {inGame && screen === 'training' && <Training />}
+      {inGame && screen === 'market' && <Market />}
       {inGame && screen === 'soon' && <Soon />}
       </ErrorBoundary>
       {inGame && <SideMenu />}
       {inGame && <PlayerSheet />}
       {inGame && <ReportModal />}
       {inGame && <SeasonReportModal />}
+      {inGame && <ToastView />}
       <BusyOverlay />
     </div>
   );

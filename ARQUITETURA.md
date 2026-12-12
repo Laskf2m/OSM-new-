@@ -312,7 +312,13 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D16 | Receita ∝ reputação⁵ + comissão de 10% + gasto da diretoria sobre excedente | caixa estável em 20 temporadas |
 | D17 | Clubes de baixa confiança muito abaixo da mediana da liga ganham até +3 | elencos gerados não ficam fracos demais |
 | D18 | Lotes (semana, até minha partida, temporada) na thread principal, em fatias com `setTimeout` e overlay de progresso | uma temporada leva ~3 s; o Worker exigiria copiar o mundo (3–4 MB) a cada lote |
-| D19 | Até o marco 5, o auxiliar escolhe sozinho os treinados do clube humano a cada dia | o jogador evolui mesmo sem a tela de treino |
+| D19 | O auxiliar escolhe os treinados do humano todo dia, até ele escolher na tela de treino (opção religável) | o jogador evolui mesmo sem mexer no treino |
 | D20 | Recuperação de condição física no fim do `advanceDay` (e não no começo) | o estado do dia seguinte já é o do jogo: ao vivo e instantâneo partem do mesmo mundo (teste em `tests/ui-helpers.test.ts`) |
 | D21 | Bandeiras do pacote `flag-icons` (SVG, MIT) empacotadas no build | funciona offline, sem imagens externas |
 | D22 | Um único save automático no IndexedDB até o marco 7 (vários slots e exportação depois) | entrega enxuta |
+| D23 | `World.career` (créditos, auxiliar, olheiro, registro de treino), criado por `ensureCareer` (saves antigos ganham na hora) | sem migração de schema |
+| D24 | Propostas do humano respondidas no próximo `advanceDay` (na hora no modo sem esperas); compra pelo preço da lista é imediata | "sem esperas", mas com a sensação de negociação |
+| D25 | A CPU faz propostas pelos jogadores à venda do humano (chance diária pela relação valor/preço) e, raramente, por outros | vender funciona sem depender da IA de compra |
+| D26 | Contraproposta do humano: a CPU responde na hora (aceita até ~10–25% acima, conforme a dureza do manager e o orçamento) | sem ida e volta infinita |
+| D27 | Mercado inicial: ao começar a carreira, cada clube da CPU revisa a lista uma vez (~120 jogadores à venda no dia 1) | a lista não começa vazia |
+| D28 | Olheiro com RNG próprio (seed + temporada + nº da busca) e potencial mostrado em faixa de 4 pontos | não altera o resto do mundo; o potencial continua oculto |

@@ -3,7 +3,9 @@
 import type { Club, Fixture, World } from '../types';
 import { clubLevel } from '../team/level';
 import { sortTable } from '../competition/league';
-import { bestTrainee } from '../player/training';
+import { ensureCareer, prepareHumanTraining } from './progress';
+import { manageListings } from '../ai/ai';
+import { subRng } from '../rng';
 
 /** assume o comando de um clube: o manager do clube passa a ser o humano */
 export function startCareer(world: World, clubId: string, managerName: string): void {
@@ -19,8 +21,15 @@ export function startCareer(world: World, clubId: string, managerName: string): 
   mgr.name = managerName.trim() || 'Você';
   mgr.nationality = 'Brasil';
   mgr.personality = 'equilibrado';
-  // o humano escolhe quem treina; até a tela de treino existir, o assistente escolhe
+  // o auxiliar escolhe quem treina até o humano mudar na tela de treino
   for (const t of club.trainers) t.playerId = null;
+  ensureCareer(world);
+  prepareHumanTraining(world);
+  // mercado já movimentado no 1º dia (a CPU só lista jogadores conforme os dias passam)
+  if (world.day === 0 && world.market.listings.length < 100) {
+    const rng = subRng(world.seed, 'mercado-inicial');
+    for (const c of Object.values(world.clubs)) if (c.id !== clubId) manageListings(world, c, rng);
+  }
 }
 
 export function humanClub(world: World): Club | null {
@@ -106,16 +115,4 @@ export function matchNumber(world: World, clubId: string): number {
     }
   }
   return n;
-}
-
-/** assistente técnico: escolhe, a cada dia, o melhor candidato para cada professor do humano */
-export function assistantTraining(world: World): void {
-  const club = humanClub(world);
-  if (!club) return;
-  const chosen = new Set<number>();
-  for (const t of club.trainers) {
-    const p = bestTrainee(world, club, t.kind, 1.2, chosen);
-    t.playerId = p ? p.id : null;
-    if (p) chosen.add(p.id);
-  }
 }

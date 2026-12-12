@@ -5,12 +5,15 @@ import type { MatchResult } from '../sim/match/engine';
 import { MatchSim } from '../sim/match/engine';
 import type { NewsItem, TransferRecord, World } from '../sim/types';
 import { advanceDay, createFixtureSim, isSeasonOver } from '../sim/world';
-import { assistantTraining, fixtureToday, leaguePosition, boardObjective } from '../sim/career/career';
+import { fixtureToday, leaguePosition, boardObjective } from '../sim/career/career';
+import { careerSeasonEnd, ensureCareer } from '../sim/career/progress';
 import { startNextSeason, type SeasonEndReport } from '../sim/season/endOfSeason';
 import { daysBetween } from '../sim/calendar/season';
 import { saveWorld } from './save';
 
-export type Screen = 'start' | 'newgame' | 'home' | 'squad' | 'lineup' | 'competitions' | 'live' | 'soon';
+export type Screen = 'start' | 'newgame' | 'home' | 'squad' | 'lineup' | 'competitions' | 'live' | 'training' | 'market' | 'soon';
+export type MarketTab = 'lista' | 'olheiro' | 'vender' | 'negociacoes' | 'historico';
+export interface Toast { text: string; kind: 'ok' | 'bad'; id: number }
 
 export interface MyResult {
   fixtureId: string;
@@ -26,6 +29,10 @@ export interface PeriodReport {
   transfers: TransferRecord[];
   news: NewsItem[];
   seasonOver: boolean;
+  /** evoluções no treino: playerId → pontos ganhos */
+  trainingGains: Record<number, number>;
+  /** propostas novas recebidas pelos meus jogadores */
+  newOffers: number;
 }
 
 export interface SeasonReport {
@@ -33,6 +40,8 @@ export interface SeasonReport {
   position: number;
   objective: number;
   end: SeasonEndReport;
+  /** créditos de treino ganhos no fim da temporada */
+  credits: number;
 }
 
 interface Busy {
@@ -54,7 +63,14 @@ interface GameState {
   live: { fixtureId: string; sim: MatchSim } | null;
   /** comparação de competição aberta na tela de competições */
   compId: string | null;
+  marketTab: MarketTab;
+  toast: Toast | null;
   bump: () => void;
+  openMarket: (tab: MarketTab) => void;
+  setMarketTab: (tab: MarketTab) => void;
+  /** mensagem curta no rodapé; `null` = sucesso sem mensagem */
+  notify: (text: string | null, kind?: 'ok' | 'bad') => void;
+  clearToast: () => void;
   go: (s: Screen, soonTitle?: string) => void;
   setMenu: (open: boolean) => void;
   openPlayer: (id: number | null) => void;
@@ -83,16 +99,17 @@ export const useGame = create<GameState>((set, get) => {
     const human = w.humanClubId;
     const startNews = w.news.length;
     const startHist = w.market.history.length;
-    const report: PeriodReport = { title, days: 0, myResults: [], leagueToday: [], transfers: [], news: [], seasonOver: false };
+    const startOffer = w.market.nextOfferId;
+    const report: PeriodReport = { title, days: 0, myResults: [], leagueToday: [], transfers: [], news: [], seasonOver: false, trainingGains: {}, newOffers: 0 };
     const total = Math.max(1, Math.min(maxDays, w.calendar.length - w.day));
     set({ busy: { label: title, done: 0, total } });
     await nextFrame();
     let lastFrame = performance.now();
     while (!isSeasonOver(w) && report.days < maxDays && !stop(w, report.days)) {
-      assistantTraining(w);
       const gdIndex = w.day;
       const r = advanceDay(w, { keepEventsFor: human ? [human] : [] });
       report.days++;
+      for (const t of r.humanTraining) if (t.success) report.trainingGains[t.playerId] = (report.trainingGains[t.playerId] ?? 0) + 1;
       for (const x of r.results) {
         const f = w.fixtures[x.fixtureId];
         if (human && (f.home === human || f.away === human)) report.myResults.push(x);
@@ -107,8 +124,19 @@ export const useGame = create<GameState>((set, get) => {
     report.seasonOver = isSeasonOver(w);
     report.news = w.news.slice(startNews).filter((n) => !human || n.clubIds?.includes(human));
     report.transfers = w.market.history.slice(startHist).filter((t) => t.from === human || t.to === human);
+    report.newOffers = countNewOffers(w, startOffer);
     set((s) => ({ busy: null, rev: s.rev + 1, report }));
     void get().save();
+  }
+
+  function countNewOffers(w: World, fromId: number): number {
+    return w.market.offers.filter((o) => o.id >= fromId && o.to === w.humanClubId && o.status === 'pendente').length;
+  }
+
+  function trainingGainsOf(r: { humanTraining: { success: boolean; playerId: number }[] }): Record<number, number> {
+    const out: Record<number, number> = {};
+    for (const t of r.humanTraining) if (t.success) out[t.playerId] = (out[t.playerId] ?? 0) + 1;
+    return out;
   }
 
   function leagueFixturesOfDay(w: World, dayIndex: number): string[] {
@@ -131,14 +159,23 @@ export const useGame = create<GameState>((set, get) => {
     busy: null,
     live: null,
     compId: null,
+    marketTab: 'lista',
+    toast: null,
     bump: () => set((s) => ({ rev: s.rev + 1 })),
+    openMarket: (marketTab) => set({ screen: 'market', marketTab, menuOpen: false, playerSheet: null }),
+    setMarketTab: (marketTab) => set({ marketTab }),
+    notify: (text, kind = 'ok') => {
+      set((s) => ({ rev: s.rev + 1, toast: text ? { text, kind, id: Date.now() } : s.toast }));
+      void get().save();
+    },
+    clearToast: () => set({ toast: null }),
     go: (screen, soonTitle = '') => set({ screen, soonTitle, menuOpen: false }),
     setMenu: (menuOpen) => set({ menuOpen }),
     openPlayer: (playerSheet) => set({ playerSheet }),
     closeReport: () => set({ report: null }),
     closeSeasonReport: () => set({ seasonReport: null }),
     setComp: (compId) => set({ compId }),
-    loadGame: (world) => set({ world, screen: 'home', rev: 0, report: null, seasonReport: null, live: null, compId: null }),
+    loadGame: (world) => { if (world.humanClubId) ensureCareer(world); set({ world, screen: 'home', rev: 0, report: null, seasonReport: null, live: null, compId: null }); },
     quitToStart: () => set({ world: null, screen: 'start', menuOpen: false, live: null, report: null }),
 
     playToday: () => runDays('Avançando o dia', (_w, played) => played >= 1, 1),
@@ -164,7 +201,6 @@ export const useGame = create<GameState>((set, get) => {
       if (!w?.humanClubId || get().busy) return;
       const f = fixtureToday(w, w.humanClubId);
       if (!f) return;
-      assistantTraining(w);
       set({ live: { fixtureId: f.id, sim: createFixtureSim(w, f) }, screen: 'live', menuOpen: false });
     },
 
@@ -177,13 +213,16 @@ export const useGame = create<GameState>((set, get) => {
       const gdIndex = w.day;
       const startNews = w.news.length;
       const startHist = w.market.history.length;
-      advanceDay(w, { played: { [live.fixtureId]: result }, keepEventsFor: human ? [human] : [] });
+      const startOffer = w.market.nextOfferId;
+      const day = advanceDay(w, { played: { [live.fixtureId]: result }, keepEventsFor: human ? [human] : [] });
       const report: PeriodReport = {
         title: 'Fim de jogo', days: 1, myResults: [{ fixtureId: live.fixtureId, result }],
         leagueToday: leagueFixturesOfDay(w, gdIndex),
         transfers: w.market.history.slice(startHist).filter((t) => t.from === human || t.to === human),
         news: w.news.slice(startNews).filter((n) => !human || n.clubIds?.includes(human)),
         seasonOver: isSeasonOver(w),
+        trainingGains: trainingGainsOf(day),
+        newOffers: countNewOffers(w, startOffer),
       };
       set((s) => ({ live: null, screen: 'home', rev: s.rev + 1, report }));
       void get().save();
@@ -196,8 +235,9 @@ export const useGame = create<GameState>((set, get) => {
       const position = human ? leaguePosition(w, human) : 0;
       const objective = human ? boardObjective(w, human) : 0;
       const season = w.season;
+      const credits = careerSeasonEnd(w, position, objective);
       const end = startNextSeason(w);
-      set((s) => ({ rev: s.rev + 1, report: null, seasonReport: { season, position, objective, end }, screen: 'home' }));
+      set((s) => ({ rev: s.rev + 1, report: null, seasonReport: { season, position, objective, end, credits }, screen: 'home' }));
       void get().save();
     },
 

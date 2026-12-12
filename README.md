@@ -11,7 +11,8 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 | 2 | Núcleo: dados, motor de partida, calendário, ligas, testes, calibração | ✅ |
 | 3 | IA da CPU + economia (20 temporadas) | ✅ |
 | 4 | Interface base: início, elenco, escalação/tática, tabela, partida ao vivo, avançar dia | ✅ |
-| 5–8 | Treino e mercado (telas), copas e continentais, diretoria/estádio/patrocínio/saves/PWA, polimento | a fazer |
+| 5 | Treino (professores, créditos, universal, centro de treino) e mercado (lista, olheiro, vender, negociações, histórico) | ✅ |
+| 6–8 | Copas e continentais, diretoria/estádio/patrocínio/saves/PWA, polimento | a fazer |
 
 ## Como jogar
 
@@ -26,13 +27,24 @@ npm run dev        # abre o endereço que aparecer (ex.: http://localhost:5173) 
 3. **Escalação** (camisa no topo): arraste um jogador para trocar de lugar, ou toque em um e depois em outro.
    Formação, estilo, pressão, linha, batedores e capitão ficam ao lado. **Escalação automática** monta o melhor time.
 4. **Ao vivo**: velocidade 1x a 8x, pausa automática no intervalo, até 5 substituições e mudança de tática.
-5. O jogo salva sozinho a cada dia (um único save, no próprio navegador). **Continuar** na tela inicial retoma.
+5. **Treino do time**: cada professor (atacantes, meias, defensores, goleiros) treina 1 jogador por dia de jogo, com a
+   chance de evoluir na barra. O auxiliar escolhe sozinho até você trocar alguém (dá para religar). **Treino
+   instantâneo** gasta 1 crédito. Com 15 créditos você contrata o **treinador universal** (qualquer posição, chance
+   maior). O **centro de treino** (pago com o caixa) aumenta a chance de todos.
+   Créditos: começa com 10, +1 por vitória, +5 por cumprir o objetivo, +5 pelo título.
+6. **Mercado** (💱 no topo): **Lista de transferências** com filtros e ordenação; toque no jogador para **comprar**
+   pelo preço da lista ou **fazer proposta** (também por quem não está à venda). A resposta sai quando o dia avança:
+   aceita, recusada ou contraproposta. **Olheiro**: escolha filtros e ele volta no dia seguinte (ou na hora por 1
+   crédito) com uma lista e o potencial estimado. **Vender jogadores**: até 4 à venda; a CPU faz propostas e você
+   aceita, recusa ou pede mais. **Transferências**: histórico do mundo, da sua liga e do seu clube.
+   Toda compra paga +10% de comissões. O mercado fica aberto o ano todo.
+7. O jogo salva sozinho a cada dia (um único save, no próprio navegador). **Continuar** na tela inicial retoma.
 
 Feito para celular deitado (paisagem), também funciona no computador.
 
-**O que ainda não está na interface** (próximos marcos): telas de treino e de mercado (por enquanto o seu
-auxiliar escolhe sozinho quem treina; você ainda não compra nem vende), copas nacionais e continentais,
-diretoria, estádio, patrocínio, médico, imprensa, configurações, vários saves, exportar save e instalar como app.
+**O que ainda não está na interface** (próximos marcos): copas nacionais e continentais, diretoria, estádio,
+patrocínio, médico, imprensa, configurações (treinos por dia, dias do olheiro, modo sem esperas), vários saves,
+exportar save e instalar como app.
 Os itens do menu marcados "em breve" são esses.
 
 ## Instalar e rodar

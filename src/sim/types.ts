@@ -307,6 +307,47 @@ export interface World {
   talentTarget: { over85: number; over80: number };
   /** razão (atual / alvo) de jogadores 80+ e 85+; > 1 freia a evolução dos bons jogadores, < 1 acelera */
   talentPressure: { p80: number; p85: number };
+  /** carreira do humano (créditos, treino, olheiro); ausente em saves antigos até ensureCareer */
+  career?: CareerState;
+}
+
+export interface ScoutFilters {
+  sector: Sector | 'ALL';
+  pos: Pos | null;
+  minOvr: number;
+  maxOvr: number;
+  maxAge: number;
+  nationality: string | null;
+  leagueId: string | null;
+}
+
+export interface ScoutState {
+  filters: ScoutFilters;
+  /** dia (índice do calendário) em que a busca termina */
+  readyDay: number;
+  /** ids encontrados (null enquanto a busca não termina) */
+  results: number[] | null;
+}
+
+export interface TrainingLogEntry {
+  day: number;
+  playerId: number;
+  kind: TrainerKind;
+  success: boolean;
+  /** overall depois do ciclo */
+  ovr: number;
+}
+
+export interface CareerState {
+  /** créditos de treino (moeda gratuita: vitórias, objetivo, bônus) */
+  credits: number;
+  /** o auxiliar escolhe os treinados todo dia */
+  autoTraining: boolean;
+  scout: ScoutState | null;
+  /** últimos ciclos de treino do clube humano */
+  trainingLog: TrainingLogEntry[];
+  /** contagem de buscas (deixa cada busca do olheiro diferente) */
+  scoutCount: number;
 }
 
 export interface LeagueInfo {

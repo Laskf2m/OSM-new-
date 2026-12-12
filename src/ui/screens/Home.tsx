@@ -10,6 +10,9 @@ import { teamRatings } from '../../sim/team/lineup';
 import { refereeOf, isSeasonOver } from '../../sim/world';
 import { isAvailable } from '../../sim/player/ratings';
 import type { Club, World } from '../../sim/types';
+import { marketAlerts } from './Market';
+import { myListings } from '../../sim/career/transfers';
+import { HUMAN_SELL_SLOTS } from '../../sim/market/market';
 import { dateLabel, seasonLabel } from '../format';
 
 function teamOvr(world: World, club: Club): number {
@@ -55,6 +58,9 @@ export function Home() {
   const comp = leagueCompOf(world, human.id);
   const pos = leaguePosition(world, human.id);
   const objective = boardObjective(world, human.id);
+  const alerts = marketAlerts(world);
+  const trainingCount = human.trainers.filter((t) => t.playerId !== null).length;
+  const training = `${trainingCount}/${human.trainers.length} professores · ${world.career?.autoTraining ? 'auxiliar escolhe' : 'você escolhe'}`;
   const unavailable = human.lineup.filter((id) => world.players[id] && !isAvailable(world.players[id])).length;
 
   // mini tabela: eu e os vizinhos
@@ -125,15 +131,16 @@ export function Home() {
             <span className="card-title upper">Escalação</span>
             <span className="muted">{human.tactics.formation} · {human.tactics.style}</span>
           </button>
-          <button className="panel card-btn home-card" onClick={() => g.go('squad')}>
-            <span className="card-icon">👕</span>
-            <span className="card-title upper">Elenco</span>
-            <span className="muted">{human.squad.length} jogadores</span>
-          </button>
-          <button className="panel card-btn home-card" onClick={() => g.go('soon', 'Treino do time')}>
+          <button className="panel card-btn home-card" onClick={() => g.go('training')}>
             <span className="card-icon">🔺</span>
             <span className="card-title upper">Treino do time</span>
-            <span className="muted">o assistente escolhe por enquanto</span>
+            <span className="muted">{training}</span>
+          </button>
+          <button className="panel card-btn home-card" onClick={() => g.openMarket(alerts ? 'negociacoes' : 'vender')}>
+            {alerts > 0 && <span className="badge">{alerts}</span>}
+            <span className="card-icon">💱</span>
+            <span className="card-title upper">{alerts ? 'Negociações' : 'Vender jogadores'}</span>
+            <span className="muted">{alerts ? `${alerts} proposta(s) esperando você` : `${myListings(world).length}/${HUMAN_SELL_SLOTS} à venda`}</span>
           </button>
           <button className="panel card-btn home-card mini-table" onClick={() => g.go('competitions')}>
             {mini.map((r) => {

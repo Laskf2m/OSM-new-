@@ -12,6 +12,7 @@ import { settleDay } from './economy/finance';
 import { runAI, type AiStats } from './ai/ai';
 import { runTrainingCycle, type TrainingOutcome } from './player/training';
 import { pruneOffers } from './market/market';
+import { careerAfterDay, careerAfterMatches, logTraining, prepareHumanTraining } from './career/progress';
 
 export interface DayReport {
   day: number;
@@ -181,7 +182,12 @@ export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
   const cycles = world.settings.trainingPerDay;
   const humanTraining: TrainingOutcome[] = [];
   const human = world.humanClubId ? world.clubs[world.humanClubId] : null;
-  if (human) for (let c = 0; c < cycles; c++) humanTraining.push(...runTrainingCycle(world, human, rng));
+  if (human) {
+    careerAfterMatches(world, results);
+    prepareHumanTraining(world);
+    for (let c = 0; c < cycles; c++) humanTraining.push(...runTrainingCycle(world, human, rng));
+    logTraining(world, humanTraining);
+  }
   if (world.day % 7 === 0) updateTalentPressure(world);
   const ai = runAI(world, rng, gd.date, cycles);
   pruneOffers(world);
@@ -190,6 +196,7 @@ export function advanceDay(world: World, opts: AdvanceOptions = {}): DayReport {
   // recuperação até o próximo dia de jogo (assim o próximo jogo, ao vivo ou não, parte do mesmo estado)
   const next = world.calendar[world.day];
   if (next) passDays(world, daysBetween(gd.date, next.date));
+  if (human) careerAfterDay(world);
   return { day: gd.index, date: gd.date, results, seasonOver: isSeasonOver(world), ai, humanTraining };
 }
 
