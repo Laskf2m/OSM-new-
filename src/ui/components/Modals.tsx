@@ -1,4 +1,7 @@
+import { useEffect } from 'react';
 import { useGame } from '../store';
+import * as sfx from '../sound';
+import { outcomeFor } from '../../sim/career/career';
 import { Crest } from './Crest';
 import type { World } from '../../sim/types';
 import type { MatchResult } from '../../sim/match/engine';
@@ -49,6 +52,12 @@ export function ReportModal() {
   const world = useGame((s) => s.world);
   const close = useGame((s) => s.closeReport);
   const openPlayer = useGame((s) => s.openPlayer);
+  // som do resultado (no ao vivo o som já tocou no apito final)
+  useEffect(() => {
+    if (!report || !world || report.title === 'Fim de jogo' || report.myResults.length !== 1) return;
+    const f = world.fixtures[report.myResults[0].fixtureId];
+    sfx.result(outcomeFor(f, world.humanClubId!));
+  }, [report]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!report || !world) return null;
   const human = world.humanClubId;
   const single = report.myResults.length === 1 && report.days === 1;

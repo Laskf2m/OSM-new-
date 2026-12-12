@@ -19,6 +19,7 @@ import { Analyst } from './screens/Analyst';
 import { Press } from './screens/Press';
 import { Rivals } from './screens/Rivals';
 import { Settings } from './screens/Settings';
+import { Calendar } from './screens/Calendar';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 export function App() {
@@ -39,6 +40,7 @@ export function App() {
       {inGame && screen === 'training' && <Training />}
       {inGame && screen === 'market' && <Market />}
       {inGame && screen === 'soon' && <Soon />}
+      {inGame && screen === 'calendar' && <Calendar />}
       {inGame && screen === 'board' && <Board />}
       {inGame && screen === 'stadium' && <Stadium />}
       {inGame && screen === 'sponsors' && <Sponsors />}

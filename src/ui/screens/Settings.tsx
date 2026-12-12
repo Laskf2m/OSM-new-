@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useGame, useWorld } from '../store';
 import { downloadWorld, loadPrefs, savePrefs, type UiPrefs } from '../save';
 import type { SimSettings } from '../../sim/types';
+import * as sfx from '../sound';
 
 const SPEEDS = ['1x', '2x', '4x', '8x'];
 
@@ -52,6 +53,13 @@ export function Settings() {
             </Row>
             <Row label="Pausar no intervalo">
               <Toggle on={prefs.pauseAtHalf} onChange={(v) => setPref('pauseAtHalf', v)} />
+            </Row>
+            <h3 className="sub">Som</h3>
+            <Row label="Efeitos sonoros" hint="Apito, torcida no gol, resultado e avisos.">
+              <Toggle on={prefs.sound} onChange={(v) => { setPref('sound', v); if (v) setTimeout(() => sfx.ding(), 50); }} />
+            </Row>
+            <Row label="Volume">
+              <Seg options={['Baixo', 'Médio', 'Alto']} value={prefs.volume <= 0.35 ? 0 : prefs.volume <= 0.75 ? 1 : 2} onChange={(i) => { setPref('volume', [0.3, 0.7, 1][i]); setTimeout(() => sfx.whistle(1), 50); }} />
             </Row>
             <h3 className="sub">Save</h3>
             <p className="muted small-line">O jogo salva sozinho a cada dia, no próprio navegador. Você pode ter até 3 jogos (escolha na tela inicial).</p>

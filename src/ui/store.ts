@@ -11,9 +11,10 @@ import { acceptJob, fixObjective } from '../sim/career/club';
 import { startNextSeason, type SeasonEndReport } from '../sim/season/endOfSeason';
 import { daysBetween } from '../sim/calendar/season';
 import { saveWorld } from './save';
+import * as sfx from './sound';
 
 export type Screen = 'start' | 'newgame' | 'home' | 'squad' | 'lineup' | 'competitions' | 'live' | 'training' | 'market' | 'soon'
-  | 'board' | 'stadium' | 'sponsors' | 'doctor' | 'lawyer' | 'analyst' | 'press' | 'rivals' | 'settings';
+  | 'calendar' | 'board' | 'stadium' | 'sponsors' | 'doctor' | 'lawyer' | 'analyst' | 'press' | 'rivals' | 'settings';
 export type MarketTab = 'lista' | 'olheiro' | 'vender' | 'negociacoes' | 'historico';
 export interface Toast { text: string; kind: 'ok' | 'bad'; id: number }
 
@@ -174,6 +175,7 @@ export const useGame = create<GameState>((set, get) => {
     openMarket: (marketTab) => set({ screen: 'market', marketTab, menuOpen: false, playerSheet: null }),
     setMarketTab: (marketTab) => set({ marketTab }),
     notify: (text, kind = 'ok') => {
+      if (text) sfx.ding(kind === 'ok');
       set((s) => ({ rev: s.rev + 1, toast: text ? { text, kind, id: Date.now() } : s.toast }));
       void get().save();
     },

@@ -254,6 +254,13 @@ function Scorers({ world, comp }: { world: World; comp: Competition }) {
   const human = world.humanClubId;
   const scorers = Object.entries(comp.scorers).sort((a, b) => b[1] - a[1]).slice(0, 25);
   const assists = Object.entries(comp.assists).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  // melhores notas (temporada inteira) entre os jogadores dos clubes da competição
+  const inComp = new Set(comp.clubs);
+  const minApps = comp.kind === 'league' ? 8 : 3;
+  const best = Object.values(world.players)
+    .filter((p) => p.clubId && inComp.has(p.clubId) && p.stats.apps >= minApps)
+    .map((p) => ({ p, r: p.stats.ratingSum / p.stats.apps }))
+    .sort((a, b) => b.r - a.r).slice(0, 10);
   return (
     <div className="two-cols">
       <div className="table-wrap">
@@ -288,6 +295,17 @@ function Scorers({ world, comp }: { world: World; comp: Competition }) {
                 </tr>
               );
             })}
+          </tbody>
+        </table>
+        <table className="ttable best-ratings">
+          <tbody>
+            <tr><th>#</th><th className="l">Melhores notas</th><th>Nota</th></tr>
+            {best.length === 0 && <tr><td colSpan={3} className="dim">Poucos jogos ainda.</td></tr>}
+            {best.map(({ p, r }, i) => (
+              <tr key={p.id} className={`click ${p.clubId === human ? 'me' : ''}`} onClick={() => openPlayer(p.id)}>
+                <td>{i + 1}</td><td className="name">{p.name} <small className="dim">{world.clubs[p.clubId!]?.short}</small></td><td className="strong">{r.toFixed(2).replace('.', ',')}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

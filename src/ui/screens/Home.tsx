@@ -96,7 +96,7 @@ export function Home() {
             <div className="vs-center">
               <div className="match-tag">Partida {matchNumber(world, human.id)}</div>
               <div className="vs-label">{today ? 'Hoje' : 'Próxima partida'}</div>
-              <div className="vs-date">{dateLabel(world.calendar[next!.dayIndex].date, true)}</div>
+              <button className="vs-date link-plain" onClick={() => g.go('calendar')} title="Ver calendário">{dateLabel(world.calendar[next!.dayIndex].date, true)} 📅</button>
               <div className="vs-comp muted">{fixtureLabel(world, f)}</div>
               {firstLeg?.played && <div className="vs-comp muted">Ida: {world.clubs[firstLeg.home].short} {firstLeg.hg}–{firstLeg.ag} {world.clubs[firstLeg.away].short}</div>}
               <div className="vs-big">VS</div>

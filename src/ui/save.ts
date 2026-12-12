@@ -108,10 +108,14 @@ export interface UiPrefs {
   liveSpeed: number;
   /** pausar no intervalo */
   pauseAtHalf: boolean;
+  /** efeitos sonoros */
+  sound: boolean;
+  /** volume 0..1 */
+  volume: number;
 }
 
 const PREFS_KEY = 'mse-prefs';
-const DEFAULT_PREFS: UiPrefs = { liveSpeed: 1, pauseAtHalf: true };
+const DEFAULT_PREFS: UiPrefs = { liveSpeed: 1, pauseAtHalf: true, sound: true, volume: 0.7 };
 
 export function loadPrefs(): UiPrefs {
   try {

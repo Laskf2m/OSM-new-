@@ -8,6 +8,7 @@ import type { Style } from '../../sim/types';
 import { fixtureLabel } from '../../sim/competition/cups';
 import { firstLegAggregate } from '../../sim/world';
 import { loadPrefs } from '../save';
+import * as sfx from '../sound';
 
 const SPEEDS = [
   { label: '1x', ms: 1000 },
@@ -30,10 +31,19 @@ export function LiveMatch() {
   const [outSel, setOutSel] = useState<number | null>(null);
   const seenHalf = useRef(false);
   const seenET = useRef(false);
+  const mySideRef = useRef<0 | 1>(0);
+  const [flash, setFlash] = useState<{ mine: boolean; id: number } | null>(null);
+  useEffect(() => { sfx.whistle(1); }, []);
+  useEffect(() => {
+    if (!flash) return;
+    const t = setTimeout(() => setFlash(null), 1700);
+    return () => clearTimeout(t);
+  }, [flash]);
 
   const sim = live?.sim;
   const f = live ? world.fixtures[live.fixtureId] : null;
   const mySide: 0 | 1 = f && f.away === world.humanClubId ? 1 : 0;
+  mySideRef.current = mySide;
 
   useEffect(() => {
     if (!sim || !running || sim.finished) return;
@@ -43,7 +53,22 @@ export function LiveMatch() {
       const fresh = sim.events.slice(before);
       if (fresh.some((e) => e.k === 'half') && !seenHalf.current) { seenHalf.current = true; if (prefs.pauseAtHalf) setRunning(false); }
       if (fresh.some((e) => e.k === 'et-start') && !seenET.current) { seenET.current = true; setRunning(false); }
-      if (sim.finished) setRunning(false);
+      for (const e of fresh) {
+        if (e.k === 'goal' || e.k === 'penalty') {
+          const mine = e.s === mySideRef.current;
+          sfx.goal(mine);
+          setFlash({ mine, id: Date.now() });
+        } else if (e.k === 'half') sfx.whistle(2);
+        else if (e.k === 'red' || e.k === 'second-yellow') sfx.card(true);
+        else if (e.k === 'et-start') sfx.whistle(1);
+      }
+      if (sim.finished) {
+        setRunning(false);
+        sfx.whistle(3);
+        const [h, a] = sim.score;
+        const my = mySideRef.current === 0 ? h - a : a - h;
+        setTimeout(() => sfx.result(my > 0 ? 'V' : my < 0 ? 'D' : 'E'), 1100);
+      }
       setTick((x) => x + 1);
     }, SPEEDS[speed].ms);
     return () => clearInterval(t);
@@ -87,6 +112,7 @@ export function LiveMatch() {
   return (
     <div className="content live">
       <div className="page">
+        {flash && <div key={flash.id} className={`goal-flash ${flash.mine ? 'mine' : 'theirs'}`}>GOL!</div>}
         <section className="scoreboard">
           <div className="sb-team right"><span className="upper ellipsis">{home.name}</span><Crest spec={home.crest} size={60} /></div>
           <div className="sb-center">
