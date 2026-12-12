@@ -6,6 +6,7 @@ import {
   fixtureToday, nextFixture, lastFixtures, outcomeFor, leaguePosition, leagueCompOf, matchNumber, boardObjective,
 } from '../../sim/career/career';
 import { sortTable } from '../../sim/competition/league';
+import { fixtureLabel } from '../../sim/competition/cups';
 import { teamRatings } from '../../sim/team/lineup';
 import { refereeOf, isSeasonOver } from '../../sim/world';
 import { isAvailable } from '../../sim/player/ratings';
@@ -73,7 +74,7 @@ export function Home() {
   const opp = f ? world.clubs[f.home === human.id ? f.away : f.home] : null;
   const home = f ? world.clubs[f.home] : null;
   const away = f ? world.clubs[f.away] : null;
-  const fComp = f ? world.competitions[f.comp] : null;
+  const firstLeg = f?.leg === 2 && f.tie !== undefined ? world.fixtures[world.competitions[f.comp]?.ties?.[f.tie]?.fixtureIds[0] ?? ''] : undefined;
   const busy = !!g.busy || !!g.live;
   const news = world.news.filter((n) => n.clubIds?.includes(human.id)).slice(-3).reverse();
 
@@ -94,7 +95,8 @@ export function Home() {
               <div className="match-tag">Partida {matchNumber(world, human.id)}</div>
               <div className="vs-label">{today ? 'Hoje' : 'Próxima partida'}</div>
               <div className="vs-date">{dateLabel(world.calendar[next!.dayIndex].date, true)}</div>
-              <div className="vs-comp muted">{fComp?.name}{f.round ? ` · rodada ${f.round}` : ''}</div>
+              <div className="vs-comp muted">{fixtureLabel(world, f)}</div>
+              {firstLeg?.played && <div className="vs-comp muted">Ida: {world.clubs[firstLeg.home].short} {firstLeg.hg}–{firstLeg.ag} {world.clubs[firstLeg.away].short}</div>}
               <div className="vs-big">VS</div>
               <Referee level={refereeOf(world, f)} />
             </div>

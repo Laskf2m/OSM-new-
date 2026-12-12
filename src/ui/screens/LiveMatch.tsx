@@ -5,6 +5,8 @@ import { Crest } from '../components/Crest';
 import { narrate, type Line } from '../narration';
 import { ovr } from '../../sim/player/ratings';
 import type { Style } from '../../sim/types';
+import { fixtureLabel } from '../../sim/competition/cups';
+import { firstLegAggregate } from '../../sim/world';
 
 const SPEEDS = [
   { label: '1x', ms: 1000 },
@@ -58,6 +60,7 @@ export function LiveMatch() {
   }
 
   const [hg, ag] = sim.score;
+  const agg = firstLegAggregate(world, f);
   const st = sim.stats;
   const totalPoss = Math.max(1, st[0].possession + st[1].possession);
   const statRow = (label: string, a: number, b: number, pct = false) => {
@@ -88,8 +91,10 @@ export function LiveMatch() {
             <div className="sb-score">{hg} <span>–</span> {ag}</div>
             <div className="sb-clock">{sim.finished ? 'FIM' : `${sim.clock}'`}</div>
             <div className="sb-half muted">{halfLabel}</div>
+            {agg && <div className="sb-agg">Agregado {agg[0] + hg} – {agg[1] + ag}</div>}
           </div>
           <div className="sb-team"><Crest spec={away.crest} size={60} /><span className="upper ellipsis">{away.name}</span></div>
+          <div className="sb-comp muted">{fixtureLabel(world, f)}</div>
         </section>
 
         <section className="live-controls">

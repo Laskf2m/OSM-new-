@@ -174,6 +174,50 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
 .score small { font-size: 14px; color: var(--muted); }
 .fx-date { font-size: 15px; }
 
+.standings tr.zone-mid td.pos-cell { box-shadow: inset 4px 0 0 #1d8fe0; }
+.comp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.comp-chips .chip-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
+.chip-btn.on { background: linear-gradient(180deg, #33c2f7, #1590e0); }
+.chip-btn.mine:not(.on) { box-shadow: inset 0 0 0 2px var(--gold); }
+.comp-note { margin: 0 0 10px; }
+.champion-banner { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 20px; flex-wrap: wrap; }
+.champion-banner.mine { box-shadow: inset 0 0 0 2px var(--gold); }
+.champion-banner .trophy { font-size: 34px; }
+.champion-banner .ru { margin-left: auto; font-size: 16px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; color: var(--muted); margin: 0 0 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.lg-top { background: #1f9d4a; } .lg-mid { background: #1d8fe0; } .lg-bottom { background: var(--red); }
+.groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 4px 14px; }
+.groups-grid .sub { margin: 6px 0 4px; }
+.bracket { display: grid; gap: 10px; }
+.stage .sub { margin-top: 0; }
+.stage .sub small { font-size: 14px; text-transform: none; font-weight: 400; }
+.tie { display: grid; grid-template-columns: 1fr minmax(110px, auto) 1fr; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 8px; font-size: 18px; }
+.tie + .tie { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.tie.mine { background: rgba(246, 211, 107, 0.14); }
+.tie-team { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; }
+.tie-team.right { justify-content: flex-end; text-align: right; }
+.tie-team.won { color: var(--gold-2); }
+.tie-team.lost { opacity: 0.55; }
+.tie-score { display: grid; justify-items: center; text-align: center; line-height: 1.15; }
+.tie-score b { font-size: 21px; }
+.tie-score small { font-size: 13px; white-space: nowrap; }
+.pens { display: block; font-size: 12px; color: var(--muted); }
+.trophy-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.trophy-chip { background: rgba(231, 184, 74, 0.18); border: 1px solid rgba(231, 184, 74, 0.5); border-radius: 12px; padding: 4px 10px; font-size: 17px; font-weight: 700; }
+.champ.mine { box-shadow: inset 0 0 0 2px var(--gold); }
+.champ .top-sc { font-weight: 400; font-size: 14px; }
+.panel + .panel, .round-nav + .panel { margin-top: 10px; }
+.award-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.award, .toy { display: flex; align-items: center; gap: 10px; text-align: left; border: 0; border-radius: 10px; background: rgba(0, 0, 0, 0.25); color: #fff; font: inherit; font-size: 18px; padding: 6px 10px; cursor: pointer; min-width: 0; }
+.award-icon { font-size: 30px; }
+.team-year { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.toy b { color: var(--cyan); min-width: 38px; }
+.toy.mine { box-shadow: inset 0 0 0 2px var(--gold); }
+.center { text-align: center; }
+.my-trophies { margin: 6px 0 4px; }
+.modal .awards { padding: 0; background: none; box-shadow: none; margin-top: 8px; }
+
 /* ---------- resultados (modal) ---------- */
 .score-line.big { padding: 10px; font-size: 26px; background: rgba(0, 0, 0, 0.25); }
 .score-line.big .score { font-size: 44px; min-width: 120px; }
@@ -197,6 +241,8 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
 .sb-center { display: grid; justify-items: center; background: rgba(0, 0, 0, 0.4); border-radius: 14px; padding: 6px 22px; border: 2px solid rgba(47, 208, 240, 0.35); }
 .sb-score { font-size: 56px; font-weight: 700; line-height: 1; }
 .sb-score span { color: var(--muted); }
+.sb-comp { grid-column: 1 / -1; text-align: center; font-size: 16px; margin-top: -4px; }
+.sb-agg { font-size: 15px; color: var(--cyan); font-weight: 700; }
 .sb-clock { font-size: 26px; font-weight: 700; color: var(--gold-2); }
 .sb-half { font-size: 15px; }
 .live-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-bottom: 10px; }
@@ -295,6 +341,9 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 /* ---------- responsivo ---------- */
 @media (max-width: 900px) {
+  .groups-grid { grid-template-columns: 1fr; }
+  .tie { font-size: 15px; gap: 6px; grid-template-columns: 1fr minmax(84px, auto) 1fr; }
+  .tie-score b { font-size: 18px; }
   .home-cards { grid-template-columns: repeat(2, 1fr); }
   .lineup-main, .live-grid, .squad-head, .two-cols { grid-template-columns: 1fr; }
   .sheet-grid { grid-template-columns: 1fr; }
@@ -302,6 +351,11 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
   .training-head { flex-direction: column; align-items: start; }
 }
 @media (max-height: 480px) {
+  .comp-chips { margin-bottom: 6px; gap: 4px; }
+  .comp-chips .chip-btn { min-height: 28px; font-size: 14px; padding: 2px 10px; }
+  .champion-banner { padding: 4px 10px; font-size: 16px; margin-bottom: 6px; gap: 8px; }
+  .champion-banner .trophy { font-size: 22px; }
+  .legend { font-size: 13px; }
   .vs-big { font-size: 48px; }
   .vs .crest { width: 64px; height: 64px; }
   .vs .bubble.big { width: 72px; height: 72px; font-size: 34px; border-width: 4px; }

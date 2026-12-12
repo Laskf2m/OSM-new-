@@ -141,10 +141,12 @@ export const useGame = create<GameState>((set, get) => {
 
   function leagueFixturesOfDay(w: World, dayIndex: number): string[] {
     const human = w.humanClubId;
-    const lg = human ? w.clubs[human].leagueId : null;
     const gd = w.calendar[dayIndex];
-    if (!gd || !lg) return [];
-    return gd.fixtureIds.filter((id) => w.fixtures[id].comp === lg);
+    if (!gd || !human) return [];
+    // a competição do meu jogo do dia (liga, copa ou continental)
+    const mine = gd.fixtureIds.map((id) => w.fixtures[id]).find((f) => f.home === human || f.away === human);
+    const comp = mine?.comp ?? w.clubs[human].leagueId;
+    return gd.fixtureIds.filter((id) => w.fixtures[id].comp === comp);
   }
 
   return {

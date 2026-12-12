@@ -12,7 +12,8 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 | 3 | IA da CPU + economia (20 temporadas) | ✅ |
 | 4 | Interface base: início, elenco, escalação/tática, tabela, partida ao vivo, avançar dia | ✅ |
 | 5 | Treino (professores, créditos, universal, centro de treino) e mercado (lista, olheiro, vender, negociações, histórico) | ✅ |
-| 6–8 | Copas e continentais, diretoria/estádio/patrocínio/saves/PWA, polimento | a fazer |
+| 6 | Copas nacionais, Champions (fase de liga), Libertadores, Sul-Americana, Mundial de Clubes, prêmios da temporada | ✅ |
+| 7–8 | Diretoria/estádio/patrocínio/médico/imprensa/configurações/saves/PWA, polimento | a fazer |
 
 ## Como jogar
 
@@ -38,14 +39,25 @@ npm run dev        # abre o endereço que aparecer (ex.: http://localhost:5173) 
    crédito) com uma lista e o potencial estimado. **Vender jogadores**: até 4 à venda; a CPU faz propostas e você
    aceita, recusa ou pede mais. **Transferências**: histórico do mundo, da sua liga e do seu clube.
    Toda compra paga +10% de comissões. O mercado fica aberto o ano todo.
-7. O jogo salva sozinho a cada dia (um único save, no próprio navegador). **Continuar** na tela inicial retoma.
+7. **Competições** (🏆 no topo): **Ligas**, **Copas** (copa de cada país + Copa da Liga inglesa), **Continentais**
+   (Champions League, Libertadores, Sul-Americana, Mundial de Clubes) e **Campeões** (seus títulos e o histórico de
+   cada temporada com Bola de Ouro, Chuteira de Ouro, Revelação e Time do Ano). Cada copa mostra o mata-mata com
+   placares de ida, volta e agregado; a Champions mostra a fase de liga de 36 clubes com as zonas (1º–8º oitavas,
+   9º–24º playoffs); a Libertadores mostra os 8 grupos (3º colocado vai para a Sul-Americana).
+   Jogos de copa caem no meio da semana; os sorteios de cada fase saem sozinhos quando a fase anterior termina.
+   Prêmios em dinheiro por fase e título; título de copa dá +3 créditos e continental +5.
+8. O jogo salva sozinho a cada dia (um único save, no próprio navegador). **Continuar** na tela inicial retoma.
 
 Feito para celular deitado (paisagem), também funciona no computador.
 
-**O que ainda não está na interface** (próximos marcos): copas nacionais e continentais, diretoria, estádio,
-patrocínio, médico, imprensa, configurações (treinos por dia, dias do olheiro, modo sem esperas), vários saves,
-exportar save e instalar como app.
+**O que ainda não está na interface** (próximos marcos): diretoria, estádio, patrocínio, médico, imprensa,
+configurações (treinos por dia, dias do olheiro, modo sem esperas), vários saves, exportar save e instalar como app.
 Os itens do menu marcados "em breve" são esses.
+
+**Ficou para depois (versão enxuta do marco 6):** não há acesso e descenso (as ligas são fixas, sem 2ª divisão);
+não há Europa League, Conference League nem Supercopas; os 3 convidados do Mundial (Al-Hilal, Monterrey e Al Ahly)
+têm elencos gerados; confrontos empatados no agregado vão direto para os pênaltis (sem prorrogação no jogo de volta
+e sem gol fora de casa).
 
 ## Instalar e rodar
 
@@ -91,17 +103,18 @@ Resultado atual de `npm run calibrate:matches`:
 
 ## Calibração do mundo (20 temporadas, só CPU)
 
-Resultado atual de `npm run calibrate:world` (seed 2026). A CPU treina, compra, vende, troca de formação e
-renova o elenco com jovens; o mercado fica aberto o ano todo (sem janelas).
+Resultado atual de `npm run calibrate:world` (seed 2026), já com copas, continentais e seus prêmios em dinheiro.
+A CPU treina, compra, vende, troca de formação e renova o elenco com jovens; o mercado fica aberto o ano todo.
 
-- roda 20 temporadas sem erro, cerca de 3 s por temporada (testado também com a seed 7: mesmo comportamento)
-- jogadores 80+: 364 no início, sobem até ~570 nas primeiras temporadas e voltam para ~355 no fim;
-  jogadores 85+: 57 no início, pico de ~127 e ~60 no fim
-- overall médio das ligas fica a até ~1,5 ponto do inicial (Inglaterra 79,0 no início e 78,0 na temporada 20)
-- caixa médio por clube: 11,5M no início, ~62M depois de 20 anos; o maior fica abaixo de 450M;
-  poucos clubes no vermelho, nenhum abaixo de −7M
-- cerca de 500 transferências por temporada no começo e ~1.100 depois; idades: 23% até 20 anos, 31% de 25 a 29, 3% com 34+
-- campeões variam: Premier League com 5 campeões diferentes, Serie A com 7, Brasileirão com 5; o PSG domina a França
+- roda 20 temporadas sem erro, cerca de 3 s por temporada (4 s na primeira); testado também com a seed 7
+- jogadores 80+: 364 no início, pico de ~610 na 5ª temporada e ~385 no fim;
+  jogadores 85+: 57 no início, pico de ~120 e ~76 no fim
+- overall médio das ligas sobe até ~2–3 pontos nas temporadas do meio e volta para perto do inicial (Inglaterra 79,0 no início, pico 81,3, 79,3 na temporada 20; Alemanha 75,9 → 77,9)
+- caixa médio por clube: 13,6M no início, ~74M depois de 20 anos; o maior chega a ~680M num pico e fica perto de 500M no fim;
+  nenhum clube no vermelho em 19 das 20 temporadas
+- de ~880 transferências por temporada no começo até ~1.600–2.000 depois; idades: 22% até 20 anos, 32% de 25 a 29, 3% com 34+
+- campeões variam: Serie A com 8 campeões diferentes, La Liga com 7, Brasileirão com 9; o Manchester City domina a Inglaterra
+- continentais: Champions com 9 campeões diferentes em 20 anos, Libertadores com 9, Sul-Americana com 12
 
 ## Estrutura
 

@@ -4,6 +4,7 @@ import type { World } from '../../sim/types';
 import type { MatchResult } from '../../sim/match/engine';
 import { money, seasonLabel } from '../format';
 import { ovr } from '../../sim/player/ratings';
+import { Awards } from '../screens/Competitions';
 
 export function BusyOverlay() {
   const busy = useGame((s) => s.busy);
@@ -67,7 +68,7 @@ export function ReportModal() {
         )}
         {single && report.leagueToday.length > 1 && (
           <>
-            <h3 className="sub">Outros jogos da rodada</h3>
+            <h3 className="sub">Outros jogos · {world.competitions[world.fixtures[report.leagueToday[0]].comp]?.name}</h3>
             <div className="results-grid">
               {report.leagueToday.filter((id) => { const f = world.fixtures[id]; return f.home !== human && f.away !== human; })
                 .map((id) => <ScoreLine key={id} world={world} fixtureId={id} />)}
@@ -98,8 +99,13 @@ export function SeasonReportModal() {
   const rep = useGame((s) => s.seasonReport);
   const world = useGame((s) => s.world);
   const close = useGame((s) => s.closeSeasonReport);
+  const openPlayer = useGame((s) => s.openPlayer);
   if (!rep || !world) return null;
-  const champs = Object.entries(rep.end.archive.champions);
+  const a = rep.end.archive;
+  // ligas primeiro, depois copas e continentais
+  const order = (id: string) => (world.leagues.some((l) => l.id === id) ? 0 : id.includes('-') ? 1 : 2);
+  const champs = Object.entries(a.champions).filter(([, c]) => world.clubs[c]).sort((x, y) => order(x[0]) - order(y[0]));
+  const myTrophies = (world.career?.trophies ?? []).filter((t) => t.season === rep.season);
   const stars = rep.end.retired.filter((r) => r.ovr >= 82).slice(0, 8);
   const ok = rep.position <= rep.objective;
   return (
@@ -110,17 +116,22 @@ export function SeasonReportModal() {
           <button className="close-x" onClick={close}>✕</button>
         </div>
         <p className="big-line">Você terminou em <b className="gold">{rep.position}º</b> · objetivo {rep.objective}º — {ok ? <b className="ok">objetivo cumprido!</b> : <b className="bad">abaixo do objetivo</b>}</p>
+        {myTrophies.length > 0 && (
+          <div className="trophy-list my-trophies">
+            {myTrophies.map((t, i) => <span key={i} className="trophy-chip">🏆 {t.name}</span>)}
+          </div>
+        )}
         <h3 className="sub">Campeões</h3>
         <div className="champs">
           {champs.map(([comp, clubId]) => {
             const c = world.clubs[clubId];
-            const name = comp.split('-')[0];
-            const lg = world.leagues.find((l) => l.id === name);
-            return c ? (
-              <div key={comp} className="champ"><Crest spec={c.crest} size={30} initials={false} /><span><small className="muted">{lg?.name ?? comp}</small><br />{c.name}</span></div>
-            ) : null;
+            const name = a.names?.[comp] ?? world.leagues.find((l) => l.id === comp)?.name ?? comp;
+            return (
+              <div key={comp} className={`champ ${clubId === world.humanClubId ? 'mine' : ''}`}><Crest spec={c.crest} size={30} initials={false} /><span><small className="muted">{name}</small><br />{c.name}</span></div>
+            );
           })}
         </div>
+        {a.awards && <Awards world={world} a={a} onOpen={(id) => { close(); openPlayer(id); }} />}
         {stars.length > 0 && (
           <>
             <h3 className="sub">Aposentadorias</h3>

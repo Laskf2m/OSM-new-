@@ -282,9 +282,9 @@ colors[3], initials}` → renderizado em SVG. Campo opcional `crestImage` no JSO
 1. **Este documento** + repositório inicial. ✅
 2. Núcleo: modelos, dados + gerador, motor de partida, calendário, ligas; testes; `calibrate:matches`. ✅
 3. IA da CPU + economia; `calibrate:world` (20 temporadas) estável. ✅
-4. UI base: home, elenco, escalação/táticas, tabelas, partida ao vivo, avançar dia.
-5. Treino e Mercado completos.
-6. Copas e continentais, Mundial, fim de temporada (idade, regens, prêmios, acesso/descenso).
+4. UI base: home, elenco, escalação/táticas, tabelas, partida ao vivo, avançar dia. ✅
+5. Treino e Mercado completos. ✅
+6. Copas e continentais, Mundial, fim de temporada (idade, regens, prêmios). ✅ (acesso/descenso ficou para depois: D29)
 7. Diretoria, Estádio, Patrocinadores, Médico, Analista, Imprensa, Configurações, saves, PWA.
 8. Polimento visual, sons, balanceamento, bugs.
 
@@ -322,3 +322,12 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D26 | Contraproposta do humano: a CPU responde na hora (aceita até ~10–25% acima, conforme a dureza do manager e o orçamento) | sem ida e volta infinita |
 | D27 | Mercado inicial: ao começar a carreira, cada clube da CPU revisa a lista uma vez (~120 jogadores à venda no dia 1) | a lista não começa vazia |
 | D28 | Olheiro com RNG próprio (seed + temporada + nº da busca) e potencial mostrado em faixa de 4 pontos | não altera o resto do mundo; o potencial continua oculto |
+| D29 | Ligas fixas, sem acesso/descenso nem 2ª divisão (substitui a D8 por enquanto) | entrega enxuta do marco 6; a D8 continua sendo o caminho se for pedido |
+| D30 | Vagas por liga em `data/ligas.json` (`vagasChampions`, `vagasLibertadores`, `vagasSulamericana`) e copas por liga (`copa`, `copaDaLiga`); o campeão da Copa do Brasil vai à Libertadores | editável sem mexer no código |
+| D31 | Champions: 36 clubes, fase de liga de 8 rodadas (4 potes, sem repetir adversário, evita mesmo país, 4 em casa/4 fora quando possível), playoffs 9º–24º, oitavas a final | formato atual pedido (D10) |
+| D32 | Libertadores: 8 grupos de 4 (os 3º vão para a Sul-Americana, que tem 16 clubes: 8 vagas do Brasileirão + 3º dos grupos) | sem fases prévias |
+| D33 | Mundial em junho: campeão e vice da Champions e da Libertadores, campeão da Sul-Americana e 3 convidados (Al-Hilal, Monterrey, Al Ahly, clubes de apoio com elenco gerado); mata-mata de 8 em campo neutro | elenco gerado evita dados novos; cabe depois do fim das ligas |
+| D34 | Datas das fases reservadas no calendário na criação da temporada (meio de semana); cada fase é sorteada dentro do `advanceDay` quando a anterior termina | sorteio depende de resultados; calendário fixo evita choques (teste: nenhum clube joga 2 vezes no mesmo dia) |
+| D35 | Mata-mata em ida e volta com agregado e pênaltis direto no jogo de volta (sem gol fora e sem prorrogação); finais em jogo único e campo neutro | simples e o motor já decide nos pênaltis |
+| D36 | Prêmios em dinheiro por fase em `src/sim/competition/prizes.ts` (copas proporcionais ao `dinheiro` da liga) | calibrado com `calibrate:world` (caixa continua estável) |
+| D37 | Prêmios individuais (Bola de Ouro, Chuteira de Ouro, Revelação, Time do Ano 4-3-3) calculados no fim da temporada e guardados em `SeasonArchive.awards` | histórico na tela de campeões |
