@@ -345,5 +345,5 @@ Se algo ficar grande demais, entrego a versão enxuta funcionando e listo o rest
 | D47 | Bola parada: 15% das finalizações; batedor sorteado com peso para zagueiros e atacantes, qualidade de cabeceio mistura defesa e ataque; nunca é "chance clara" (`goalBase` 0,284 compensa) | zagueiros marcavam 0% dos gols; agora ~6%, e artilheiros param em 25–41 gols |
 | D48 | CPU com 6 ou mais jogadores 85+ não compra outro 85+ | o City ganhava 16 de 20 ligas; agora 5 campeões diferentes na Inglaterra |
 | D49 | Sons sintetizados com WebAudio (sem arquivos de áudio), respeitando liga/desliga e volume das preferências | zero bytes a mais no download e funciona offline |
-| D50 | Publicação: workflow do GitHub Actions (testa, gera e publica `dist/` no Pages); Netlify Drop como alternativa | o repositório é privado e o Pages grátis exige público, então há uma saída sem GitHub |
+| D50 | Publicação: workflow do GitHub Actions testa, gera e envia `dist/` para a branch `gh-pages` (servida pelo Pages); Netlify Drop como alternativa | o repositório é privado e o Pages grátis exige público, então há uma saída sem GitHub |
 

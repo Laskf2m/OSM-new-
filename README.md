@@ -86,14 +86,13 @@ Feito para celular deitado (paisagem), também funciona no computador.
 O jogo é um site estático: a pasta `dist/` gerada por `npm run build` funciona em qualquer endereço (usa caminhos
 relativos, então também funciona em subpasta).
 
-**GitHub Pages (automático):** o arquivo `.github/workflows/deploy.yml` testa, gera e publica o jogo a cada envio para
-a branch `main`. Para ligar, uma vez só:
+**GitHub Pages (automático):** o arquivo `.github/workflows/deploy.yml` testa e gera o jogo a cada envio para a
+branch `main` e coloca a versão pronta na branch `gh-pages`. Para ligar, uma vez só:
 
-1. No GitHub, abra o repositório → **Settings** → **Pages** → em **Source** escolha **GitHub Actions**.
-   O GitHub Pages grátis exige repositório **público** (Settings → General → Danger Zone → Change visibility);
-   repositório privado precisa de plano pago.
-2. Abra a aba **Actions** e veja a execução "Publicar no GitHub Pages" (ou rode-a com **Run workflow**).
-3. Quando terminar, o endereço aparece em Settings → Pages (algo como `https://SEU-USUARIO.github.io/OSM-new-/`).
+1. O GitHub Pages grátis exige repositório **público**: Settings → General → Danger Zone → Change visibility.
+2. Settings → **Pages** → em **Source** escolha **Deploy from a branch**, branch **gh-pages**, pasta **/ (root)**
+   (às vezes o GitHub já liga isso sozinho quando a branch `gh-pages` recebe uma atualização).
+3. O endereço aparece em Settings → Pages: `https://laskf2m.github.io/OSM-new-/`.
 
 **Sem GitHub Pages:** entre em [app.netlify.com/drop](https://app.netlify.com/drop) e arraste a pasta `dist/`
 (se você baixou o `.zip`, descompacte e arraste a pasta). Precisa de um computador; o Netlify dá um endereço na hora, grátis.
