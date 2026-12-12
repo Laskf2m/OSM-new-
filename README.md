@@ -14,7 +14,7 @@ Plano completo em [`ARQUITETURA.md`](./ARQUITETURA.md).
 | 5 | Treino (professores, créditos, universal, centro de treino) e mercado (lista, olheiro, vender, negociações, histórico) | ✅ |
 | 6 | Copas nacionais, Champions (fase de liga), Libertadores, Sul-Americana, Mundial de Clubes, prêmios da temporada | ✅ |
 | 7 | Diretoria, estádio, patrocinadores, médico, advogado, analista, sala de imprensa, rivais, configurações, nível do manager, vários saves, exportar/importar, PWA offline | ✅ |
-| 8 | Polimento visual, sons, balanceamento, bugs | a fazer |
+| 8 | Polimento: sons, animação de gol, calendário, melhores notas, balanceamento (bola parada, limite de craques), publicação | ✅ |
 
 ## Como jogar
 
@@ -65,18 +65,43 @@ npm run dev        # abre o endereço que aparecer (ex.: http://localhost:5173) 
     do mercado e as maiores transferências. **Rivais**: os managers da sua liga e seus confrontos com eles.
 13. **Configurações** (⚙️ no menu): treinos por dia (1x, 2x, 3x), duração do olheiro (0 a 3 dias), modo sem esperas,
     dificuldade (quanto a diretoria cobra), lesões liga/desliga, velocidade inicial da partida ao vivo e pausa no
-    intervalo. O mercado fica sempre aberto (sem janelas) e o idioma é português.
+    intervalo, **efeitos sonoros** (liga/desliga e volume). O mercado fica sempre aberto (sem janelas) e o idioma é
+    português.
 14. **Saves**: o jogo salva sozinho a cada dia, no próprio navegador. Dá para ter **até 3 jogos**; a tela inicial
     mostra todos (continuar, carregar, exportar, apagar). **Exportar** baixa um arquivo `.json` (também nas
     Configurações); **Importar save** na tela inicial abre um arquivo exportado.
-15. **Instalar como app** (PWA): abra o jogo no navegador do celular (Chrome: menu ⋮ → "Instalar app" ou "Adicionar à
+15. **Calendário** (📅 no menu, ou toque na data do próximo jogo): todos os jogos do seu clube na temporada, com
+    competição, mando (C/F/N), placar e o próximo jogo destacado. Em **Competições → Artilharia** também aparecem as
+    **melhores notas** da temporada.
+16. **Sons**: apito no início, intervalo e fim, torcida no gol (com "GOL!" na tela), cartão vermelho, som de vitória,
+    empate ou derrota e um aviso curto nas mensagens. Os sons são gerados pelo próprio navegador (sem arquivos).
+17. **Instalar como app** (PWA): abra o jogo no navegador do celular (Chrome: menu ⋮ → "Instalar app" ou "Adicionar à
     tela inicial"; iPhone/Safari: compartilhar → "Adicionar à Tela de Início"). Depois da primeira visita o jogo abre
     **sem internet**.
 
 Feito para celular deitado (paisagem), também funciona no computador.
 
-Para jogar no celular, o jogo precisa estar publicado num endereço (por exemplo GitHub Pages, Netlify ou Vercel,
-com a pasta `dist/` gerada por `npm run build`); a versão final usa caminhos relativos e funciona em subpasta.
+## Publicar para jogar no celular
+
+O jogo é um site estático: a pasta `dist/` gerada por `npm run build` funciona em qualquer endereço (usa caminhos
+relativos, então também funciona em subpasta).
+
+**GitHub Pages (automático):** o arquivo `.github/workflows/deploy.yml` testa, gera e publica o jogo a cada envio para
+a branch `main`. Para ligar, uma vez só:
+
+1. No GitHub, abra o repositório → **Settings** → **Pages** → em **Source** escolha **GitHub Actions**.
+   O GitHub Pages grátis exige repositório **público** (Settings → General → Danger Zone → Change visibility);
+   repositório privado precisa de plano pago.
+2. Abra a aba **Actions** e veja a execução "Publicar no GitHub Pages" (ou rode-a com **Run workflow**).
+3. Quando terminar, o endereço aparece em Settings → Pages (algo como `https://SEU-USUARIO.github.io/OSM-new-/`).
+
+**Sem GitHub Pages:** entre em [app.netlify.com/drop](https://app.netlify.com/drop) e arraste a pasta `dist/`
+(se você baixou o `.zip`, descompacte e arraste a pasta). Precisa de um computador; o Netlify dá um endereço na hora, grátis.
+
+No celular, abra o endereço e instale como app (item 17 acima).
+
+**Ficou para depois (marco 8):** música de fundo; narração por voz; temas de cor; estatísticas históricas por
+jogador entre temporadas; acesso e descenso. Ideias para versões futuras, se você quiser.
 
 **Ficou para depois (versão enxuta do marco 7):** só o humano pode ser demitido (técnicos da CPU não trocam de
 clube); propostas de emprego só aparecem quando você é demitido; o idioma é só português; a pausa do jogo enquanto
@@ -123,25 +148,28 @@ Depois de editar, rode `npm run data:check`. As mudanças valem para **novas car
 
 Resultado atual de `npm run calibrate:matches`:
 
-- 2,57 gols por jogo, 0×0 em 7,9% dos jogos
-- mandante 48% · empate 22% · visitante 30%
-- time 5 pontos de overall melhor vence 56%; 10 pontos, 73%; 15 pontos, 87%
-- por jogo: 24 finalizações, 9 no alvo, 11 escanteios, 22 faltas, 3,4 amarelos, 0,16 vermelho, 0,24 pênalti
-- cerca de 0,5 ms por partida; uma temporada inteira das 7 ligas (2.438 jogos) em cerca de 2 s
+- 2,55 gols por jogo, 0×0 em 9,0% dos jogos
+- mandante 48% · empate 24% · visitante 29%
+- time 5 pontos de overall melhor vence 56%; 10 pontos, 74%; 15 pontos, 83%
+- por jogo: 25 finalizações, 9 no alvo, 11 escanteios, 22 faltas, 3,4 amarelos, 0,16 vermelho, 0,26 pênalti
+- cerca de 0,4 ms por partida; uma temporada inteira das 7 ligas (2.438 jogos) em cerca de 2 s
+- 15% das finalizações são de bola parada (escanteio/falta), com cabeceio de zagueiros: os defensores marcam ~6%
+  dos gols; artilheiros das ligas terminam com ~25 a 41 gols
 
 ## Calibração do mundo (20 temporadas, só CPU)
 
 Resultado atual de `npm run calibrate:world` (seed 2026), já com copas, continentais e seus prêmios em dinheiro.
 A CPU treina, compra, vende, troca de formação e renova o elenco com jovens; o mercado fica aberto o ano todo.
 
-- roda 20 temporadas sem erro, cerca de 3 s por temporada (4 s na primeira); testado também com a seed 7
-- jogadores 80+: 364 no início, pico de ~610 na 5ª temporada e ~385 no fim;
-  jogadores 85+: 57 no início, pico de ~120 e ~76 no fim
-- overall médio das ligas sobe até ~2–3 pontos nas temporadas do meio e volta para perto do inicial (Inglaterra 79,0 no início, pico 81,3, 79,3 na temporada 20; Alemanha 75,9 → 77,9)
-- caixa médio por clube: 13,6M no início, ~74M depois de 20 anos; o maior chega a ~680M num pico e fica perto de 500M no fim;
+- roda 20 temporadas sem erro, cerca de 3,6 s por temporada; testado também com a seed 7
+- jogadores 80+: 364 no início, pico de ~590 e ~345 no fim; jogadores 85+: 57 no início, pico de ~130 e ~50 no fim
+- um clube da CPU com 6 jogadores 85+ não compra outro 85+ (evita "supertimes")
+- overall médio das ligas volta para perto do inicial (Inglaterra 79,0 no início, 78,0 na temporada 20)
+- caixa médio por clube: 13,6M no início, ~76M depois de 20 anos; o maior fica entre 400M e 470M;
   nenhum clube no vermelho em 19 das 20 temporadas
 - de ~880 transferências por temporada no começo até ~1.600–2.000 depois; idades: 22% até 20 anos, 32% de 25 a 29, 3% com 34+
-- campeões variam: Serie A com 8 campeões diferentes, La Liga com 7, Brasileirão com 9; o Manchester City domina a Inglaterra
+- campeões variam: Inglaterra com 5 campeões diferentes (Chelsea 10, City 5, Newcastle 3), Serie A com 7, Brasileirão
+  com 8, Portugal dividido (Sporting 8, Benfica 8, Porto 4); Bayern (12) e PSG (13) ainda dominam, como na vida real
 - continentais: Champions com 9 campeões diferentes em 20 anos, Libertadores com 9, Sul-Americana com 12
 
 ## Estrutura
