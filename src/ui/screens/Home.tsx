@@ -7,6 +7,7 @@ import {
 } from '../../sim/career/career';
 import { sortTable } from '../../sim/competition/league';
 import { fixtureLabel } from '../../sim/competition/cups';
+import { activeSponsor } from '../../sim/career/club';
 import { teamRatings } from '../../sim/team/lineup';
 import { refereeOf, isSeasonOver } from '../../sim/world';
 import { isAvailable } from '../../sim/player/ratings';
@@ -60,6 +61,7 @@ export function Home() {
   const pos = leaguePosition(world, human.id);
   const objective = boardObjective(world, human.id);
   const alerts = marketAlerts(world);
+  const conf = world.career?.board?.confidence ?? 60;
   const trainingCount = human.trainers.filter((t) => t.playerId !== null).length;
   const training = `${trainingCount}/${human.trainers.length} professores · ${world.career?.autoTraining ? 'auxiliar escolhe' : 'você escolhe'}`;
   const unavailable = human.lineup.filter((id) => world.players[id] && !isAvailable(world.players[id])).length;
@@ -122,6 +124,12 @@ export function Home() {
             <button className="btn dark" disabled={busy} onClick={g.advanceWeek}>Avançar 1 semana</button>
             <button className="btn dark" disabled={busy} onClick={() => { if (confirm('Simular todos os jogos até o fim da temporada?')) void g.simulateSeason(); }}>Fim da temporada</button>
           </section>
+        )}
+        {!over && !activeSponsor(world) && (
+          <p className="warn">💼 Você está sem patrocinador master. <button className="link" onClick={() => g.go('sponsors')}>Ver propostas</button></p>
+        )}
+        {!over && conf < 30 && (
+          <p className="warn">😟 A diretoria está insatisfeita (confiança {Math.round(conf)}%). <button className="link" onClick={() => g.go('board')}>Ver diretoria</button></p>
         )}
         {!over && today && unavailable > 0 && (
           <p className="warn">⚠ {unavailable} titular(es) lesionado(s) ou suspenso(s): a escalação será ajustada automaticamente. <button className="link" onClick={() => g.go('lineup')}>Ver escalação</button></p>

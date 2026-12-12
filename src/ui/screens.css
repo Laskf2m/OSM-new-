@@ -339,8 +339,69 @@ h3.sub { margin: 14px 0 6px; font-size: 20px; color: var(--gold-2); text-transfo
 .toast.ok { background: linear-gradient(180deg, #2f9e2a, #1d7a19); }
 .toast.bad { background: linear-gradient(180deg, #c8414a, #9b1f28); }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* ---------- clube (marco 7) ---------- */
+.club-page { display: grid; gap: 10px; align-content: start; }
+.club-page > .title { margin: 0; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; align-items: start; }
+.club-page .panel p { margin: 4px 0; }
+.small-line { font-size: 15px; }
+.conf-row { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.conf-emoji { font-size: 30px; }
+.conf-bar { flex: 1; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin: 6px 0; }
+.conf-bar i { display: block; height: 100%; border-radius: 6px; }
+.money-table { margin-top: 8px; font-size: 16px; }
+.money-table td.ok { color: #1f8a3a; } .money-table td.bad { color: #c8202b; }
+.stadium-card { text-align: center; }
+.stadium-card h2 { margin: 0; }
+.stadium-art { font-size: 64px; line-height: 1; }
+.price-row { display: flex; align-items: center; gap: 14px; }
+.price-val { min-width: 90px; text-align: center; font-size: 24px; color: var(--gold-2); }
+.deals { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.deal ul { margin: 6px 0; padding-left: 20px; font-size: 17px; }
+.deal .tag, .deal.current .tag { display: inline-block; font-size: 13px; padding: 1px 8px; border-radius: 8px; background: rgba(47, 208, 240, 0.2); color: var(--cyan); vertical-align: middle; }
+.doc-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 17px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.doc-row .link { color: #fff; text-decoration: none; text-align: left; font-weight: 400; min-width: 0; }
+.fit-bar { width: 70px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.fit-bar i { display: block; height: 100%; background: #7df06f; }
+.risk { font-size: 14px; font-weight: 700; min-width: 86px; text-align: right; }
+.warn-t { color: var(--yellow); }
+.an-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.an-team { display: grid; justify-items: center; gap: 2px; font-size: 19px; min-width: 0; text-align: center; }
+.vs-big.small { font-size: 34px; }
+.an-sectors { max-width: 560px; margin: 0 auto 10px; }
+.an-sector { display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 20px; text-align: center; }
+.block-line { display: block; text-align: left; color: #fff; text-decoration: none; font-weight: 400; margin: 3px 0; font-size: 17px; }
+.press-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
+.press-side { display: grid; gap: 10px; }
+.news-list p { margin: 0; padding: 6px 4px; font-size: 17px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.news-list p.mine { background: rgba(246, 211, 107, 0.1); }
+.news-ico { margin-right: 8px; }
+.tor { display: grid; gap: 4px; }
+.tor .toy { font-size: 16px; padding: 4px 8px; }
+.rivals { display: grid; gap: 6px; }
+.rival { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-size: 17px; }
+.rival.mine { box-shadow: inset 0 0 0 2px var(--gold); }
+.rival-pos { min-width: 34px; font-size: 20px; }
+.rival-club { width: 170px; font-weight: 700; }
+.set-row { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 17px; }
+.set-seg { flex: 0 0 auto; min-width: 180px; }
+.switch { width: 56px; height: 30px; border-radius: 15px; border: 0; background: rgba(255, 255, 255, 0.2); position: relative; cursor: pointer; flex: 0 0 auto; }
+.switch i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+.switch.on { background: #36c42e; }
+.switch.on i { left: 29px; }
+.wrap-row { flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.avatar-btn { border: 0; background: none; padding: 0; cursor: pointer; }
+.save-slot .save-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 4px; font-size: 15px; }
+.save-slot .link.bad { color: #ff7a80; }
+.job-list { display: grid; gap: 8px; margin-top: 8px; }
+.job-offer { display: flex; align-items: center; gap: 12px; text-align: left; color: #fff; font: inherit; border: 0; cursor: pointer; padding: 10px 12px; }
+.job-offer:hover { box-shadow: inset 0 0 0 2px var(--gold); }
+
 /* ---------- responsivo ---------- */
 @media (max-width: 900px) {
+  .press-grid { grid-template-columns: 1fr; }
+  .rival-club { width: 110px; }
+  .set-seg { min-width: 140px; }
   .groups-grid { grid-template-columns: 1fr; }
   .tie { font-size: 15px; gap: 6px; grid-template-columns: 1fr minmax(84px, auto) 1fr; }
   .tie-score b { font-size: 18px; }

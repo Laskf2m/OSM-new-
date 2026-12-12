@@ -7,6 +7,7 @@ import { ovr } from '../../sim/player/ratings';
 import type { Style } from '../../sim/types';
 import { fixtureLabel } from '../../sim/competition/cups';
 import { firstLegAggregate } from '../../sim/world';
+import { loadPrefs } from '../save';
 
 const SPEEDS = [
   { label: '1x', ms: 1000 },
@@ -23,7 +24,8 @@ export function LiveMatch() {
   const go = useGame((s) => s.go);
   const [, setTick] = useState(0);
   const [running, setRunning] = useState(true);
-  const [speed, setSpeed] = useState(1);
+  const [prefs] = useState(loadPrefs);
+  const [speed, setSpeed] = useState(prefs.liveSpeed);
   const [panel, setPanel] = useState<'none' | 'subs' | 'tactics'>('none');
   const [outSel, setOutSel] = useState<number | null>(null);
   const seenHalf = useRef(false);
@@ -39,13 +41,13 @@ export function LiveMatch() {
       const before = sim.events.length;
       sim.step();
       const fresh = sim.events.slice(before);
-      if (fresh.some((e) => e.k === 'half') && !seenHalf.current) { seenHalf.current = true; setRunning(false); }
+      if (fresh.some((e) => e.k === 'half') && !seenHalf.current) { seenHalf.current = true; if (prefs.pauseAtHalf) setRunning(false); }
       if (fresh.some((e) => e.k === 'et-start') && !seenET.current) { seenET.current = true; setRunning(false); }
       if (sim.finished) setRunning(false);
       setTick((x) => x + 1);
     }, SPEEDS[speed].ms);
     return () => clearInterval(t);
-  }, [sim, running, speed]);
+  }, [sim, running, speed, prefs.pauseAtHalf]);
 
   const home = f ? world.clubs[f.home] : null;
   const away = f ? world.clubs[f.away] : null;

@@ -12,7 +12,8 @@ import { startNextSeason, type SeasonEndReport } from '../sim/season/endOfSeason
 import { daysBetween } from '../sim/calendar/season';
 import { saveWorld } from './save';
 
-export type Screen = 'start' | 'newgame' | 'home' | 'squad' | 'lineup' | 'competitions' | 'live' | 'training' | 'market' | 'soon';
+export type Screen = 'start' | 'newgame' | 'home' | 'squad' | 'lineup' | 'competitions' | 'live' | 'training' | 'market' | 'soon'
+  | 'board' | 'stadium' | 'sponsors' | 'doctor' | 'lawyer' | 'analyst' | 'press' | 'rivals' | 'settings';
 export type MarketTab = 'lista' | 'olheiro' | 'vender' | 'negociacoes' | 'historico';
 export interface Toast { text: string; kind: 'ok' | 'bad'; id: number }
 
@@ -80,7 +81,9 @@ interface GameState {
   closeReport: () => void;
   closeSeasonReport: () => void;
   setComp: (id: string) => void;
-  loadGame: (w: World) => void;
+  /** slot do save do jogo aberto */
+  slotId: string;
+  loadGame: (w: World, slotId: string) => void;
   quitToStart: () => void;
   playToday: () => Promise<void>;
   advanceUntilMyMatch: () => Promise<void>;
@@ -181,7 +184,11 @@ export const useGame = create<GameState>((set, get) => {
     closeReport: () => set({ report: null }),
     closeSeasonReport: () => set({ seasonReport: null }),
     setComp: (compId) => set({ compId }),
-    loadGame: (world) => { if (world.humanClubId) ensureCareer(world); set({ world, screen: 'home', rev: 0, report: null, seasonReport: null, live: null, compId: null }); },
+    slotId: 'auto',
+    loadGame: (world, slotId) => {
+      if (world.humanClubId) { ensureCareer(world); fixObjective(world); }
+      set({ world, slotId, screen: 'home', rev: 0, report: null, seasonReport: null, live: null, compId: null });
+    },
     quitToStart: () => set({ world: null, screen: 'start', menuOpen: false, live: null, report: null }),
 
     playToday: () => runDays('Avançando o dia', (_w, played) => played >= 1, 1),
@@ -260,7 +267,7 @@ export const useGame = create<GameState>((set, get) => {
       const w = get().world;
       if (!w) return;
       try {
-        await saveWorld(w);
+        await saveWorld(w, get().slotId);
       } catch (e) {
         console.error('falha ao salvar', e);
       }
@@ -274,4 +281,9 @@ export function useWorld(): World {
   const w = useGame((s) => s.world);
   if (!w) throw new Error('sem jogo carregado');
   return w;
+}
+
+// depuração: ?debug na URL expõe o estado (usado nos testes de navegador)
+if (typeof window !== 'undefined' && (import.meta.env.DEV || window.location.search.includes('debug'))) {
+  (window as unknown as { __mse: typeof useGame }).__mse = useGame;
 }

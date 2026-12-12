@@ -5,6 +5,7 @@ import type { MatchResult } from '../../sim/match/engine';
 import { money, seasonLabel } from '../format';
 import { ovr } from '../../sim/player/ratings';
 import { Awards } from '../screens/Competitions';
+import { ClubOffer } from '../screens/Club';
 
 export function BusyOverlay() {
   const busy = useGame((s) => s.busy);
@@ -139,6 +140,14 @@ export function SeasonReportModal() {
           </>
         )}
         {rep.credits > 0 && <p className="ok">Você ganhou {rep.credits} créditos de treino pela temporada!</p>}
+        {rep.career && (
+          <p>
+            👔 Confiança da diretoria: <b className={rep.career.confidence >= 45 ? 'ok' : rep.career.confidence >= 25 ? 'gold' : 'bad'}>{Math.round(rep.career.confidence)}%</b>
+            {rep.career.xp > 0 && <> · ⭐ +{rep.career.xp} XP</>}
+            {rep.career.sponsorBonus > 0 && <> · 💼 bônus do patrocinador: {money(rep.career.sponsorBonus)}</>}
+          </p>
+        )}
+        {rep.career?.fired && <p className="bad big-line">A diretoria decidiu te demitir. Escolha seu novo clube a seguir.</p>}
         <p className="muted">{rep.end.youth} jovens subiram das categorias de base pelo mundo. O mercado continua aberto.</p>
         <div className="modal-foot"><button className="btn green" onClick={close}>Vamos lá!</button></div>
       </div>
@@ -165,3 +174,26 @@ function TrainingAndOffers({ world, gains, offers }: { world: World; gains: Reco
     </>
   );
 }
+
+/** demitido: o humano escolhe um novo clube (bloqueia o jogo até escolher) */
+export function JobOffersModal() {
+  useGame((s) => s.rev);
+  const world = useGame((s) => s.world);
+  const seasonReport = useGame((s) => s.seasonReport);
+  const takeJob = useGame((s) => s.takeJob);
+  const fired = world?.career?.board?.fired;
+  if (!world || !fired || seasonReport) return null;
+  const old = world.clubs[fired.fromClub];
+  return (
+    <div className="modal-backdrop">
+      <div className="modal small-modal job-modal">
+        <div className="modal-head"><h2>Você foi demitido</h2></div>
+        <p>A diretoria do <b>{old.name}</b> perdeu a confiança no seu trabalho. Mas o mercado de técnicos está aquecido: escolha seu novo clube. Seus créditos, nível e títulos continuam com você.</p>
+        <div className="job-list">
+          {fired.offers.map((id) => <ClubOffer key={id} clubId={id} onPick={() => takeJob(id)} />)}
+        </div>
+      </div>
+    </div>
+  );
+}
+

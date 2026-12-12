@@ -5,7 +5,7 @@ import { clubLevel } from '../../sim/team/level';
 import type { World } from '../../sim/types';
 import { rawData } from '../data';
 import { useGame } from '../store';
-import { saveWorld } from '../save';
+import { freeSlotId, saveWorld } from '../save';
 import { Crest } from '../components/Crest';
 
 function expectation(obj: number, size: number): string {
@@ -43,9 +43,10 @@ export function NewGame() {
 
   const confirm = async () => {
     if (!clubId) return;
+    const slot = (await freeSlotId().catch(() => null)) ?? `jogo-${Date.now().toString(36)}`;
     startCareer(world, clubId, name || 'Você');
-    await saveWorld(world).catch(() => undefined);
-    loadGame(world);
+    await saveWorld(world, slot).catch(() => undefined);
+    loadGame(world, slot);
   };
   const size = clubs.length;
 

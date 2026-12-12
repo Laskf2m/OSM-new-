@@ -11,14 +11,14 @@ const MAIN: Item[] = [
   { icon: '💱', label: 'Mercado', screen: 'market' },
 ];
 const CLUB: Item[] = [
-  { icon: '🏟️', label: 'Estádio', soon: 'marco 7' },
-  { icon: '🤓', label: 'Analista de dados', soon: 'marco 7' },
-  { icon: '👔', label: 'Diretoria', soon: 'marco 7' },
-  { icon: '📰', label: 'Sala de imprensa', soon: 'marco 7' },
-  { icon: '💼', label: 'Patrocinadores', soon: 'marco 7' },
-  { icon: '🩺', label: 'Médico', soon: 'marco 7' },
-  { icon: '⚖️', label: 'Advogado', soon: 'marco 7' },
-  { icon: '🤝', label: 'Rivais', soon: 'marco 7' },
+  { icon: '🏟️', label: 'Estádio', screen: 'stadium' },
+  { icon: '🤓', label: 'Analista de dados', screen: 'analyst' },
+  { icon: '👔', label: 'Diretoria', screen: 'board' },
+  { icon: '📰', label: 'Sala de imprensa', screen: 'press' },
+  { icon: '💼', label: 'Patrocinadores', screen: 'sponsors' },
+  { icon: '🩺', label: 'Médico', screen: 'doctor' },
+  { icon: '⚖️', label: 'Advogado', screen: 'lawyer' },
+  { icon: '🤝', label: 'Rivais', screen: 'rivals' },
 ];
 
 export function SideMenu() {
@@ -43,6 +43,7 @@ export function SideMenu() {
         <h4>Clube</h4>
         {CLUB.map(item)}
         <h4>Jogo</h4>
+        {item({ icon: '⚙️', label: 'Configurações', screen: 'settings' })}
         <button onClick={async () => { await save(); quit(); }}><span className="mi">💾</span>Salvar e sair</button>
       </nav>
     </>

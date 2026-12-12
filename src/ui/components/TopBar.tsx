@@ -22,7 +22,7 @@ export function TopBar() {
       {screen !== 'home' && screen !== 'live' && (
         <button className="back" onClick={() => go('home')} aria-label="Voltar">‹</button>
       )}
-      <Avatar seed={mgr.avatarSeed} size={42} level={1} />
+      <button className="avatar-btn" onClick={() => go('board')} title="Diretoria e nível do manager"><Avatar seed={mgr.avatarSeed} size={42} level={world.career?.level ?? 1} /></button>
       <span className={`pill pill-cash ${club.cash < 0 ? 'neg' : ''}`} title="Caixa do clube">
         <span className="coin">$</span>{money(club.cash)}
       </span>
