@@ -14,9 +14,11 @@ export const PARAMS = {
   shotBase: 0.5,
   shotExp: 2.4,
   onTarget: 0.34,
-  goalBase: 0.258,
+  goalBase: 0.284,
   finishExp: 1.2,
   bigChance: 0.22,
+  /** fração das finalizações que vem de bola parada (cabeceio) */
+  setPiece: 0.15,
   bigChanceMult: 2.3,
   smallChanceMult: 0.62,
   home: 1.045,
@@ -443,15 +445,23 @@ export class MatchSim {
     const r = this.rng;
     const att = this.sides[si];
     const def = this.sides[1 - si];
+    // bola parada (escanteio/falta na área): cabeceio, em que zagueiros e altos aparecem
+    const setPiece = r.chance(PARAMS.setPiece);
     const shooter = this.pickWeighted(att.on, (o) => {
       const sec = SECTOR_OF[o.slot];
-      const w = sec === 'ATA' ? (o.slot === 'AT' ? 3 : 2.3) : o.slot === 'MEI' ? 1.6 : sec === 'MEI' ? 1.0 : o.slot === 'ZC' ? 0.4 : sec === 'DEF' ? 0.3 : 0;
-      return w * Math.pow(o.p.ata / 70, 1.3) * (o.injured ? 0.3 : 1);
+      if (setPiece) {
+        const w = o.slot === 'ZC' ? 3 : o.slot === 'AT' ? 2.2 : sec === 'DEF' ? 1.0 : sec === 'GOL' ? 0 : 0.8;
+        return w * (o.injured ? 0.3 : 1);
+      }
+      const w = sec === 'ATA' ? (o.slot === 'AT' ? 2.7 : 2.2) : o.slot === 'MEI' ? 1.6 : sec === 'MEI' ? 1.05 : o.slot === 'ZC' ? 0.35 : sec === 'DEF' ? 0.45 : 0;
+      return w * Math.pow(o.p.ata / 70, 1.15) * (o.injured ? 0.3 : 1);
     });
     if (!shooter) return;
     att.stats.shots++;
-    const big = r.chance(PARAMS.bigChance);
-    const q = shooter.p.ata * fitnessFactor(shooter.fit);
+    const big = !setPiece && r.chance(PARAMS.bigChance);
+    // no cabeceio a qualidade vem da força geral (defesa + ataque), não só da finalização
+    const raw = setPiece ? Math.max(shooter.p.ata, 74 + (Math.max(shooter.p.def, shooter.p.ata) - 70) * 0.4) : shooter.p.ata;
+    const q = raw * fitnessFactor(shooter.fit);
     const onT = Math.min(0.75, Math.max(0.15, PARAMS.onTarget + 0.004 * (q - 75) + (big ? 0.15 : 0)));
     if (!r.chance(onT)) {
       shooter.rating -= big ? 0.2 : 0.04;

@@ -119,6 +119,10 @@ export function transferBudget(world: World, club: Club): { cash: number; wageRo
   return { cash, wageRoom: cap - wageBill(world, club) };
 }
 
+/** a CPU não contrata mais craques (85+) se já tiver MAX_STARS no elenco */
+export const STAR_OVR = 85;
+export const MAX_STARS = 6;
+
 function tryBuy(world: World, club: Club, rng: Rng, idx: Record<string, Player[]>, date: string, stats: AiStats): void {
   if (club.squad.length >= MAX_SQUAD) return;
   const need = findNeed(world, club);
@@ -131,12 +135,15 @@ function tryBuy(world: World, club: Club, rng: Rng, idx: Record<string, Player[]
   if (budget.cash < 0.3 || budget.wageRoom < 0.1) return;
   const level = clubLevel(world, club);
   const minRating = need.current + 2;
+  // teto de craques por clube (evita um clube juntar todos os melhores do mundo)
+  const stars = club.squad.reduce((n, id) => n + (ovr(world.players[id]) >= STAR_OVR ? 1 : 0), 0);
   const pool = idx[SECTOR_OF[need.pos]];
   const cands: Candidate[] = [];
   const consider = (p: Player) => {
     if (!p.clubId || p.clubId === club.id || p.injury) return;
     const r = slotRating(p, need.pos);
     if (r < minRating || p.age > 33) return;
+    if (stars >= MAX_STARS && ovr(p) >= STAR_OVR) return;
     const seller = world.clubs[p.clubId];
     // craques não aceitam ir para clubes muito menores
     if (ovr(p) > level + 7 && club.reputation < seller.reputation - 6) return;
